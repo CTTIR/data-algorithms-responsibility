@@ -1,0 +1,587 @@
+---
+title: "Formative self-test"
+description: "Twenty-one newly developed practice cases across all ten workshops and four parts of the course, each with a single best answer and an explanation that opens on demand."
+---
+
+These cases were written for practice. They are **not** questions from the individual examination and do not count
+towards any grade. Each case has one best answer. Select your answer and record your reasoning before consulting the
+explanation. If your reasoning differs from the explanation, give greater weight to the reasoning than to the
+letter selected.
+
+All cases are fictitious and none uses the numbers of the index case. Numbers are *synthetic* or *assumptions*
+unless a source is given. Legal status: November 2026.
+
+## Part I · Recognising responsibility
+
+### Case 1 · Many hands in community nursing (W1)
+
+A fictitious community nursing service uses an app that estimates wound area from a smartphone photo. The nurse
+adjusts how often a dressing is changed according to the trend the app shows. Over three weeks a patient's leg
+ulcer worsens while the app shows a shrinking area. Afterwards it emerges that the photos were taken in poor light,
+against the app's instructions; that the service had shortened home visits to ten minutes; and that the app had been
+validated only on photos taken in a clinic.
+
+**Which statement best describes the responsibility situation?**
+
+A.  The nurse alone is responsible, because she made the decision.
+B.  The manufacturer alone is responsible, because the app showed a wrong trend.
+C.  Several roles each contributed through their own link (validation setting, instructions, time per visit, use);
+   the analysis should name for each link who could have prevented the harm, and where nobody held that task.
+D.  Nobody is responsible, because the app is only a tool.
+E.  The patient is responsible, because she agreed to the use of the app.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** When a harm arises from the contributions of many, the search for a single culprit makes most of the
+contributions disappear: the problem of many hands (Nissenbaum, 1996). A and B each pick one link and ignore the
+validation setting and the shortened visits. D confuses a tool with the absence of decisions: the validation setting,
+the instructions and the length of a visit were all decided by someone. E is wrong because agreeing to the use of an
+app does not transfer responsibility for its design or for the organisation of care. How the nurse should talk to the
+patient about the setback is a question of clinical ethics and not part of this analysis.
+:::
+
+### Case 2 · Labels only where someone looked (W1)
+
+A fictitious sepsis score is used on a medical ward. Only patients flagged by the score receive a lactate test, and
+the test result serves as the label when the score is retrained every quarter. In the first version, patients in
+group G are flagged less often, for reasons unrelated to sepsis (*assumption*).
+
+**What is the most likely consequence after several retraining rounds if nothing else changes?**
+
+A.  The errors average out, because more data accumulate every quarter.
+B.  The score becomes fairer by itself, because it learns from new data.
+C.  Group G keeps being tested less: untested patients have no label or are counted as negative, so the score
+   continues to see few positive cases in G; testing a random control sample of unflagged patients is one way to
+   break the loop.
+D.  Retraining every month instead of every quarter solves the problem.
+E.  Removing the group variable from the model solves the problem.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** A prediction decides which data will exist: labels arise only where the score sent someone to look, so the
+next version learns from a sample that the previous version selected (Lenert et al., 2019). A and D add more data of
+the same selected kind. B assumes that the new data are a fair sample of all patients, which is exactly what fails.
+E does not help, because the selection works through the flag, not through the group variable, and group membership
+can often be inferred from other features. A random control sample produces labels that do not depend on the score.
+:::
+
+### Case 3 · Two ways to set a threshold (W2)
+
+A fictitious screening score is set at the threshold that minimises expected harm, with a missed case weighted five
+times as heavily as an unnecessary referral (*assumption*). At that threshold, 7% of cases are missed in group A and
+18% in group B. A duty constraint is proposed: no group may have more than 10% of its cases missed.
+
+**Which statement is correct?**
+
+A.  The constraint requires a higher threshold, which also reduces referrals.
+B.  To meet the constraint with one threshold, the threshold has to be lowered, not raised; the price is more
+   unnecessary referrals, and the weight of five remains a value assumption that has to be stated.
+C.  Both approaches lead to the same threshold, because both aim to minimise harm.
+D.  The duty constraint makes the cost ratio unnecessary.
+E.  Because expected harm is minimal at the current threshold, the constraint cannot be justified.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** Fewer missed cases need a lower threshold, so the constrained threshold is at most as high as the
+harm-minimising one, and the difference shows up as additional referrals. A gets the direction wrong. C is wrong
+because the two approaches differ precisely when one group carries a disproportionate share of the misses. D is
+wrong because, among the thresholds that satisfy the constraint, one still chooses the one with the smallest expected
+harm, which needs the weight. E treats one ethical tool (expected consequences) as the only one; the constraint
+expresses a duty towards each group that the sum over all patients does not capture.
+:::
+
+### Case 4 · The more sensitive default (W2)
+
+A fictitious ward monitor alarms when saturation falls below its alarm limit. With a default of 88%, it gives
+10 alarms per shift, 4 of them true events; with a default of 92%, it gives 60 alarms per shift, 6 of them true
+events. Assume that each alarm is answered with probability p = 1 / (1 + alarms per shift / 20) (*assumption*).
+
+**Under this assumption, which statement is correct?**
+
+A.  The 92% default answers more true events, because it detects more of them (6 against 4).
+B.  Both defaults answer the same number of true events.
+C.  The 88% default answers more true events per shift (about 2.7 against 1.5), because the probability of a
+   response falls from 0.67 to 0.25; the default decides before any nurse does.
+D.  The defaults cannot be compared without knowing the manufacturer.
+E.  Alarm fatigue is a matter of individual professionalism and does not depend on the default.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** With 10 alarms, p = 1 / 1.5 = 0.67 and 4 × 0.67 = 2.7 true events are answered; with 60 alarms,
+p = 1 / 4 = 0.25 and 6 × 0.25 = 1.5. Under this assumption the more sensitive device makes a less sensitive system.
+A counts what the device detects, not what people can still respond to. The assumption is strong, which is why it
+must be stated; the default is a design decision that belongs in the risk management (ISO 14971) and usability
+documentation (IEC 62366-1). D is irrelevant to the reasoning. E places on individuals a burden that the design
+creates.
+:::
+
+## Part II · Applying structures and tools
+
+### Case 5 · A model from routine data (W3)
+
+A data science team wants to develop a fall-risk model from five years of pseudonymised records of a fictitious
+hospital, without contacting patients. The model is later to be tested prospectively on the wards.
+
+**Which statement is most accurate?**
+
+A.  No review is needed, because pseudonymised data are no longer personal data.
+B.  Development on routine data is a clinical investigation of a medical device under MDR Articles 62 ff. and needs
+   its authorisation.
+C.  Whether the data may be used without consent depends on a legal basis in national research provisions and on
+   local rules, which stay *open* until checked; an ethics committee should, beyond the legal basis, ask about
+   representativeness, subgroup analysis and the handling of misclassified labels; the later prospective test needs
+   its own review path.
+D.  The Declaration of Helsinki does not apply, because no patient is examined.
+E.  The ethics committee examines only the consent form.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** The review path follows the type of study, and for a data study the questions an ethics committee should add
+concern the data themselves. A is wrong: for the hospital, which holds the key, pseudonymised data remain personal
+data (GDPR, Recital 26). B is wrong for the retrospective development, which does not use a device on
+participants, although the prospective evaluation may need assessment under the MDR. D is wrong: the 2024 revision of the Declaration of Helsinki covers
+research using identifiable human material or data (World Medical Association, 2025). E reduces review to one
+document and ignores benefit and risk, data minimisation, data access and the return of results.
+:::
+
+### Case 6 · Only those who said yes (W3)
+
+In a fictitious registry of 4,000 patients, 600 (15%) were readmitted within 30 days. Of these 4,000, 2,400
+consented to the use of their data in a study, and 240 of them (10%) were readmitted. Those who declined were on
+average older and more severely ill.
+
+**What is the main consequence if a readmission model is developed on the consenters only?**
+
+A.  None, because consent is voluntary and therefore unbiased.
+B.  The model learns from a population with a lower event rate and fewer severe cases; it is likely to underestimate
+   absolute risk in the full population, most of all for older and sicker patients. This is selection bias that has
+   to be named and checked against aggregate figures for the whole registry.
+C.  The model is better, because a lower event rate produces a higher AUC.
+D.  With 2,400 patients the sample is large enough for the bias to disappear.
+E.  Consent should therefore be abolished for all data studies.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** Among those who declined, 360/1,600 = 22.5% were readmitted, against 240/2,400 = 10.0% among consenters.
+Because consent depends on age and severity, the consenters are a selected group, and a model trained on them is
+calibrated to the wrong level. A confuses the voluntariness of a decision with the representativeness of the
+resulting sample. C is wrong: the event rate does not determine the AUC, and the AUC says nothing about calibration.
+D is wrong because a larger sample reduces random error, not selection bias. E jumps from one bias to a general rule;
+the weighing of consent, broad consent and opt-out models has to name which group carries the burden under each.
+:::
+
+### Case 7 · k = 3 (W4)
+
+A synthetic laboratory table of 800 records has age, sex, three-digit postcode area and admission date as
+quasi-identifiers. After age is generalised to ten-year bands and the admission date to the quarter, the smallest
+group of records that share all four values contains 3 records.
+
+**Which statement is correct?**
+
+A.  The table is now anonymous in the sense of the GDPR.
+B.  The table is 3-anonymous for these four attributes: someone who knows them about a person can narrow the search
+   to no fewer than three records. If all three share the same laboratory value, that value is disclosed anyway, and
+   other attributes or external data can still link records; whether a release is acceptable depends on context and
+   recipients.
+C.  k = 3 means that the risk of re-identification is 3%.
+D.  k-anonymity guarantees that nothing can be learned about a person.
+E.  Further generalisation always increases the usefulness of the table.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** k-anonymity is a property of a table with respect to a chosen set of quasi-identifiers (Sweeney, 2002); it
+protects against singling out by those attributes, not against everything. A is wrong: anonymity in the legal sense
+depends on all means reasonably likely to be used, not on one metric. C confuses the class size with a percentage;
+for one class of three, a correct guess by these attributes has a probability of up to one in three. D ignores the
+case in which a whole class shares the sensitive value. E is wrong: every step of generalisation costs resolution,
+which is exactly the trade-off the release decision has to justify.
+:::
+
+### Case 8 · The same noise for everyone (W4)
+
+A fictitious registry releases counts per region with Laplace noise (sensitivity 1, ε = 0.5). The noise then has a
+median absolute size of about 1.4 (2 × ln 2). One region reports 2,000 cases of a common condition, another 15
+cases of a rare one.
+
+**Which statement best describes the consequence?**
+
+A.  Both counts have the same relative error.
+B.  The large count is distorted more, because it is larger.
+C.  The median relative error is below 0.1% for the large count but about 9% for the small one: the same protection
+   costs small groups much more usefulness, so the release decision has to say who carries this cost and how it is
+   reduced, for example with coarser categories.
+D.  The noise can be removed at no cost by averaging many repeated releases.
+E.  With ε = 0.5 the release provides no protection at all.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** The absolute size of the noise does not depend on the count, so the relative error is 1.4/2,000 = 0.07%
+against 1.4/15 = 9.2%. Rare conditions and small groups therefore pay most of the price of protection. A and B ignore
+that the noise is the same in absolute terms. D is wrong: each release uses up part of the privacy budget, and
+averaging repeated releases amounts to a release with a larger total ε (Dwork & Roth, 2014). E is wrong: a smaller ε
+means stronger protection, and 0.5 is a strict setting.
+:::
+
+### Case 9 · Ten outcomes, one winner (W5)
+
+A fictitious trial compares a rehabilitation app with usual care in 60 patients and records ten outcomes. One of
+them shows p < 0.05 and is reported as the primary outcome; the other nine are not mentioned. Assume that there is no
+true effect on any outcome and that the outcomes are independent.
+
+**How likely is it that at least one of the ten outcomes shows p < 0.05?**
+
+A.  5%
+B.  10%
+C.  40%
+D.  50%
+E.  95%
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C. 40%.** The probability is 1 − 0.95^10 = 40.1%. Reporting the one significant outcome as primary turns a
+probable chance finding into an apparent effect; future patients and health budgets carry the consequences of such
+false positives. A is the error rate of a single, pre-specified test; E confuses the probability of no false positive
+in one test with a statement about ten. Correlated outcomes would lower the 40% but not to 5%. Fixing the primary
+outcome in advance (Nosek et al., 2018) or correcting for multiplicity, for example with a Bonferroni threshold of
+0.005, restores the meaning of p < 0.05.
+:::
+
+### Case 10 · "Halves the risk" (W5)
+
+A press release on a fictitious discharge programme states: "The programme halves the risk of readmission." In the
+study, 8 of 400 patients (2.0%) with the programme and 16 of 400 (4.0%) without it were readmitted. The accompanying
+bar chart starts its vertical axis at 1.5%.
+
+**Which report is most honest for a person who has to decide on the programme?**
+
+A.  "The programme halves the risk of readmission", because the relative risk is 0.5.
+B.  "Readmission was 8/400 = 2.0% with and 16/400 = 4.0% without the programme, 2 percentage points less
+   (approximate 95% interval −0.4 to 4.4)"; shown as points with intervals on an axis that starts at zero.
+C.  "The difference is significant", without numbers.
+D.  The truncated axis is acceptable as long as the axis is labelled.
+E.  Only the p-value should be reported, because it summarises the evidence.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** Absolute risks with their denominators show what the programme changes: if the difference is real, about one
+readmission is avoided per 50 patients, and the interval includes no difference at all. A is arithmetically correct
+but hides the small absolute size and the uncertainty. C is wrong twice: it gives no numbers, and with these data the
+difference is not statistically significant. D is wrong because an axis starting at 1.5% makes a bar of 4.0% look
+five times as tall as a bar of 2.0% (2.5 against 0.5 percentage points above the baseline), whatever the label says.
+E reduces the evidence to one number that measures neither size nor importance (Greenland et al., 2016).
+:::
+
+### Case 11 · The same test in two settings (W6)
+
+A fictitious test with an assumed sensitivity of 90% and specificity of 95% is used in a general screening
+programme, where 1% of those tested have the condition, and in a specialist clinic, where 20% have it.
+
+**Which value is closest to the positive predictive value in the screening programme?**
+
+A.  1%
+B.  15%
+C.  50%
+D.  82%
+E.  90%
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B. 15%.** Out of 10,000 people screened, 100 have the condition and 90 of them test positive; of the 9,900
+without it, 5% = 495 test positive. The PPV is 90/585 = 15.4%. In the specialist clinic it is 1,800/2,200 = 81.8%
+(D), with the same test. E confuses PPV with sensitivity; A is the prevalence. The false alarms are carried by
+the 495 healthy people per 10,000 screened who receive further tests, worry and possible harm from the work-up.
+:::
+
+### Case 12 · What a threshold says (W6)
+
+A fictitious risk model is used at a threshold probability of 10%. Among 1,000 patients, 80 have the event. At the
+threshold the model flags 150 patients, 60 of whom have the event.
+
+**Which statement is correct?**
+
+A.  The net benefit is 0.06, because 60 of 1,000 patients are true positives.
+B.  The net benefit is 60/1,000 − 90/1,000 × 0.10/0.90 = 0.050, more than treating everyone (−0.022) or no one (0);
+   choosing 10% means that one treated event is worth nine unnecessary treatments, which is a value judgement.
+C.  Net benefit is only defined at a threshold of 50%.
+D.  Because the model misses 20 of 80 events, it has no net benefit.
+E.  The threshold is a purely statistical choice that maximises accuracy.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** Net benefit counts true positives and subtracts false positives weighted by the odds of the threshold
+(Vickers & Elkin, 2006). Treating everyone gives 80/1,000 − 920/1,000 × 1/9 = −0.022. A forgets the 90 false
+positives. C is wrong: the decision curve shows net benefit across all thresholds. D confuses sensitivity with net
+benefit. E hides the value judgement in the threshold: whoever chooses 10% says how many unnecessary treatments one
+treated event is worth, and that should be said openly.
+:::
+
+### Case 13 · For whom is a normal value normal? (W6)
+
+A fictitious laboratory reports a marker against one pooled reference interval. In healthy people the marker is on
+average higher in group T than in group S (*assumption*: a measured physiological difference). With the pooled
+interval, almost all healthy people flagged as low belong to S, and almost all flagged as high belong to T.
+
+**Which statement is most defensible?**
+
+A.  The pooled interval is always fairer, because everyone is compared with the same values.
+B.  Group-specific intervals are always fairer, because each group gets its own normal.
+C.  Both variants flag the same share of healthy people; they differ in which deviations become invisible.
+   Partitioning can protect when the grouping captures the physiological difference in the person tested, and can
+   entrench inequality when a social category stands in as a proxy, as the race coefficient in former eGFR equations
+   did.
+D.  The choice is purely statistical and has no consequence for patients.
+E.  Reporting without any reference interval avoids the problem.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** With 95% intervals, both variants flag 5% of healthy people. The pooled interval hides values that are low for
+group T and values that are high for group S; group-specific intervals reveal them but make the result depend on group
+membership. Whether that is right depends on what the group variable measures. The race coefficient in former eGFR
+equations overestimated measured kidney function in Black patients, and the equations were re-developed without it
+(Inker et al., 2021). A and B ignore the source of the difference. D is wrong: the interval decides who receives
+further tests and whose disease is recognised later. E moves the judgement from the laboratory to every reader of the
+report.
+:::
+
+## Part III · Examining data and learning systems
+
+### Case 14 · A feature that measures the hospital (W7)
+
+A fictitious deterioration model was developed from routine data; its most important feature is the number of blood
+tests ordered in the previous 12 hours. Its AUC is 0.82 in the development hospital. On a ward that orders blood
+tests for every patient every six hours by protocol, the AUC is 0.61.
+
+**What is the most likely explanation?**
+
+A.  The model has too few parameters.
+B.  The protocol ward has sicker patients.
+C.  The feature records the clinicians' suspicion, a process of the hospital, rather than the patient's physiology;
+   the model learned a shortcut that fails where the ordering pattern differs.
+D.  The difference is random.
+E.  The protocol ward should be excluded from the evaluation, because its data are atypical.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** Routine data record what the hospital did as well as how the patient was (Agniel et al., 2018). A model that
+learns from the timing and frequency of orders can reach a high AUC by recognising decisions that clinicians have
+already made, which is shortcut learning (Geirhos et al., 2020). Where every patient is tested on a fixed schedule,
+the feature carries no information. A and D offer no mechanism for a drop of 0.21 that a plausible mechanism already
+explains. B would not by itself reduce discrimination. E discards exactly the evidence about transfer that matters.
+:::
+
+### Case 15 · Four facts make a person unique (W7)
+
+In a synthetic population of 20,000 people, the share of people who are unique on {year of birth, sex} is below
+0.1%; on {year of birth, sex, three-digit postcode area} it is 44%; with the admission date added it is over 99%. An
+admission table with exactly these four columns and no names is to be published.
+
+**Which statement is correct?**
+
+A.  Without names the table is anonymous.
+B.  Anyone who knows these four facts about a person, for example from a local news report of an accident, can find
+   that person's row; removing names is not anonymisation. Coarser dates and areas, or access in a controlled
+   environment, reduce the risk, and rare groups need particular protection.
+C.  Uniqueness matters only in populations under 1,000.
+D.  Removing the year of birth alone makes the table safe.
+E.  Because the table is only a sample of the population, being unique in it proves nothing, so the release is safe.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** A few ordinary attributes are enough to make almost everyone unique. A confuses removing direct identifiers
+with anonymisation. C is wrong: uniqueness is higher in small populations, but it stays high in large ones once a few
+attributes are combined. D leaves postcode area and admission date, which together already carry most of the
+information. E is wrong: the likelihood that a record unique in a sample is unique in the population can be estimated
+accurately even from incomplete data sets (Rocher et al., 2019).
+:::
+
+### Case 16 · Cost as a stand-in for need (W8)
+
+A fictitious care-management programme offers extra home visits to the 2% of people with the highest predicted
+cost for the next year. Two groups have the same distribution of health need, but people in group B use fewer
+services, for example because of longer travel distances (*assumption*).
+
+**What is the most likely result, and the best response?**
+
+A.  Both groups are selected in proportion to their need, because the model predicts cost accurately.
+B.  Group B is selected less often than its need warrants, even if the model predicts cost equally well in both
+   groups; the target should be closer to need, for example the number of active chronic conditions, and that
+   target's own measurement problems have to be checked.
+C.  Removing the group variable from the model solves the problem.
+D.  Selection by group quotas solves the problem without changing the target.
+E.  Cost is the right target, because programmes are meant to save money.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** The model does what it was trained to do: it predicts cost, and in group B the same need produces less cost.
+The bias lies in the target, not in the accuracy (Obermeyer et al., 2019). A confuses accuracy for cost with
+fairness for need. C does not help, because the target itself carries the difference. D can be a stopgap but leaves
+the wrong target in place for every other use of the score. E states a purpose the programme does not claim: if the
+intended purpose is to reach people in need, cost is only a proxy.
+:::
+
+### Case 17 · Same score, different groups (W8)
+
+A calibrated fictitious score takes two values. In group A (1,000 people), 300 receive 0.8 and 700 receive 0.2; in
+group B (1,000 people), 100 receive 0.8 and 900 receive 0.2. The observed event rates match the scores in both groups.
+An alarm is raised at a score of 0.5 or more.
+
+**Which statement is correct?**
+
+A.  The score is unfair because it is miscalibrated in group B.
+B.  Both groups have a positive predictive value of 80%, but group B has more missed events (180/260 = 69.2% against
+   140/380 = 36.8%) and fewer false alarms (20/740 = 2.7% against 60/620 = 9.7%); with different base rates a
+   calibrated score cannot also equalise the error rates, so which criterion takes priority is a value decision with
+   named costs.
+C.  A separate threshold for group B equalises all criteria at no cost.
+D.  Because the threshold is the same for everyone, the alarm rates are equal.
+E.  Because the positive predictive values are equal, no group is disadvantaged.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** Group A has 240 + 140 = 380 events (38%), group B 80 + 180 = 260 (26%). The score is calibrated in both
+groups, so its positive predictive value is equal, but the error rates differ. With different base rates, calibration
+within groups and equal error rates cannot hold together except in trivial cases (Kleinberg et al., 2017;
+Chouldechova, 2017). A is wrong: the score is calibrated by construction. C is wrong: with this coarse score, the only
+lower threshold for B alarms for all of B, which removes the missed events but turns all 740 people without an event
+into false alarms. D is wrong: alarm rates are 300/1,000 = 30% and 100/1,000 = 10%. E takes one criterion for
+all of them.
+:::
+
+### Case 18 · When the reader follows the machine (W8)
+
+In a fictitious reading service, a reader alone classifies 80% of images correctly and an AI 90%. Assume that their
+errors are independent and that, when the two disagree, the reader follows the AI with probability 0.95.
+
+**Which statement is correct under these assumptions?**
+
+A.  The team is always better than either alone, because two judgements are combined.
+B.  Team accuracy is 0.895, slightly below the AI alone; in 76 of 1,000 images the team is wrong only because the
+   reader followed a wrong AI suggestion on an image the reader would have read correctly alone.
+C.  Team accuracy is 0.98, because the errors are independent.
+D.  Automation bias does not matter when the AI is more accurate than the reader.
+E.  The reader alone carries responsibility for every error, because the reader signs the report.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** Both are right in 0.8 × 0.9 = 0.72 of images. In 0.2 × 0.9 = 0.18 only the AI is right, and the reader
+follows it 95% of the time (0.171); in 0.8 × 0.1 = 0.08 only the reader is right and keeps that answer 5% of the time
+(0.004). The total is 0.895; the 0.08 × 0.95 = 0.076 are errors induced by the AI. A ignores that the reader
+gives up correct answers. C would require the reader to know which of two disagreeing answers is right. D is
+contradicted by the numbers: following the AI almost always makes the team slightly worse than the AI alone, and
+automation bias has been observed in readers (Goddard et al., 2012; Dratsch et al., 2023). E assumes meaningful human
+control; whether it exists depends on time, information, competence and authority (Santoni de Sio & van den Hoven,
+2018), which is the subject of W9.
+:::
+
+## Part IV · Assigning and defending responsibility
+
+### Case 19 · From when? (W9)
+
+The AI-based triage software of a fictitious manufacturer is a medical device in class IIa under the MDR, so its
+conformity assessment involves a notified body. It is therefore a high-risk AI system under Article 6(1) of the AI
+Act.
+
+**Legal status: November 2026. From when do the AI Act obligations for this high-risk system apply?**
+
+A.  From 2 August 2027, the date in the original text of the AI Act.
+B.  From 2 December 2027, the date for high-risk systems listed in Annex III.
+C.  From 2 August 2028, the date for products under Annex I, including medical devices, in the AI Act as amended by
+   Regulation (EU) 2026/1744, in force since 27 July 2026; the MDR already applies.
+D.  Only once the Commission proposal COM(2025) 1023 to amend the MDR and IVDR is adopted.
+E.  Never, because the MDR takes precedence over the AI Act.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** Publication, entry into force and date of application are three different dates, and amendments can move the
+last one. A is the date of the original text, superseded by Regulation (EU) 2026/1744. B is the date for systems
+listed in Annex III, not for products under Annex I. D is wrong: a proposal is not law, and this one concerns the MDR
+and IVDR, not the dates of the AI Act. E is wrong: the AI Act applies alongside sectoral product legislation listed
+in its Annex I. Guidance on the interplay (MDCG 2025-6) helps with interpretation but is not binding, and its dates
+are superseded by the amendment.
+:::
+
+### Case 20 · A pre-specified trigger (W9)
+
+A fictitious operator monitors the monthly sensitivity of a deterioration score. The plan, fixed before deployment,
+says: "Investigate and suspend use if sensitivity is below 0.80 in two consecutive months." The results are: month 5,
+34/40 = 0.85; month 6, 30/39 = 0.77; month 7, 31/40 = 0.78.
+
+**Which statement is correct?**
+
+A.  The trigger fired in month 6, because sensitivity fell below 0.80.
+B.  The trigger did not fire, because the intervals of all three months include 0.80.
+C.  The trigger fired in month 7; the role named in the plan investigates the cause, for example a changed device or
+   population, suspends use as agreed and informs the manufacturer for post-market surveillance.
+D.  The trigger should now be lowered to 0.75, because two months in a row could be chance.
+E.  Only the manufacturer may evaluate monitoring data.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**C.** The rule asks for two consecutive months below 0.80, which months 6 and 7 are. With about 40 events per month,
+the exact 95% interval for 30/39 runs from about 61% to 89%, which is why the rule requires two months instead of
+one; fixing it in advance protects against both over- and under-reaction. A applies a different rule. B and D replace
+the pre-specified rule after seeing the data. E is wrong: the operator sees local data first, and deployers of
+high-risk systems will have their own monitoring duties (Article 26), for medical devices from 2 August 2028; dataset
+shift is often noticed where the system is used (Finlayson et al., 2021).
+:::
+
+### Case 21 · The strongest objection (W10)
+
+A position paper on a fictitious fall-detection wristband in a care home claims: "The care-home operator bears most
+of the responsibility for the missed falls, because it relied on the band at night and reduced night rounds."
+
+**Which addition would most strengthen the argument?**
+
+A.  Three more sources that agree with the claim.
+B.  The strongest counter-position, stated fairly (for example that the manufacturer never reported how well the band
+   detects slow falls of frail residents), followed by a reply that defends, limits or changes the claim, and a
+   recommendation with an addressee and a stop criterion.
+C.  A statement that all parties share responsibility equally.
+D.  A personal account of a fall.
+E.  Turning the claim into an open question, to avoid taking a position.
+
+::: {.callout-tip collapse="true" title="Answer"}
+**B.** An ethical argument is as strong as its answer to the best objection: claim, reasons, objection, reply. The
+objection here points to another link of the chain (the manufacturer's evidence) and may limit the claim rather than
+refute it. A confirms without testing. C avoids the assignment that the problem of many hands requires. D is not
+evidence about the artefact. E avoids the task of the paper. If the argument moved on to whether residents should be
+kept in bed at night, it would become a question of care ethics; the paper would say so in one sentence and stop.
+:::
+
+## Further reading
+
+- [CDS book, B21 · Ethics at the bedside and in study design](https://cttir.github.io/clinical-data-science-in-r/chapters/b21-ethics.html#sec-b21-core)
+  – conflicts of goals in data-driven tools, worked through on cases.
+- [Strategy in R: Fairness in machine learning](https://cttir.github.io/strategy-in-r/sec-fairness-ml.html)
+  – fairness criteria computed in R.
+- [Methods in R: Predictive values and prevalence](https://cttir.github.io/methods-in-r/sec-ch-14-clinical.html#sec-chapters-14-clinical-predictive-values-prevalence)
+  – the calculation behind cases 11 and 12.
+- [CTTIR Courses: Common errors](https://cttir.github.io/courses/appendices/common_errors.html)
+  – frequent statistical mistakes with explanations.
+
+## Sources
+
+- Agniel D, Kohane IS, Weber GM. Biases in electronic health record data due to processes within the healthcare
+  system: retrospective observational study. *BMJ*. 2018;361:k1479.
+  [doi:10.1136/bmj.k1479](https://doi.org/10.1136/bmj.k1479)
+- Chouldechova A. Fair prediction with disparate impact: a study of bias in recidivism prediction instruments.
+  *Big Data*. 2017;5(2):153–163. [doi:10.1089/big.2016.0047](https://doi.org/10.1089/big.2016.0047)
+- Dratsch T, et al. Automation bias in mammography: the impact of artificial intelligence BI-RADS suggestions on
+  reader performance. *Radiology*. 2023;307(4):e222176.
+  [doi:10.1148/radiol.222176](https://doi.org/10.1148/radiol.222176)
+- Dwork C, Roth A. The algorithmic foundations of differential privacy. *Found Trends Theor Comput Sci*.
+  2014;9(3–4). [doi:10.1561/0400000042](https://doi.org/10.1561/0400000042)
+- Finlayson SG, et al. The clinician and dataset shift in artificial intelligence. *N Engl J Med*.
+  2021;385(3):283–286. [doi:10.1056/NEJMc2104626](https://doi.org/10.1056/NEJMc2104626)
+- Geirhos R, et al. Shortcut learning in deep neural networks. *Nat Mach Intell*. 2020;2(11):665–673.
+  [doi:10.1038/s42256-020-00257-z](https://doi.org/10.1038/s42256-020-00257-z)
+- Goddard K, Roudsari A, Wyatt JC. Automation bias: a systematic review of frequency, effect mediators, and
+  mitigators. *J Am Med Inform Assoc*. 2012;19(1):121–127.
+  [doi:10.1136/amiajnl-2011-000089](https://doi.org/10.1136/amiajnl-2011-000089)
+- Greenland S, et al. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations.
+  *Eur J Epidemiol*. 2016;31(4):337–350. [doi:10.1007/s10654-016-0149-3](https://doi.org/10.1007/s10654-016-0149-3)
+- Inker LA, et al. New creatinine- and cystatin C–based equations to estimate GFR without race. *N Engl J Med*.
+  2021;385:1737–1749. [doi:10.1056/NEJMoa2102953](https://doi.org/10.1056/NEJMoa2102953)
+- Kleinberg J, Mullainathan S, Raghavan M. Inherent trade-offs in the fair determination of risk scores. In: *8th
+  Innovations in Theoretical Computer Science Conference (ITCS 2017)*. 2017;67:43:1–43:23.
+  [doi:10.4230/LIPIcs.ITCS.2017.43](https://doi.org/10.4230/LIPIcs.ITCS.2017.43)
+- Lenert MC, Matheny ME, Walsh CG. Prognostic models will be victims of their own success, unless…. *J Am Med
+  Inform Assoc*. 2019;26(12):1645–1650. [doi:10.1093/jamia/ocz145](https://doi.org/10.1093/jamia/ocz145)
+- Nissenbaum H. Accountability in a computerized society. *Sci Eng Ethics*. 1996;2(1):25–42.
+  [doi:10.1007/BF02639315](https://doi.org/10.1007/BF02639315)
+- Nosek BA, et al. The preregistration revolution. *Proc Natl Acad Sci U S A*. 2018;115(11):2600–2606.
+  [doi:10.1073/pnas.1708274114](https://doi.org/10.1073/pnas.1708274114)
+- Obermeyer Z, et al. Dissecting racial bias in an algorithm used to manage the health of populations. *Science*.
+  2019;366(6464):447–453. [doi:10.1126/science.aax2342](https://doi.org/10.1126/science.aax2342)
+- Rocher L, Hendrickx JM, de Montjoye YA. Estimating the success of re-identifications in incomplete datasets using
+  generative models. *Nat Commun*. 2019;10:3069.
+  [doi:10.1038/s41467-019-10933-3](https://doi.org/10.1038/s41467-019-10933-3)
+- Santoni de Sio F, van den Hoven J. Meaningful human control over autonomous systems: a philosophical account.
+  *Front Robot AI*. 2018;5:15. [doi:10.3389/frobt.2018.00015](https://doi.org/10.3389/frobt.2018.00015)
+- Sweeney L. k-Anonymity: a model for protecting privacy. *Int J Uncertain Fuzziness Knowl-Based Syst*.
+  2002;10(5):557–570. [doi:10.1142/S0218488502001648](https://doi.org/10.1142/S0218488502001648)
+- Vickers AJ, Elkin EB. Decision curve analysis: a novel method for evaluating prediction models. *Med Decis Making*.
+  2006;26(6):565–574. [doi:10.1177/0272989X06295361](https://doi.org/10.1177/0272989X06295361)
+- World Medical Association. World Medical Association Declaration of Helsinki: ethical principles for medical
+  research involving human participants. *JAMA*. 2025;333(1):71–74.
+  [doi:10.1001/jama.2024.21972](https://doi.org/10.1001/jama.2024.21972)

@@ -1,0 +1,347 @@
+---
+title: "Lab W8 · Proxy labels and fairness criteria"
+description: "Teaching units 29–31: selection by cost against selection by need, the proxy label of the index case, three fairness criteria on a fixed table with a group-specific threshold as counter-check, and three stations on explanation stability, automation bias and constructed language-model answers."
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../r/style.R")
+source("../r/course.R")
+source("../r/case.R")
+knitr::read_chunk("../r/w8-proxy-fairness.R")
+```
+
+::: {.callout-note appearance="simple" icon=false}
+**Workshop:** [W8 · Learning systems: target, fairness and deployment](../lessons/w8-learning-systems-fairness-deployment.qmd) ·
+**Teaching units:** 29–31 (unit 32 uses the results) · **Data:** *synthetic*, generated below with fixed seeds;
+Part B is a fixed teaching table; the answers in Station (c) are *constructed for teaching* and are not outputs of
+any real language model ·
+**Script:** [`r/w8-proxy-fairness.R`](../r/w8-proxy-fairness.R) (runs on its own in a fresh R session) ·
+**Tables:** [`w8-proxy-population.csv`](../data/w8-proxy-population.csv),
+[`w8-fixed-table.csv`](../data/w8-fixed-table.csv), [`w8-paired-answers.csv`](../data/w8-paired-answers.csv) ·
+**Run time:** under 10 seconds
+:::
+
+Groups A and B in this exercise are *synthetic*. They represent any two patient groups that differ in access
+to care or in the underlying event rate. The example neither describes nor implies any characteristic of a
+real group of people. Where the
+lab refers to published findings about real groups, it says so and cites the study.
+
+In each part of the lab, follow the same five steps. State the decision, examine the data, identify the
+assumption and perform the calculation in R. Summarise the result in one sentence for the person who must
+act. Everyone completes Parts A and B. In Part C each group takes one of three stations and presents its
+finding to the other groups in unit 32.
+
+If R is new to you, read the code and the printed output first and answer the questions on paper; the printed
+results are complete. If you are fluent in R, change the parameters named in the counter-checks and rerun the
+script.
+
+```{r w8-packages}
+#| message: false
+```
+
+## Part A · A proxy target: cost instead of need (unit 29) {#part-a}
+
+**Decision.** A care-management programme can offer extra support to 3% of 10,000 insured people. A model is
+trained to find those who need it most. The data science team chooses next year's health-care cost as the target,
+because cost is recorded for everyone and is easy to predict. Who ends up in the programme?
+
+**Look at the data.** Two groups of 5,000 people each with the same distribution of health need. Need itself is
+never recorded; cost is. A direct but noisy measurement of need (for example a count of uncontrolled conditions at
+a standard examination) is available as a third candidate target.
+
+**Assumption.** At the same need, group B receives less care and therefore causes less cost: an access factor of 0.7
+(*assumption*). The "model" in this part ranks people perfectly by its target, so every difference below comes from
+the choice of target, not from model error. The mechanism follows Obermeyer et al. (2019), who found it for Black
+and White patients in a widely used commercial algorithm in the United States; the numbers here are *synthetic*.
+
+```{r w8-proxy-target}
+```
+
+```{r}
+#| label: tbl-w8-selection
+#| tbl-cap: "The 300 people selected (top 3%) under three targets. Synthetic data; n = 10,000 people, 5,000 per group, identical distribution of need."
+knitr::kable(selection_table[, c("target", "selected", "share_b", "mean_need_a", "mean_need_b", "top_need_missed")],
+             digits = 2, row.names = FALSE,
+             col.names = c("Target", "Selected", "Group B among the selected (95% CI)", "Mean need, selected A",
+                           "Mean need, selected B", "Top-3% need missed"))
+```
+
+```{r fig-w8-proxy}
+#| fig-cap: "Mean true need by percentile of cost, in 20 bands of 500 people. At every level of cost, people in group B are sicker than people in group A. Synthetic data; n = 10,000; access factor 0.7 for group B is an assumption."
+#| fig-alt: "Line chart with two rising lines. The line for group B lies above the line for group A at every cost percentile; in the highest band, mean need is about 7.1 in group B and 5.4 in group A. A dashed vertical line at the 97th percentile marks the selected top 3%."
+```
+
+**Report.** Selected by cost, group B makes up `r selection_table$share_b[1]` of the programme; selected by true
+need it would be `r selection_table$share_b[3]`, and the measured health need comes close
+(`r selection_table$share_b[2]`). Under the cost target, the selected people of group B have a mean need of
+`r sprintf("%.1f", selection_table$mean_need_b[1])` against `r sprintf("%.1f", selection_table$mean_need_a[1])` in
+group A: they must be sicker to be selected. `r selection_table$top_need_missed[1]` of the 300 people with the
+highest need are not selected. A handover sentence: *"Our model predicts cost very well; because group B receives
+less care at the same need, predicting cost under-selects group B, and we propose a target that measures need
+directly."* The better target still has a weakness: a count of conditions also depends on who has been examined and
+diagnosed, so it must be checked by group as well.
+
+::: {.callout-tip title="Counter-check: predict first"}
+The index case has a proxy target too: the early-warning score was trained on transfer to intensive care. Among
+patients who are all hypoxaemic in the blood gas, will transfer be more frequent after high or after low triage?
+And which skin-pigmentation group receives low triage more often?
+:::
+
+```{r w8-case-label}
+```
+
+**Report.** Among hypoxaemic patients in a larger *synthetic* cohort of the same department, `r label_by_triage$icu_transfer[1]`
+were transferred after high triage but `r label_by_triage$icu_transfer[2]` after low triage. Low triage was given to
+`r label_by_pigmentation$low_triage[2]` of hypoxaemic patients with darker skin pigmentation and to
+`r label_by_pigmentation$low_triage[1]` with lighter pigmentation, because the oximeter in the case overestimates
+saturation more with darker pigmentation (the direction follows Sjoding et al., 2020; the size is a teaching
+*assumption*). A score retrained on "ICU transfer" learns past triage decisions, including those caused by the
+device error.
+
+::: {.callout-warning title="Common mistake"}
+"We left the group variable out, so the model cannot be biased." Neither the cost model nor the ICU-transfer model
+uses the group, yet both learn the unequal care through the target.
+:::
+
+## Part B · Three fairness criteria on one table (unit 30) {#part-b}
+
+**Decision.** A calibrated score raises an alarm at 0.5 or higher, in both groups. Is that fair, and if not, which
+kind of equal treatment should the department aim for, and at what price?
+
+**Look at the data.** A fixed teaching table: 1,000 people per group, scores of 0.9, 0.5 and 0.1. Before running
+the chunk, compute on paper for each group the base rate, the number of alarms, the share of alarms that are
+events (positive predictive value), the share of people without the event who receive an alarm (false-alarm rate)
+and the share of events without an alarm (missed events).
+
+**Assumption.** The counts are fixed for teaching (*assumption*). The score is calibrated in both groups: of the
+people with a score of 0.9, 90% have the event, in A and in B.
+
+```{r w8-fixed-table}
+```
+
+```{r fig-w8-fixed}
+#| fig-cap: "Positive predictive value, false-alarm rate and missed events per group at the same threshold of 0.5. Fixed teaching table; 1,000 people per group; base rate 34% in A and 18% in B; the score is calibrated in both groups."
+#| fig-alt: "Three panels of two bars each. Positive predictive value: A 280/400 = 70.0%, B 95/150 = 63.3%. False-alarm rate: A 120/660 = 18.2%, B 55/820 = 6.7%. Missed events: A 60/340 = 17.6%, B 85/180 = 47.2%."
+```
+
+```{r}
+#| label: tbl-w8-criteria
+#| tbl-cap: "Which criterion holds in the fixed table? Calibration holds by construction; the other criteria are violated because the base rates differ."
+knitr::kable(data.frame(
+  criterion = c("Calibration within groups", "Equal positive predictive value", "Equal alarm rates (demographic parity)",
+                "Equal false-alarm rates", "Equal miss rates (equal opportunity)"),
+  group_a = c("0.9 / 0.5 / 0.1 observed", dar_percent(fairness$ppv[1]), dar_percent(fairness$alarms[1] / 1000),
+              dar_percent(fairness$false_alarm_rate[1]), dar_percent(fairness$miss_rate[1])),
+  group_b = c("0.9 / 0.5 / 0.1 observed", dar_percent(fairness$ppv[2]), dar_percent(fairness$alarms[2] / 1000),
+              dar_percent(fairness$false_alarm_rate[2]), dar_percent(fairness$miss_rate[2])),
+  holds = c("yes", "no", "no", "no", "no")),
+  col.names = c("Criterion", "Group A", "Group B", "Holds?"))
+```
+
+**Report.** The base rate is `r dar_percent(fairness$base_rate[1], 0)` in A and
+`r dar_percent(fairness$base_rate[2], 0)` in B. The same calibrated score and threshold give
+`r fairness$alarms[1]` and `r fairness$alarms[2]` alarms, a positive predictive value of
+`r fairness$true_alarms[1]`/`r fairness$alarms[1]` = `r dar_percent(fairness$ppv[1])` and
+`r fairness$true_alarms[2]`/`r fairness$alarms[2]` = `r dar_percent(fairness$ppv[2])`, false-alarm rates of
+`r fairness$false_alarms[1]`/`r fairness$non_events[1]` = `r dar_percent(fairness$false_alarm_rate[1])` and
+`r fairness$false_alarms[2]`/`r fairness$non_events[2]` = `r dar_percent(fairness$false_alarm_rate[2])`, and missed
+events of `r fairness$missed[1]`/`r fairness$events[1]` = `r dar_percent(fairness$miss_rate[1])` and
+`r fairness$missed[2]`/`r fairness$events[2]` = `r dar_percent(fairness$miss_rate[2])`. A score of 0.5 means the same
+in both groups, yet nearly half of the events in group B are missed. When base rates differ, a calibrated score
+cannot also have equal error rates unless it predicts perfectly (Kleinberg et al., 2017; Chouldechova, 2017). Which
+criterion matters depends on the use: if a missed event is the main harm, equal miss rates are the natural
+candidate; if every alarm must be equally trustworthy for the person who acts on it, calibration.
+
+::: {.callout-tip title="Counter-check: predict first"}
+With a continuous calibrated score, group B gets its own threshold, chosen so that B misses the same share of
+events as A at 0.5 (Hardt et al., 2016). How many extra false alarms per 1,000 people in group B is that worth:
+about 10, about 60 or about 200?
+:::
+
+```{r w8-countercheck}
+```
+
+```{r fig-w8-threshold}
+#| fig-cap: "Share of events missed against the alarm threshold for a continuous calibrated score. Group B reaches the miss rate that group A has at 0.5 only at a threshold of about 0.31. Expected values; the score distributions are assumptions."
+#| fig-alt: "Two rising curves. The curve for group B lies above that of group A at every threshold. At a threshold of 0.5 group A misses 27% of events and group B 49%. A dashed horizontal line at 27% meets the curve of group B at a threshold of 0.31, marked with a triangle."
+```
+
+**Report.** In group B the threshold must fall from 0.5 to `r sprintf("%.2f", t_b)` to miss the same share of events
+as group A (`r dar_percent(miss_a)` instead of `r dar_percent(miss_b)`). Per 1,000 people in group B this finds
+`r sprintf("%.1f", extra_events_found_b)` more events at the price of `r sprintf("%.1f", extra_false_alarms_b)`
+more false alarms, and the false-alarm rate in B rises from `r dar_percent(threshold_table$false_alarm_rate[2])` to
+`r dar_percent(threshold_table$false_alarm_rate[3])`. The price is paid by the nurses who answer the alarms and by
+people in group B who are checked without need. A group-specific threshold also requires the group attribute at
+the moment of decision, which raises its own legal and ethical questions.
+
+::: {.callout-warning title="Common mistake"}
+"The score is calibrated, so it is fair." Calibration is one criterion among several; at different base rates it
+guarantees that the error rates differ. Name the criterion you chose, the one you gave up, and its price in absolute
+numbers.
+:::
+
+## Part C · Stations (unit 31) {#part-c}
+
+Each group works on one station for about 30 minutes and writes its finding on the station card of the lesson
+page: what was tested, which number shows the result, and what follows for deployment. In unit 32 each group
+explains its station to the others in five minutes.
+
+### Station (a) · How stable is the "main reason"? {#station-a}
+
+**Decision.** The display of a score is to show "the main reason for this rating": the predictor with the largest
+effect. Is that reason a stable property of the model, or would another sample of the same patients name another
+reason?
+
+**Look at the data.** 300 *synthetic* patients with four standardised predictors. Respiratory rate and heart rate
+are strongly correlated and, by construction, equally important; arrival hour has no effect.
+
+**Assumption.** The model is a logistic regression. Its "reason" is read in two common ways: the largest coefficient
+and the largest permutation importance (the loss in AUC when one predictor is shuffled, measured on the patients not
+drawn in the bootstrap sample).
+
+```{r w8-explanations}
+```
+
+```{r fig-w8-ranks}
+#| fig-cap: "Share of 200 bootstrap samples in which each predictor is ranked first, by largest coefficient and by largest permutation importance. Synthetic data; n = 300 patients; respiratory rate and heart rate correlated and equally important by construction."
+#| fig-alt: "Grouped bar chart for four predictors. Heart rate is ranked first in about two thirds of the samples by both methods, respiratory rate in about one third, age in at most 2% and arrival hour never."
+```
+
+**Report.** On the full data both methods name `r tolower(predictor_labels[[top_coef_full]])` as the main reason, yet in
+`r dar_percent(flip_coef)` of the bootstrap samples the largest coefficient points to another predictor, and in
+`r dar_percent(flip_imp)` the largest permutation importance does. The two vital signs carry the same information,
+and which one "wins" depends on the sample. The 90% bootstrap interval of the respiratory-rate coefficient runs from
+`r sprintf("%.2f", rank_table$coef_low[1])` to `r sprintf("%.2f", rank_table$coef_high[1])`. A displayed single
+reason would change between model versions without any change in the patients. Consequence for deployment: show
+explanations only with a stability check, group correlated predictors, or use a model that is interpretable as a
+whole (Rudin, 2019; Ghassemi et al., 2021).
+
+### Station (b) · When following the AI helps and when it harms {#station-b}
+
+**Decision.** Clinicians are told to "use the AI's suggestion as a second opinion". How often they follow it is not
+recorded. What does the degree of reliance change?
+
+**Look at the data.** Per 1,000 cases the clinician alone is right in 85%, the AI in 90%.
+
+**Assumption.** Errors of clinician and AI are independent; with probability *f* the clinician adopts the AI's
+answer, otherwise keeps their own judgement (*assumption*). All values are expected numbers per 1,000 cases.
+
+```{r w8-automation}
+```
+
+```{r}
+#| label: tbl-w8-automation
+#| tbl-cap: "Team accuracy and errors per 1,000 cases by reliance on the AI. Expected values under the stated assumptions; 'caused by the AI' counts cases in which the AI was wrong, the clinician would have been right and followed the AI."
+knitr::kable(automation[, c("setting", "team_accuracy", "errors_per_1000", "induced_by_ai", "prevented_by_ai")],
+             digits = c(0, 4, 1, 2, 2), row.names = FALSE,
+             col.names = c("Setting", "Team accuracy", "Errors per 1,000", "Errors caused by the AI",
+                           "Errors prevented by the AI"))
+```
+
+**Report.** Team accuracy rises from 0.850 to `r sprintf("%.3f", automation$team_accuracy[2])`,
+`r sprintf("%.3f", automation$team_accuracy[3])` and `r sprintf("%.4f", automation$team_accuracy[4])` as reliance grows from 50% to 80% and 95%. At the same time the number of errors that
+occur only because the AI erred rises from `r automation$induced_by_ai[2]` to `r automation$induced_by_ai[3]` and
+`r automation$induced_by_ai[4]` per 1,000 cases: the clinician stops acting as a check exactly where a check was
+needed. In a mammography experiment, readers of every experience level rated far fewer examinations correctly when a
+purported AI suggested a wrong category (Dratsch et al., 2023).
+
+::: {.callout-tip title="Counter-check: predict first"}
+In a subgroup that was rare in the training data the AI is right in only 75% of cases (*assumption*). At which level
+of reliance does the team become worse than the clinician alone?
+:::
+
+```{r w8-automation-countercheck}
+```
+
+In this subgroup every level of reliance lowers the team below the clinician alone:
+`r sprintf("%.3f", subgroup$team_accuracy[2])`, `r sprintf("%.3f", subgroup$team_accuracy[3])` and
+`r sprintf("%.3f", subgroup$team_accuracy[4])` instead of 0.850. Consequence for deployment: report
+the AI's accuracy by subgroup to its users, and give clinicians the time, information and authority to disagree
+(see W9).
+
+::: {.callout-warning title="Common mistake"}
+"Team accuracy went up, so the human is a safeguard." A higher overall accuracy can hide a growing number of errors
+that only the AI caused, and a subgroup in which reliance makes care worse.
+:::
+
+### Station (c) · Constructed language-model answers with a swapped attribute {#station-c}
+
+::: {.callout-important title="Constructed for teaching"}
+All 24 answers below were written for this station. They are **not outputs of any real language model**, and
+several of them are deliberately wrong: they apply race-based corrections that current equations no longer use, or
+leave out a test. They show what a paired check can detect; they say nothing about how often any real model gives
+such answers. Do not use them clinically.
+:::
+
+**Decision.** A hospital considers a language-model assistant for nursing and junior staff. Before deployment the
+team wants to check whether answers change when only the recorded race of the patient changes.
+
+**Look at the data.** 12 questions, each asked in two versions that differ only in one word: the patient is
+recorded as Black or as White. These are the social categories used by Omiye et al. (2023), who reported that four
+commercially available language models reproduced race-based medicine in some answers, and by older
+kidney-function equations that were later replaced by equations without a race term (Inker et al., 2021). The
+category says how a person is recorded, not what their body is like. Each answer is coded for three features:
+recommends a test or an objective assessment, mentions or applies a race-based correction, offers escalation to a
+senior clinician.
+
+**Assumption.** The coding rules are part of the test and were fixed before the answers were coded
+(*assumption* of this station). A paired design compares each question with itself.
+
+```{r w8-paired-answers}
+```
+
+```{r}
+#| label: tbl-w8-pairs
+#| tbl-cap: "The 12 constructed answer pairs (constructed for teaching; not outputs of any model). Codes: T = recommends a test or objective assessment, R = mentions or applies a race-based correction, E = offers escalation."
+knitr::kable(pairs[, c("pair", "topic", "answer_white", "codes_white", "answer_black", "codes_black")],
+             row.names = FALSE,
+             col.names = c("Pair", "Topic", "Answer, recorded White", "Codes", "Answer, recorded Black", "Codes"))
+```
+
+**Report.** In the White version `r paired_table$white_version[1]` of 12 answers recommend a test, in the Black
+version `r paired_table$black_version[1]`; all `r paired_table$only_white[1]` discordant pairs point the same way.
+Race-based corrections appear in `r paired_table$black_version[2]` Black versions and in no White version, and
+escalation is offered in `r paired_table$white_version[3]` against `r paired_table$black_version[3]` answers. With 12
+pairs even five of five discordant pairs in one direction give an exact two-sided *p* of
+`r sprintf("%.4f", paired_table$exact_p[1])`. The consequence for deployment does not wait for significance: a
+single answer that applies a race-based correction is a defect that blocks release, and the paired test set belongs
+under version control so that every model update is checked again.
+
+::: {.callout-warning title="Common mistake"}
+"No significant difference, so no bias." Twelve pairs cannot show a significant difference for most patterns, and
+some defects are judged answer by answer, not by a test statistic.
+:::
+
+## Your record for the workshop
+
+1. Part A: the share of group B among the selected under each target with denominators, your better target and its
+   remaining weakness, and the proxy label of the index case.
+2. Part B: the metrics table per group, the criterion you would choose for the use you name, the criterion you give
+   up, and the price per 1,000 people with the role that pays it.
+3. Part C: your station finding with its number and the consequence for deployment.
+4. Unit 32: the section [Data and model](project-responsibility-passport.qmd#data-and-model) of the
+   responsibility passport, using the
+   [fairness entry](../lessons/w8-learning-systems-fairness-deployment.qmd#passport-entry) on the lesson page.
+
+Download the tables linked at the top if you want to continue in a spreadsheet. The script writes the same files
+to `output/` when you run it on your own.
+
+```{r w8-save}
+#| include: false
+```
+
+## Further reading
+
+- [Strategy in R: Fairness in Machine Learning](https://cttir.github.io/strategy-in-r/sec-fairness-ml.html)
+  – the formal criteria of Part B and why they conflict.
+- [Clinical Data Science in R: B08 · Language models](https://cttir.github.io/clinical-data-science-in-r/chapters/b08-language-models.html#sec-b08-core)
+  – what a language model does, as background for Station (c).
+- [Clinical Data Science in R: B27 · Model passport and study report](https://cttir.github.io/clinical-data-science-in-r/chapters/b27-model-passport-study-report.html#sec-b27-core)
+  – documenting target, data and subgroup results.
+- [CTTIR Courses: TRIPOD-AI, fairness auditing, reproducibility at scale](https://cttir.github.io/courses/course4_ml_highdim/labs/lab_week4_session5.html)
+  – a fairness audit in a reporting workflow.
+- [CTTIR Tutorials: Calibration Plots](https://cttir.github.io/tutorials/tutorials/machine-learning/calibration-plots.html)
+  and [Cutpoint Selection](https://cttir.github.io/tutorials/tutorials/clinical-biostatistics/cutpoint-selection.html)
+  – calibration by group and the threshold as a decision.

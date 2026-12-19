@@ -1,0 +1,139 @@
+---
+title: "Project brief: position paper and cases"
+description: "The individual position paper that runs through all four parts: what to hand in, the structure of the argument, milestones in units 12, 32 and 38, six selectable cases with a minimum requirement each, length, presentation and rules for data, sources and tools."
+---
+
+Throughout the course, each participant prepares a **position paper** addressing the guiding question for one
+case from medical technology, data science or AI.
+
+> *When a data-driven or AI-supported decision in medicine goes wrong, who is responsible, and how could it have
+> been prevented?*
+
+Each person builds the paper step by step, from an outline in W3 to a defended position in the presentation and
+colloquium. The paper is a structured ethical argument about a technical artefact: a device, a data set, a metric,
+a model or a process. It is assessed with the [rubric](project-rubric.qmd) and counts 30% in runs of the course that
+are graded (proposal: individual examination 50%, position paper with responsibility passport 30%, presentation with
+colloquium 20%; see the [syllabus](../syllabus.qmd#assessment)). The course team announces the conditions that apply
+before the course starts.
+
+Your group's **case journal**, in which the index case is re-assessed after every workshop, is your raw material.
+You may draw on it, but the argument, the counter-check and the passport you hand in are your own.
+
+## What you hand in
+
+| Document | Length | Content |
+|---|---|---|
+| **Position paper** | about 3,000 words (2,500 to 3,500), excluding sources and annexes | A structured ethical argument on one case: question, facts, counter-check, argument with counter-position, legal and governance placement, responsibility and recommendation (structure below). |
+| **Responsibility passport** (mandatory annex) | two to three pages | A header, the section "Data and model", one row per link of the chain from sensor to affected person, and the section "Assignment and recommendation". Template and worked example: [responsibility passport](project-responsibility-passport.qmd). |
+| **Quantitative counter-check** | half a page in the paper, plus its source | One number that could have refuted your claim, with its denominator and uncertainty. Either a commented R script with a start command (for example `Rscript position-paper.R`) that runs in a fresh R session, or a prepared output from one of the labs with the number recomputed by hand and every step shown. |
+| **Declaration of AI use** | a short table | Required for every paper (see [rules](#rules)). Without the declaration of AI use the paper is incomplete and is returned for completion before it is scored; the 5% criterion "Sources and labelling" assesses sources and labelling, not the declaration. |
+
+: Documents of the position paper. {#tbl-brief-documents}
+
+A counter-check that weakens your claim is a complete result, provided you report it and change the claim
+accordingly. A paper that hides it is not.
+
+## Structure of the position paper
+
+The seven sections match the seven criteria of the [rubric](project-rubric.qmd), so you can check each one before
+you hand it in.
+
+| Section | What it must do | Rubric criterion (weight) |
+|---|---|---|
+| 1 · Question, case and demarcation | State the question for one artefact and one decision. Describe the case in its chain. Name in one sentence the point at which the question would become clinical ethics, and leave it aside. | Question, case and demarcation (10%) |
+| 2 · Technical and data facts | Describe the artefact, its data, its target, its threshold and its known errors, each with a source and a data status label. | Technical and data facts (20%) |
+| 3 · Quantitative counter-check | Report the number that could have refuted your claim, with denominator and interval, and what it changes. | Quantitative counter-check (15%) |
+| 4 · Ethical argument | Claim, reasons, the strongest objection stated fairly, and your reply. Use ethical theories as test questions to the technical decision, not as a survey of theories. | Ethical argument with counter-position (25%) |
+| 5 · Legal and governance placement | Place the case in binding law, guidance and interpretation, kept distinguishable. Separate publication, entry into force and date of application. State "Legal status: November 2026" or the later date you checked. Mark local rules as *open*. | Legal and governance placement (10%) |
+| 6 · Responsibility and recommendation | Assign a responsible role to every link, name the gap where no role holds responsibility, and give a recommendation with an addressee, a condition and a stop criterion. | Responsibility assignment and recommendation (15%) |
+| 7 · Sources | Every claim about a source with the passage it rests on; every number labelled. | Sources and labelling (5%) |
+
+: Sections of the position paper and the rubric criteria they serve. {#tbl-brief-structure}
+
+**Demarcation.** The paper is about technology, data and AI ethics in medicine. Clinical ethics and ethics
+consultation, the clinician–patient relationship, beginning and end of life and the general allocation of resources
+are not its topic. If your argument reaches one of these questions, say so in one sentence and stop there; this is
+part of criterion 1, not a weakness.
+
+## Milestones
+
+| Unit | Milestone | Feedback |
+|---|---|---|
+| 01 | Position card: how you would distribute responsibility in the index case before any information ([pre/post positioning](project-colloquium.qmd#pre-post-positioning)) | None; you revisit it in unit 37 |
+| 08 | Argument sketch (claim, reasons, objection, reply) from the structured controversy in [W2](../lessons/w2-ethical-tools-values-in-artefacts.qmd) | Peer feedback in the unit |
+| **12** | **Outline** of the position paper: chosen case, question, demarcation sentence, planned counter-check ([W3](../lessons/w3-research-ethics-and-consent.qmd)) | Course team, written comments within one week |
+| **32** | **Section "Data and model"** of the responsibility passport for your case ([W8](../lessons/w8-learning-systems-fairness-deployment.qmd)) | Exchange at the stations of unit 32 |
+| 37 | Revised position card with a reason for every change ([W10](../lessons/w10-synthesis-and-position.qmd)) | None |
+| **38** | **Draft for peer review**: complete paper with passport | A peer looks for the weakest justification and the missing responsibility ([feedback card](project-colloquium.qmd#peer-feedback-cards)) |
+| 39 | Rehearsal talk in the structured controversy | Feedback on the rehearsal |
+| — | Final submission (deadline set by the course team) | Assessment with the [rubric](project-rubric.qmd) |
+| — | Presentation (10 minutes) and colloquium (10–15 minutes) on a separately announced date | Assessment with the presentation and colloquium criteria |
+
+: Milestones of the position paper. The milestones in bold are required steps. {#tbl-brief-milestones}
+
+The individual examination and the presentations with colloquium take place on dates that the course team
+announces separately; they are not part of the 40 teaching units.
+
+## Six cases to choose from
+
+Each case starts from one or more labs, so that you begin with working code, synthetic data and a published
+counterexample. You may propose your own case if it starts from an artefact, meets the same kind of minimum
+requirement and uses only synthetic or published data; agree it with the course team by unit 12.
+
+| Case | Starting point | Question to argue | Minimum requirement |
+|---|---|---|---|
+| 1 · Pulse oximetry and the early-warning score | [Lab W1](lab-w1-following-the-chain.qmd), [Lab W6, Part D](lab-w6-screening-and-reference-intervals.qmd#part-d), [Lab W9](lab-w9-drift-and-monitoring.qmd) | Who is responsible for the missed hypoxaemia of the index patient, and which measure would have prevented it? | A chain with at least five links; occult and missed hypoxaemia by skin pigmentation with denominators, intervals and the caveat of small denominators; one link made to work correctly, with the changed decisions and the extra workload; a monitoring trigger with a responsible role. |
+| 2 · A pooled reference interval | [Lab W6, Part C](lab-w6-screening-and-reference-intervals.qmd#part-c) | Should a laboratory report a marker against a pooled or a group-specific reference interval? | Both intervals with the healthy people flagged per 1,000 in each group; which deviation becomes invisible under each variant; when partitioning protects and when it entrenches inequality, with the published eGFR example (Inker et al., 2021); the role that decides which interval is reported. |
+| 3 · A proxy target in care management | [Lab W8, Parts A and B](lab-w8-proxy-labels-and-fairness.qmd#part-a) | Should a care-management programme select people by predicted cost? | The share of the disadvantaged group among the selected under cost and under need; at least two fairness criteria computed with denominators; a better target together with its own measurement problem; the published counterexample (Obermeyer et al., 2019) with the passage it rests on. |
+| 4 · Re-identification in imaging data | [Lab W7, Part C](lab-w7-process-data-and-uniqueness.qmd#part-c), [Lab W4, Part A](lab-w4-anonymity-and-release.qmd#part-a) | May a collection of head MRI scans with age, sex and scan date be released for open research, and under which conditions? | Shares of unique records for at least three sets of quasi-identifiers on synthetic data; face reconstruction from MRI as a second route (Schwarz et al., 2019); one technical and one organisational measure, each with a testable check; the residual risk and the group that carries it. |
+| 5 · Consent in a routine-data study | [Lab W3](lab-w3-consent-selection.qmd), [case sheet W3, Part B](casebook-w3-ethics-review.qmd#part-b) | Which consent model should a routine-data study use that develops a deterioration score? | Event rate, calibration-in-the-large and AUC among consenters and in the full population, with denominators; the named bias; the review path with its legal source and the locally *open* question; the group that carries the burden under each consent model. |
+| 6 · Automation bias in image reading | [Lab W8, Part C](lab-w8-proxy-labels-and-fairness.qmd#part-c), [case sheet W9, card 3](casebook-w9-tabletop.qmd#card-3) | Who is responsible when a reader in a fictitious screening service follows a wrong AI suggestion? | Team accuracy and the errors that occur only because the AI erred, for at least two follow probabilities, with the assumption stated; published evidence on automation bias (Dratsch et al., 2023) with the passage; the four conditions of meaningful human control (time, information, competence, authority), each with an organisational measure. |
+
+: Six cases with their starting point, question and minimum requirement. {#tbl-brief-cases}
+
+## Presentation and colloquium
+
+You present your position in **ten minutes** and defend it in a **colloquium of 10 to 15 minutes**, on a date
+announced separately. The colloquium starts from your passport: expect a question on your counter-check, the
+strongest objection you did not answer, a variation of your case, and the date and status of a legal source you
+cite. Formats, roles and feedback cards are on the page [presentation, colloquium and evaluation](project-colloquium.qmd).
+
+## Rules for data, sources and tools {#rules}
+
+- Use only synthetic data or published figures. No patient data, no unpublished results, no real hospitals or
+  products as the subject of the case. Texts you construct yourself, for example answers of a language
+  model, are labelled "constructed for teaching".
+- Label every number as *synthetic*, *published*, *assumption* or *open*.
+- When you describe groups of people, for example by skin pigmentation, state the attribute factually, cite the
+  source and do not generalise about persons.
+- Date every legal statement ("Legal status: November 2026" or the later date you checked). Keep binding text,
+  guidance and interpretation distinguishable; local rules are *open* unless you cite them.
+- Every claim about a source needs the passage it rests on. A DOI that resolves shows that a source exists, not that
+  it supports your sentence.
+- **Declaration of AI use (required).** If you used an AI tool for text, code, translation or literature search,
+  list tool and version, date, purpose, the passages or lines affected, and what you checked and how. If you used
+  none, write "No AI tools were used." You are responsible for every sentence and every line of code you hand in.
+
+## Further reading
+
+- [CDS book, B21 · Ethics at the bedside and in study design](https://cttir.github.io/clinical-data-science-in-r/chapters/b21-ethics.html#sec-b21-core)
+  – a conflict of goals worked through for a data-driven tool.
+- [CDS book, B27 · Model passport, study report and decision](https://cttir.github.io/clinical-data-science-in-r/chapters/b27-model-passport-study-report.html#sec-b27-core)
+  – how a passport and a recommendation are kept separate.
+- [Strategy in R: Ethics frameworks](https://cttir.github.io/strategy-in-r/sec-ethics-frameworks.html)
+  – frameworks as structured questions to a decision.
+- [Methods in R: Writing a report](https://cttir.github.io/methods-in-r/sec-appendices-d-writing-a-report.html)
+  and [CTTIR Courses: Writing a report](https://cttir.github.io/courses/appendices/writing_a_report.html)
+  – numbers with denominators and intervals in prose.
+
+## Sources
+
+- Dratsch T, et al. Automation bias in mammography: the impact of artificial intelligence BI-RADS suggestions on
+  reader performance. *Radiology*. 2023;307(4):e222176.
+  [doi:10.1148/radiol.222176](https://doi.org/10.1148/radiol.222176)
+- Inker LA, et al. New creatinine- and cystatin C–based equations to estimate GFR without race. *N Engl J Med*.
+  2021;385:1737–1749. [doi:10.1056/NEJMoa2102953](https://doi.org/10.1056/NEJMoa2102953)
+- Obermeyer Z, et al. Dissecting racial bias in an algorithm used to manage the health of populations. *Science*.
+  2019;366(6464):447–453. [doi:10.1126/science.aax2342](https://doi.org/10.1126/science.aax2342)
+- Schwarz CG, et al. Identification of anonymous MRI research participants with face-recognition software.
+  *N Engl J Med*. 2019;381(17):1684–1686. [doi:10.1056/NEJMc1908881](https://doi.org/10.1056/NEJMc1908881)

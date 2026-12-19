@@ -1,0 +1,208 @@
+---
+title: "Lab W2 · Thresholds, duties and alarms"
+description: "Teaching units 06–07: a threshold for the early-warning score chosen by expected harm against one chosen under a duty to every group, and the alarm limit of a fictitious monitor when alarms compete for a nurse's attention."
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../r/style.R")
+source("../r/course.R")
+source("../r/case.R")
+knitr::read_chunk("../r/w2-thresholds-alarms.R")
+```
+
+::: {.callout-note appearance="simple" icon=false}
+**Workshop:** [W2 · Ethical tools and values in the artefact](../lessons/w2-ethical-tools-values-in-artefacts.qmd) ·
+**Teaching units:** 06–07 · **Data:** *synthetic*, the shared teaching case in [`r/case.R`](../r/case.R) and a
+simulated monitor, fixed seeds · **Script:** [`r/w2-thresholds-alarms.R`](../r/w2-thresholds-alarms.R) (runs on
+its own in a fresh R session) · **Tables:** [`w2-thresholds.csv`](../data/w2-thresholds.csv),
+[`w2-cost-ratios.csv`](../data/w2-cost-ratios.csv), [`w2-alarm-defaults.csv`](../data/w2-alarm-defaults.csv) ·
+**Run time:** under 5 seconds
+:::
+
+In each part of the lab, follow the same five steps. State the decision, examine the data, identify the
+assumption and perform the calculation in R. Summarise the result in one sentence for the person who must
+act. All numbers are *synthetic* or teaching *assumptions*. In this lab the assumptions are the point: each
+of them is a value judgement that someone in the chain makes, usually without writing it down.
+
+If you are new to R, read the code and the complete printed output, then answer the questions on paper. If
+you are familiar with R, vary the cost ratio, the duty limit, the number of patients per nurse or the
+constant 20 in the response model. Determine which conclusion still holds.
+
+```{r w2-packages}
+#| message: false
+```
+
+## Part A · Expected harm against a duty (unit 06) {#part-a}
+
+**Decision.** The clinic has to set the threshold at which the early-warning score sends a patient to high
+triage priority. Two lines of reasoning compete. Expected-harm reasoning (consequences) asks for the threshold with
+the smallest total harm. Duty-based reasoning adds a constraint that no total may buy off: in **each** pigmentation
+group, at most one in ten hypoxaemic patients may be missed. Do the two lead to the same threshold?
+
+**Look at the data.** A larger cohort of the shared case: 4,000 patients of the fictitious emergency department,
+each with a blood gas as reference.
+
+```{r w2-cohort}
+```
+
+**Assumption.** One missed hypoxaemia weighs as much as 10 unnecessary high-priority triages (cost ratio 10:1,
+*assumption*). The duty limit of 10% per group is also an *assumption*. Neither is a measurement: a missed hypoxaemia and an unnecessary high triage harm different people in
+different ways, and the cost ratio only makes visible how they are being traded.
+
+Vary the threshold from 0.05 to 0.50 in increments of 0.01. At each threshold, determine the number of high
+triages, the number of missed cases of hypoxaemia by group and the expected harm. The printed table presents
+ten of the 46 steps. The downloadable table includes all steps.
+
+```{r w2-threshold-grid}
+```
+
+Pick the two thresholds and compare them with the threshold the score was deployed with.
+
+```{r w2-two-thresholds}
+```
+
+```{r fig-w2-thresholds}
+#| fig-cap: "Share of hypoxaemic patients missed at each score threshold, by skin pigmentation, with the duty limit of 10% and the thresholds chosen by expected harm (cost ratio 10) and as deployed. Synthetic teaching cohort, n = 4,000 patients, 643 with hypoxaemia; cost ratio and duty limit are assumptions."
+#| fig-alt: "Step plot of the missed share against the threshold from 0.05 to 0.50. For patients with lighter pigmentation it stays at or below 2 percent up to 0.25 and reaches 14 percent at 0.50. For patients with darker pigmentation it rises from almost 0 percent at 0.05 to 8 percent at 0.12, 28 percent at 0.20 and 83 percent at 0.50. A horizontal line marks the 10 percent duty; dashed vertical lines mark 0.12, the minimum of expected harm that also meets the duty, and 0.20, the deployed threshold."
+```
+
+**Report.** At a cost ratio of `r cost_missed`, expected harm is smallest at a threshold of
+`r t_harm$threshold` (`r t_harm$harm_per_1000` harm units per 1,000 patients). This threshold already meets the
+duty: `r two_thresholds$missed_darker[1]` of hypoxaemic patients with darker and
+`r two_thresholds$missed_lighter[1]` with lighter pigmentation are missed. The duty-constrained threshold is
+therefore the same, `r t_duty$threshold`, and the difference is `r fewer_missed_per_1000` missed cases and
+`r extra_high_per_1000` extra high triages per 1,000. The deployed threshold of 0.20 meets neither criterion: it
+misses `r t_deployed$missed * per_1000` hypoxaemic patients per 1,000 instead of `r t_duty$missed * per_1000`,
+among them `r two_thresholds$missed_darker[3]` of those with darker pigmentation. In exchange it sends
+`r t_deployed$high * per_1000` instead of `r t_duty$high * per_1000` patients per 1,000 to high priority. A sentence
+for hospital management: *"Under the stated cost ratio, lowering the threshold from 0.20 to 0.12 prevents about 10
+missed hypoxaemias per 1,000 patients and costs about 56 additional high-priority triages per 1,000."*
+
+::: {.callout-tip title="Counter-check: predict first"}
+The cost ratio of 10 was an assumption. If a missed hypoxaemia counted only three times as much as an unnecessary
+high triage, would the harm-minimising threshold still meet the duty? And which cost ratio does the deployed 0.20
+imply? Write down your guesses, then run the chunk.
+:::
+
+```{r w2-cost-ratios}
+```
+
+**Report.** The agreement of the two lines of reasoning depends on the cost ratio. At a ratio of 3 the
+harm-minimising threshold rises to `r r3$harm_threshold` and breaks the duty; keeping the duty
+(`r r3$duty_threshold`) then prevents `r r3$fewer_missed_per_1000` missed hypoxaemias per 1,000 at the price of
+`r r3$extra_high_per_1000` extra high triages per 1,000. The deployed threshold of 0.20 is the harm-minimising
+choice only for cost ratios between `r implied[1]` and `r implied[2]`: whoever set it valued a missed hypoxaemia at
+roughly two to three unnecessary high triages, whether or not anyone said so. That is the default that decided
+before a person did.
+
+::: {.callout-warning title="Common mistake"}
+Checking the duty on the point estimate alone. At 0.12, `r two_thresholds$missed_darker[1]` of the hypoxaemic
+patients with darker pigmentation are missed: the estimate meets the 10% limit, the upper end of its interval does not. Whether a
+duty must be met by the estimate or with confidence is itself a value decision; write it into the rule before you
+look at the data.
+:::
+
+## Part B · The alarm limit that decides before a person does (unit 07) {#part-b}
+
+**Decision.** The fictitious monitor in the observation area of the department ships with a factory preset for its
+low-SpO2 alarm. The operator has to decide whether to keep a sensitive default (alarm when the display falls below
+92%) or a conservative one (below 88%). One nurse watches the central screen for several monitored patients.
+
+**Look at the data.** The monitor is simulated: 2,520 patient-shifts of 12 hours with
+one displayed value per minute. Each shift carries slow physiological variation, sometimes a true desaturation
+event (true arterial saturation down to 80–86% for 6–20 minutes) and several short artefacts, for example from
+movement, in which only the display drops. The display includes the oximeter error of the shared case.
+
+```{r w2-alarm-simulation}
+```
+
+```{r fig-w2-trace}
+#| fig-cap: "Displayed SpO2 and true arterial saturation over one 12-hour shift for two synthetic patient-shifts, one with lighter and one with darker skin pigmentation, with the sensitive (92%) and the conservative (88%) alarm limit. Artefacts and the oximeter error are teaching assumptions."
+#| fig-alt: "Two line charts over 12 hours. Upper panel, lighter pigmentation: the displayed value follows the true saturation closely; a true desaturation to about 81 percent after 3.3 hours falls below both limits; three short artefact dips to 86 to 89 percent cross the 92 percent line and one of them also the 88 percent line. Lower panel, darker pigmentation: the display runs about two points above the true saturation; two true desaturations to about 82 percent after 2.5 and 9.1 hours appear on the display only as dips to about 91 percent, below the sensitive limit but above the conservative one; an artefact shortly before the second event drops the display to 85 percent."
+```
+
+**Assumption.** An alarm starts whenever the display falls below the limit. The nurse answers each alarm with
+probability *p* = 1 / (1 + *A* / 20), where *A* is the number of alarms the nurse hears in the shift
+(*assumption*): with 20 alarms per shift, half are answered. The direction follows observational evidence that
+nurses respond more slowly after many non-actionable alarms (Bonafide et al., 2015); the size does not. One nurse
+watches eight monitored patients (*assumption*). The rates of true events and artefacts are
+*assumptions* chosen to be plausible, not measured.
+
+```{r w2-alarm-defaults}
+```
+
+**Report.** With `r patients_per_nurse` monitored patients per nurse, the sensitive default produces
+`r round(sens$alarms_per_shift, 1)` alarms per shift against `r round(cons$alarms_per_shift, 1)`, and it detects
+`r round(sens$detected_per_shift, 2)` of `r round(sens$events_per_shift, 2)` true events per shift against
+`r round(cons$detected_per_shift, 2)`. Because each alarm is answered with a probability of only
+`r sprintf("%.2f", sens$response)` instead of `r sprintf("%.2f", cons$response)`, the nurse answers
+`r round(answered_per_100_sens, 1)` true events per 100 shifts with the sensitive and
+`r round(answered_per_100_cons, 1)` with the conservative default. Under this assumption, more alarms mean fewer
+answered events.
+
+```{r fig-w2-crossover}
+#| fig-cap: "Share of true desaturation events answered by the nurse with a sensitive (92%) and a conservative (88%) alarm default, against the number of monitored patients per nurse; all patients and by skin pigmentation. Synthetic monitor data, 2,520 patient-shifts with 369 true events; response model and staffing are assumptions."
+#| fig-alt: "Three line panels against monitored patients per nurse from 1 to 12. All patients: with one patient the sensitive default answers 73 percent and the conservative 60 percent of true events; the lines cross between four and five patients; at eight patients the values are 28 and 31 percent. Lighter pigmentation: the conservative default answers more at every load, 81 against 75 percent with one patient and 41 against 29 percent with eight. Darker pigmentation: the sensitive default answers far more at every load, 69 against 12 percent with one patient and 27 against 6 percent with eight."
+```
+
+The curves cross: up to `r crossover_load - 1` patients per nurse the sensitive default answers more true events,
+from `r crossover_load` on it answers fewer. Whether the sensitive default is the safer one is therefore not a
+property of the device alone; it depends on staffing, which hospital management decides.
+
+::: {.callout-tip title="Counter-check: predict first"}
+Split the same two defaults by the skin pigmentation of the monitored patient. For which group does the
+conservative default lose most of its detected events, and why? Write down your answer before you run the chunk.
+:::
+
+```{r w2-alarm-groups}
+```
+
+**Report.** For patients with lighter pigmentation both defaults detect every true event, and the conservative one
+answers more of them (`r dar_percent(cons$answered_lighter)` against `r dar_percent(sens$answered_lighter)`). For
+patients with darker pigmentation the conservative default detects only `r dar_percent(cons$detected_darker)` of
+true events, because the display overestimates a low saturation by several points; the sensitive default detects
+`r dar_percent(sens$detected_darker)` and answers `r dar_percent(sens$answered_darker)` against
+`r dar_percent(cons$answered_darker)`. The default that is better on average is much worse for one group: the same
+pattern as in Part A, where an average criterion and a criterion for each group point in different directions. Use
+these numbers for the [device documentation card](../lessons/w2-ethical-tools-values-in-artefacts.qmd#device-card).
+
+::: {.callout-warning title="Common mistake"}
+Treating *p* = 1 / (1 + *A* / 20) as a finding. It is an assumption that makes alarm fatigue countable. The direction
+is supported by evidence, the constant 20 is not; with a larger constant the crossover moves to more patients per
+nurse. Report the assumption with the result, and say which observation would replace it (for example response
+times recorded in a local pilot).
+:::
+
+## Your record for the workshop
+
+1. The two thresholds of Part A with missed hypoxaemia and high triages per 1,000, their difference in absolute
+   numbers, and the cost ratio and duty limit you used; one sentence on the cost ratio the deployed threshold
+   implies.
+2. The comparison of the two alarm defaults at `r patients_per_nurse` patients per nurse, the crossover and the
+   split by pigmentation (Part B).
+3. Three design decisions of the monitor or the score, each with the group it affects and an alternative, on the
+   [device documentation card](../lessons/w2-ethical-tools-values-in-artefacts.qmd#device-card) (unit 07).
+
+Download the tables linked at the top if you want to continue in a spreadsheet. The script writes the same files
+to `output/` when you run it on your own.
+
+```{r w2-save}
+#| include: false
+```
+
+## Further reading
+
+- [B06 · Accuracy, calibration and clinical utility – core reading](https://cttir.github.io/clinical-data-science-in-r/chapters/b06-accuracy-calibration-utility.html#sec-b06-core)
+  – thresholds, net benefit and the costs of errors.
+- [CTTIR Courses: Decision curves, NRI, IDI](https://cttir.github.io/courses/course2_regression/labs/lab_week4_session4.html)
+  – the threshold probability as an exchange rate between false and true positives, in a full lab.
+- [CTTIR Tutorials: Cutpoint Selection](https://cttir.github.io/tutorials/tutorials/clinical-biostatistics/cutpoint-selection.html)
+  – why a cutpoint is a decision, not a property of the data.
+- [Strategy in R: Fairness in Machine Learning](https://cttir.github.io/strategy-in-r/sec-fairness-ml.html)
+  – group criteria such as the duty in Part A, formalised.
+- Bonafide CP, et al. Association between exposure to nonactionable physiologic monitor alarms and response time in
+  a children's hospital. *Journal of Hospital Medicine*. 2015;10:345–351.
+  [doi:10.1002/jhm.2331](https://doi.org/10.1002/jhm.2331) – the observational basis for the direction of the
+  response model.

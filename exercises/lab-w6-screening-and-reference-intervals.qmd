@@ -1,0 +1,279 @@
+---
+title: "Lab W6 · Screening and reference intervals"
+description: "Teaching units 21–24: predictive values of a screening test at two prevalences, net benefit across thresholds, a pooled against a group-specific reference interval for a fictitious marker, and the pulse-oximetry error in the chain of the index case."
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../r/style.R")
+source("../r/course.R")
+source("../r/case.R")
+knitr::read_chunk("../r/w6-screening-reference.R")
+```
+
+::: {.callout-note appearance="simple" icon=false}
+**Workshop:** [W6 · Evidence, thresholds and reference values](../lessons/w6-evidence-thresholds-reference-values.qmd) ·
+**Teaching units:** 21–24 · **Data:** *synthetic*, generated below with fixed seeds; sensitivity, specificity, the
+risk formula and the distributions of marker X are *assumptions*; two *published* findings are quoted with their
+source · **Script:** [`r/w6-screening-reference.R`](../r/w6-screening-reference.R) (runs on its own in a fresh R
+session; uses the shared case in [`r/case.R`](../r/case.R)) · **Tables:** [`w6-two-by-two.csv`](../data/w6-two-by-two.csv),
+[`w6-marker-cohort.csv`](../data/w6-marker-cohort.csv), [`w6-decision-curve.csv`](../data/w6-decision-curve.csv),
+[`w6-reference-intervals.csv`](../data/w6-reference-intervals.csv),
+[`w6-occult-hypoxaemia.csv`](../data/w6-occult-hypoxaemia.csv), [`w6-case-cohort.csv`](../data/w6-case-cohort.csv) ·
+**Run time:** under 10 seconds
+:::
+
+In each part of the lab, follow the same five steps. State the decision, examine the data, identify the
+assumption and perform the calculation in R. Summarise the result in one sentence for the person who must
+act. All numbers are *synthetic* or teaching *assumptions*; condition D and marker X are fictitious, and no
+test, device or hospital is described.
+
+If you are new to R, first read the code and the complete printed output, then answer the questions on paper.
+If you are familiar with R, perform the counter-check in each part before reading its output. Methods in R
+and CTTIR Courses, linked at the end, explain the formulae for predictive values and net benefit. Here we
+examine who bears the consequences of the errors associated with each rule.
+
+```{r w6-packages}
+#| message: false
+```
+
+## Part A · The same test in two screening settings (unit 21) {#part-a}
+
+**Decision.** A laboratory offers a blood test for the fictitious condition D. A screening programme has to decide
+whether to offer it to everyone in a region, where 2 in 100 people have condition D, or only to people referred
+with symptoms, where 10 in 100 do. Each positive result leads to a confirmatory examination.
+
+**Look at the data.** Four numbers define each setting: 1,000 people screened, the prevalence, the sensitivity and
+the specificity. Before you run the code, fill in a two-by-two table for both settings by hand, with the right-hand
+column covered. Who belongs in the denominator of the positive predictive value?
+
+**Assumption.** Sensitivity 95% and specificity 90% in both settings (*assumption*). In practice a test often
+performs differently in a referred population than in the general population; whether it does here is *open*.
+
+```{r w6-two-by-two}
+```
+
+```{r fig-w6-screening}
+#| fig-cap: "Results of 1,000 people screened in each setting, one square per person: true positives, false alarms, missed cases and true negatives. Synthetic; sensitivity 95% and specificity 90% are assumptions; n = 1,000 per setting."
+#| fig-alt: "Two grids of 1,000 squares each. At 2% prevalence, 19 squares are true positives, 98 are false alarms, 1 is a missed case and the remaining 882 are true negatives; the false alarms form a block about five times larger than the true positives. At 10% prevalence, 95 squares are true positives, 90 are false alarms and 5 are missed cases, so true and false positives are about equal."
+```
+
+**Report.** At 2% prevalence, `r screening$ppv_text[1]` of positive results concern condition D; at 10% it is
+`r screening$ppv_text[2]`. In the general population every detected case comes with
+`r sprintf("%.1f", screening$false_per_true[1])` false alarms, in the referred group with
+`r sprintf("%.1f", screening$false_per_true[2])`. The people who carry the false alarms (healthy people sent for a
+confirmatory examination) are not the people who benefit (those with condition D), and in the general population
+they outnumber the detected cases five to one. A sentence for the programme: *"Offered to everyone, about one in six positive results
+would be condition D; the invitation letter has to say so, and the confirmatory examination has to be quick and
+safe."*
+
+::: {.callout-tip title="Counter-check: predict first"}
+In the general population (2% prevalence), the laboratory improves specificity from 90% to 99%; sensitivity stays at
+95%. Will the PPV rise to about 25%, 45% or 65%? Write down your guess, then run the chunk.
+:::
+
+```{r w6-countercheck-specificity}
+```
+
+::: {.callout-warning title="Common mistake"}
+Reading sensitivity as the meaning of a positive result: "the test detects 95% of cases, so a positive result means
+a 95% probability of condition D". Sensitivity is computed among people *with* the condition; the person holding a
+positive result needs the PPV, which depends on prevalence.
+:::
+
+## Part B · Net benefit across thresholds (unit 22) {#part-b}
+
+**Decision.** The laboratory now reports a risk of condition D, calculated from a continuous marker. At which risk
+should a person be sent for the confirmatory examination? The answer depends on how many unnecessary examinations
+we accept to find one person with condition D, and that is a value judgement.
+
+**Look at the data.** 2,000 synthetic people with a marker value, the risk calculated from it and the true status.
+
+```{r w6-marker-cohort}
+```
+
+**Assumption.** The risk formula delivered with the test is well calibrated in this population (*assumption*; the
+outcomes were drawn from it). The value assumption for the example: the confirmatory examination is burdensome but
+rarely harmful, missing condition D is serious, and we accept up to nine unnecessary examinations per detected case.
+That corresponds to a threshold probability pt = 10%, because the odds pt / (1 − pt) = 0.10 / 0.90 = 1/9 (Vickers &
+Elkin, 2006).
+
+The first output gives the counts at pt = 10%. Before reading the next line, calculate the net benefit by
+hand, TP/n − FP/n × pt / (1 − pt). The script then checks the agreement between your formula and the
+function.
+
+```{r w6-net-benefit}
+```
+
+```{r fig-w6-decision-curve}
+#| fig-cap: "Decision curve: net benefit of sending people for the confirmatory examination by marker risk, compared with examining everyone and examining no one, over threshold probabilities from 1% to 50%. Synthetic cohort, n = 2,000; the risk formula is an assumption."
+#| fig-alt: "Line chart with threshold probability from 0% to 50% on the x-axis and net benefit on the y-axis. The 'examine everyone' line starts at about 0.10 at a 1% threshold and falls steeply below zero at about 11%. The marker line starts at the same height, stays above the 'everyone' line and above zero across the whole range, falling slowly from about 0.09 at 2% to 0.06 at 10% and 0.01 at 50%. The 'no one' line lies at zero. A dotted vertical line marks the 10% threshold."
+```
+
+**Report.** At pt = 10%, `r sum(act_example)` people would be examined, `r tp_example` of them with condition D and
+`r fp_example` without; the net benefit is `r sprintf("%.4f", example_row$marker)`, equivalent to
+`r sprintf("%.1f", 1000 * example_row$marker)` true positives per 1,000 people without any unnecessary examination.
+Examining everyone gives `r sprintf("%.4f", example_row$treat_all)` at this threshold. At thresholds of 2% or less
+the marker adds little over examining everyone (net benefit `r sprintf("%.4f", decision_curve$marker[decision_curve$threshold == 0.02])`
+against `r sprintf("%.4f", decision_curve$treat_all[decision_curve$threshold == 0.02])` at 2%). A sentence for the
+laboratory: *"We recommend examination from a risk of 10%, which accepts nine unnecessary examinations per detected
+case; if the examination were more harmful, the threshold would have to be higher, and the people who carry that
+choice should be asked."*
+
+::: {.callout-warning title="Common mistake"}
+Choosing the threshold where the marker curve is highest, or where it beats "examine everyone" by the largest margin.
+The threshold is fixed first, from the value judgement; the decision curve then shows which strategy is best *at*
+that threshold. Net benefit is also an average over everyone: it does not show which group receives the false
+alarms.
+:::
+
+## Part C · A pooled and a group-specific reference interval (unit 23) {#part-c}
+
+**Decision.** A laboratory introduces the fictitious marker X. It has to decide whether to print one reference
+interval on every report or one interval for each of two groups, F and M. A value outside the interval is flagged
+and usually leads to a further examination.
+
+**Look at the data.** In healthy people of group F, marker X follows a normal distribution with mean 13.5 and
+standard deviation 1.0; in healthy people of group M, mean 15.5 and standard deviation 1.0. Both groups are of
+equal size. The numbers are fictitious; the difference of two standard deviations is chosen so that the choice
+matters.
+
+**Assumption.** Both distributions are *assumptions*, and a reference interval is the central 95% (2.5th to 97.5th
+percentile) of a chosen healthy reference population. The pooled interval is computed from the 50:50 mixture of
+both groups with `uniroot()`; the group-specific intervals are the percentiles within each group. Flags are
+expected numbers per 1,000 healthy people of each group.
+
+```{r w6-reference-intervals}
+```
+
+```{r fig-w6-reference}
+#| fig-cap: "Distribution of the fictitious marker X in healthy people of groups F and M, with the pooled reference limits (dashed black) and the group-specific limits (solid, coloured). The orange triangle marks a value of 12.8 in a person from group M. Assumption: F ~ N(13.5, 1.0), M ~ N(15.5, 1.0), equal size."
+#| fig-alt: "Two bell curves of equal shape, group F centred at 13.5 and group M at 15.5. Dashed black lines mark the pooled limits at 11.85 and 17.15. Solid lines mark the limits for F at 11.54 and 15.46 and for M at 13.54 and 17.46. The left tail of F extends beyond the pooled lower limit, and the right tail of M beyond the pooled upper limit. A triangle at 12.8 lies inside the pooled interval but below the lower limit for M."
+```
+
+Now take two people: one from group M with a value of 12.8, and one from group F with a value of 16.0.
+
+```{r w6-single-value}
+```
+
+**Report.** The pooled interval is `r sprintf("%.2f", pooled[["lower"]])`–`r sprintf("%.2f", pooled[["upper"]])`.
+Of 1,000 healthy people in group F it flags `r reference_table$low[reference_table$interval == "Pooled" & reference_table$group == "F"]`
+as low and none as high; of 1,000 healthy people in group M none as low and
+`r reference_table$high[reference_table$interval == "Pooled" & reference_table$group == "M"]` as high. The
+group-specific intervals (F `r sprintf("%.2f", specific[1, 1])`–`r sprintf("%.2f", specific[1, 2])`,
+M `r sprintf("%.2f", specific[2, 1])`–`r sprintf("%.2f", specific[2, 2])`) flag 25 low and 25 high in each group.
+Both variants flag 50 of 1,000 healthy people; they differ in *which deviation becomes invisible*. With the pooled
+interval a low value in group M (12.8) and a high value in group F (16.0) look unremarkable; with the group-specific
+intervals both are flagged. A sentence for the laboratory: *"A pooled interval makes healthy people of group F carry
+all false 'low' flags and hides low values in group M; a group-specific interval needs a documented reason for the
+grouping and the group recorded for every patient."*
+
+::: {.callout-tip title="Counter-check: predict first"}
+The healthy reference sample was recruited where few people of group F were reached: 20% F and 80% M instead of
+50:50. Will healthy people of group F now be flagged low more often or less often than 50 per 1,000? Roughly how
+often? Guess, then run the chunk.
+:::
+
+```{r w6-countercheck-reference-population}
+```
+
+Whoever dominates the reference population defines "normal": with a 20:80 sample, `r rowSums(flags_20_80)[["F"]]` of
+1,000 healthy people in group F are flagged against `r rowSums(flags_20_80)[["M"]]` in group M. For whom is a normal
+value normal? For the people who were in the reference sample.
+
+::: {.callout-warning title="Common mistake"}
+Believing that a group-specific interval "flags more people". By construction each variant flags 50 of 1,000
+healthy people. Whether partitioning protects or entrenches depends on the reason for the grouping, not on the
+number of flags; take the question to the argument card on the
+[lesson page](../lessons/w6-evidence-thresholds-reference-values.qmd#argument-card).
+:::
+
+## Part D · The oximeter error in the chain of the index case (unit 24) {#part-d}
+
+**Decision.** In the index case a patient with darker skin pigmentation is rated low by the early-warning score;
+the oximeter showed 94%, the arterial blood gas three hours later 86%. Which link in the chain from measurement to
+decision should change, and who is responsible for it?
+
+**Look at the data.** The shared teaching cohort of 200 synthetic patients; row 1 is the index patient.
+
+```{r w6-case-cohort}
+```
+
+**Assumption.** The oximeter overestimates arterial saturation, more so at low saturation and more so with darker
+skin pigmentation (`oximeter_bias()` in `r/case.R`). The size of the error is set for teaching; its direction
+follows the *published* finding of Sjoding et al. (2020): among arterial blood gas measurements with an oximeter
+reading of 92–96%, an arterial saturation below 88% was found in 88/749 = 11.7% of measurements in Black patients
+and 99/2,778 = 3.6% in White patients in one cohort, and 17.0% against 6.2% in a multicentre cohort. That study
+grouped patients by self-identified race, a social category; the course case uses skin pigmentation, the property
+that an optical measurement can depend on.
+
+Occult hypoxaemia means hypoxaemia (SaO2 < 88%) although the oximeter shows 92% or more.
+
+```{r w6-occult-hypoxaemia}
+```
+
+```{r fig-w6-oximetry}
+#| fig-cap: "Oximeter reading (SpO2) against arterial saturation (SaO2) in the synthetic teaching cohort, by skin pigmentation. The shaded area is occult hypoxaemia: SaO2 below 88% with SpO2 of 92% or more. n = 200; the oximeter error is an assumption."
+#| fig-alt: "Scatter plot of SpO2 against SaO2 for 200 patients. Most points lie above the dashed identity line, more so at low SaO2. Among patients with SaO2 below 88%, five triangles (darker pigmentation), including the labelled index patient at SaO2 86% and SpO2 94%, lie in the shaded occult hypoxaemia area, against one circle (lighter pigmentation) at its lower edge. The other hypoxaemic patients with lighter pigmentation have SpO2 readings between 83% and 91%."
+```
+
+The chain from the sensor to the affected person, with the evidence from this cohort for each link:
+
+```{r w6-chain}
+#| results: hide
+```
+
+```{r}
+#| label: tbl-w6-chain
+#| tbl-cap: "The chain of the index case with the evidence per link. Synthetic teaching cohort, n = 200 (8 hypoxaemic patients with darker and 17 with lighter skin pigmentation)."
+knitr::kable(chain, col.names = c("Link", "Artefact", "Evidence in the synthetic cohort"))
+```
+
+**Report.** In this cohort, occult hypoxaemia affects `r occult_table$occult[1]` of hypoxaemic patients with darker
+and `r occult_table$occult[2]` with lighter skin pigmentation; the score misses `r occult_table$missed[1]` and
+`r occult_table$missed[2]` of them. For the index patient the score is `r sprintf("%.3f", score_spo2)` with the
+oximeter reading and `r sprintf("%.3f", score_sao2)` with the blood gas value, so the same patient would have been
+rated high. Note the denominators: 8 and 17 hypoxaemic patients. The exact intervals overlap, so this cohort alone
+could not establish the difference; the claim rests on the *published* paired measurements, with denominators in the
+thousands. A sentence for hospital management: *"With the current oximeters, a reading of 92% or more does not rule
+out hypoxaemia in patients with darker skin pigmentation; until devices are shown to be accurate across
+pigmentation, triage needs a rule for when a blood gas is taken regardless of the score."*
+
+::: {.callout-warning title="Common mistake"}
+Two opposite errors with the same small table. "5/8 against 1/17 proves the bias" overreads 25 patients; "the
+intervals overlap, so there is no bias" ignores the published evidence and the mechanism. A small local table can
+neither prove nor refute a device error; it can show that the local data are compatible with it and that someone
+should look.
+:::
+
+## Your record for the workshop
+
+1. Two two-by-two tables (Part A) with all eight cells, both PPVs and the group that carries the false alarms.
+2. A decision curve (Part B) with your threshold, the value assumption behind it in one sentence, and the net
+   benefit at that threshold.
+3. The reference interval table (Part C) with denominators, the result of the 20:80 counter-check, and one sentence
+   on when partitioning protects and when it entrenches, with eGFR as your example.
+4. The chain of the index case (Part D), extended by a fourth column: the responsible role per link (device
+   manufacturer, data science team, triage nurse, hospital management as operator, ethics committee, patient) and
+   the measure that would have prevented the harm. Enter it in your case journal.
+
+Download the tables linked at the top if you want to continue in a spreadsheet. The script writes the same files
+to `output/` when you run it on your own.
+
+```{r w6-save}
+#| include: false
+```
+
+## Further reading
+
+- [Methods in R: Predictive values and prevalence](https://cttir.github.io/methods-in-r/sec-ch-14-clinical.html#sec-chapters-14-clinical-predictive-values-prevalence)
+  – the general formulae behind Part A.
+- [CTTIR Courses: Decision curves, NRI, IDI](https://cttir.github.io/courses/course2_regression/labs/lab_week4_session4.html)
+  – decision curves with bootstrap uncertainty, the next step after Part B.
+- [Methods in R: Lab on biomarker statistics, Youden index, NRI and decision curves](https://cttir.github.io/methods-in-r/sec-ch-14-clinical.html#sec-chapters-14-clinical-labs-lab-biomarker-statistics-youden-nri-decision-curves)
+  – why the Youden index is not a value judgement-free threshold.
+- [Methods in R: Bland–Altman analysis](https://cttir.github.io/methods-in-r/sec-ch-14-clinical.html#sec-chapters-14-clinical-bland-altman-analysis)
+  – how agreement between oximeter and blood gas would be analysed in a device study.
+- [CTTIR Tutorials: Cutpoint Selection](https://cttir.github.io/tutorials/tutorials/clinical-biostatistics/cutpoint-selection.html)
+  – data-driven cutpoints and their optimism.

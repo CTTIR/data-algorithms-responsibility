@@ -1,0 +1,191 @@
+---
+title: "Syllabus"
+description: "Learners, entry requirements, workload, the four parts with their competences, assessment, teaching organisation, evaluation, R as the common language and the professional anchors in ethics, research ethics, data protection, statistics, fairness and regulation."
+---
+
+## Intended learners
+
+The course is intended for students of data science, medical engineering and medicine nearing the end of
+their first degree, doctoral researchers, and members of development teams in medical technology and health
+informatics. The course is also
+useful for members of ethics committees and data access committees who review data and AI projects. Mixed
+backgrounds are an explicit part of the design: groups combine people with a statistical, an engineering and a
+clinical background, and explaining to each other is a learning method. Teaching teams can adopt single workshops,
+for example W6 on reference values or W8 on fairness; the workshop identifiers W1–W10 and the unit numbers 01–40 stay
+citable.
+
+## Entry requirements
+
+Basic knowledge of statistics, including proportions, a two-by-two table and a regression line, is
+sufficient. No prior training in ethics or law is required. Each R lab includes a worked script and the
+complete printed output. Participants without programming experience can interpret these results and explain
+them to their group. Those familiar with R undertake an additional counter-check in each part of the lab. A
+laptop with a local installation of R is recommended, although all tasks can also be completed on paper.
+
+## Scope
+
+The course deals with the ethical questions that arise from technology, data and algorithms in medicine and with
+the interplay between technical development, statistical analysis and clinical responsibility. Clinical ethics and
+ethics consultation, the relationship between clinicians and patients, questions at the beginning and end of life
+and the general allocation of scarce resources are not its subject. Ethical theories are used as tools for examining
+technical and data-related decisions; research ethics is treated for data studies, software development and studies
+with medical devices. Every workshop starts from an artefact: a device, a data set, a metric, a model or a process.
+
+## Scope and workload
+
+| Component | Hours |
+|---|---:|
+| Contact time: 10 workshops × 4 teaching units of 45 minutes = 40 units | 30 |
+| Core readings and preparation | 10 |
+| Guided R tasks and case journal | 10 |
+| Position paper with responsibility passport | 30 |
+| Preparation of presentation and examination | 10 |
+| **Total** | **90** |
+
+: Planned workload. Breaks are added to the contact time. Self-study is a planning value of 60 hours. {#tbl-workload}
+
+**Rhythm of a session.** Each workshop of four units follows the same rhythm: about 45 minutes of input that links
+back to the guiding question, 20 minutes on a case or data set, 60 minutes of work in mixed small groups, 40 minutes
+of discussion and 15 minutes of transfer to the next workshop. The unit tables on the workshop pages describe the
+content within this rhythm.
+
+**Guiding question and case journal.** In unit 01 everyone records a position on the guiding question: *When a
+data-driven or AI-supported decision in medicine goes wrong, who is responsible, and how could it have been
+prevented?* Each group keeps a case journal in which it re-assesses the index case after every workshop. In unit 37
+participants answer the guiding question themselves and compare their answer with their first position.
+
+## Four parts
+
+| Part | Level and guiding question | By the end, learners can … | Product and transition |
+|---|---|---|---|
+| I · Recognising responsibility (W1–W2) | **Entry.** Where does this technology contain a value decision? | take a technical chain apart, name actors and value assumptions, and turn ethical theories into test questions for technical choices. | A chain map, a position card and a first argument sketch. Part II examines the rules and numbers behind these choices. |
+| II · Applying structures and tools (W3–W6) | **Application.** Which rule and which number carry the decision? | justify a review path, a consent model and data protection measures; examine analyses, graphs, thresholds and reference values for their consequences for the people affected. | A short ethics vote, a measures matrix, a short review of a published graph and a reference value sheet. The outline of the position paper is due in unit 12. |
+| III · Examining data and learning systems (W7–W8) | **Advanced.** What does a model take over from data and devices? | investigate process artefacts, re-identification risks, proxy targets and fairness criteria in R and decide with reasons between incompatible criteria. | The section "Data and model" of the responsibility passport (unit 32). Part IV places it legally and organisationally. |
+| IV · Assigning and defending responsibility (W9–W10) | **Independent application.** Who carries which responsibility, and what would have prevented the harm? | place a system in its regulatory frame with a date, separate legal from moral responsibility, plan effective human oversight and monitoring, and defend a position. | The complete responsibility passport, the position paper, and a presentation with colloquium. |
+
+: The four parts build on each other. {#tbl-parts}
+
+### Workshops and core reading
+
+Every workshop page contains its own core reading of about ten minutes. The further reading on each page points to
+sister books and courses where a method is explained in full.
+
+| Workshop | Teaching units | Core reading on the page about | Lab or case sheet |
+|---|---|---|---|
+| [W1 · Responsibility along the chain](lessons/w1-responsibility-along-the-chain.qmd) | 01–04 | the index case, kinds of responsibility, many hands, feedback loops | [Lab W1](exercises/lab-w1-following-the-chain.qmd) |
+| [W2 · Ethical tools and values in the artefact](lessons/w2-ethical-tools-values-in-artefacts.qmd) | 05–08 | theories as test questions, value sensitive design, defaults and alarms | [Lab W2](exercises/lab-w2-thresholds-and-alarms.qmd) |
+| [W3 · Research ethics and consent in data and technology projects](lessons/w3-research-ethics-and-consent.qmd) | 09–12 | review of data, software and device studies, consent models | [Lab W3](exercises/lab-w3-consent-selection.qmd), [case sheet](exercises/casebook-w3-ethics-review.qmd) |
+| [W4 · Data protection and governance](lessons/w4-data-protection-and-governance.qmd) | 13–16 | legal basis, anonymisation, data trustees, release of aggregates | [Lab W4](exercises/lab-w4-anonymity-and-release.qmd) |
+| [W5 · Statistics as an ethical instrument](lessons/w5-statistics-as-ethical-instrument.qmd) | 17–20 | misinterpretation, forking paths, pre-registration, misleading graphs | [Lab W5](exercises/lab-w5-forking-paths-and-graphs.qmd) |
+| [W6 · Evidence, thresholds and reference values](lessons/w6-evidence-thresholds-reference-values.qmd) | 21–24 | predictive values, decision curves, reference populations, device error | [Lab W6](exercises/lab-w6-screening-and-reference-intervals.qmd) |
+| [W7 · Big data and secondary use](lessons/w7-big-data-and-secondary-use.qmd) | 25–28 | process data, uniqueness, synthetic data | [Lab W7](exercises/lab-w7-process-data-and-uniqueness.qmd) |
+| [W8 · Learning systems: target, fairness and deployment](lessons/w8-learning-systems-fairness-deployment.qmd) | 29–32 | proxy targets, fairness criteria, explanation, automation bias, language models | [Lab W8](exercises/lab-w8-proxy-labels-and-fairness.qmd) |
+| [W9 · Regulation, liability and responsibility](lessons/w9-regulation-liability-responsibility.qmd) | 33–36 | AI Act and medical device law, product liability, human oversight, drift | [Lab W9](exercises/lab-w9-drift-and-monitoring.qmd), [case sheet](exercises/casebook-w9-tabletop.qmd) |
+| [W10 · Synthesis and position](lessons/w10-synthesis-and-position.qmd) | 37–40 | ethical argument, responsibility passport, audits | [Colloquium material](exercises/project-colloquium.qmd) |
+
+: Workshops, teaching units, core readings and materials. {#tbl-workshops}
+
+## Assessment {#assessment}
+
+**An individual position paper accompanies the course from W3.** Each participant chooses a case from medical
+technology, data science or AI and works it out as a structured ethical argument ([brief](exercises/project-brief.qmd)).
+The mandatory annex is a [responsibility passport](exercises/project-responsibility-passport.qmd): for every link of
+the chain it names the value assumption, the quantitative evidence with its denominator, the responsible role and
+the open question. The quantitative evidence is a calculation in R or the analysis of a prepared output. The paper
+is assessed with a published [rubric](exercises/project-rubric.qmd): seven criteria with weights of 10, 20, 15, 25,
+10, 15 and 5%, each scored from 0 to 3.
+
+**Individual examination.** 20 case-based single-best-answer questions, on a separately announced date.
+
+**Presentation with colloquium.** A presentation of the position paper followed by a colloquium of about 10 to 15
+minutes, on a separately announced date.
+
+**Weighting.** For graded runs, the course proposes 50% for the individual examination, 30% for the position paper
+and 20% for the presentation with colloquium. In a stand-alone run, the course team announces the assessment and
+participation conditions before the course starts. Institutions that recognise single workshops set their own rules
+for credit. Peer feedback and self-assessment serve as feedback only.
+
+**Examination blueprint.** The 20 questions are distributed evenly across four areas. The questions themselves are
+kept outside this public repository; the [self-test](exercises/self-test.qmd) offers newly developed practice cases
+instead.
+
+| Area | Workshops | Questions |
+|---|---|---:|
+| Responsibility and values in artefacts | W1, W2 | 5 |
+| Structures and governance | W3, W4, W7 | 5 |
+| Statistics and evidence | W5, W6 | 5 |
+| Learning systems and regulation | W8, W9 | 5 |
+| **Total** | | **20** |
+
+: Distribution of examination questions across areas. {#tbl-blueprint}
+
+## Teaching organisation
+
+- **Groups.** Mixed small groups of three to four people, combining statistical, engineering and clinical
+  backgrounds wherever possible.
+- **Per workshop:** an R script, a synthetic data generator, pre-computed outputs on the lab page, instructor notes
+  and links to sister resources.
+- **Technical hurdles.** Learners who cannot run R start with the figure and the printed output and then move to a
+  partner's computer. No task requires an external AI account or any software other than R.
+- **Team teaching.** Each workshop brings the data-science and engineering perspective together with the clinical
+  and laboratory perspective in the same case. W3 benefits from a contribution from an ethics committee, W4 from data
+  protection, W9 from medical device regulation and liability. These roles are suggestions.
+- **Material status.** The course team documents permission for any external figure. Real case histories and
+  confidential examination questions are kept only in environments intended for them; the public course uses new
+  cases.
+
+## Evaluation
+
+Unit 01 and unit 37 record the same position on the guiding question. In addition, participants work on one short
+case of equal difficulty in W1 and in W10, developed for this course. The course team reports the share of complete
+chains, correct denominators and reasoned assignments of responsibility, alongside an anonymous self-assessment and
+open feedback ([evaluation form](exercises/project-colloquium.qmd#anonymous-course-evaluation)). A difference between
+before and after is used to revise the course; a causal claim about the course's effect would need a suitable study
+design.
+
+## R as the common language
+
+The required path is in R, almost entirely in base R with **ggplot2** for figures: the chain of the index case,
+thresholds and alarm burden, consent-dependent selection, generalisation and k-anonymity, noisy release of counts,
+forking paths, honest graphs, decision curves, reference intervals, process artefacts, uniqueness, proxy targets,
+fairness metrics and drift. The shared case lives in [`r/case.R`](r/case.R); all labs share one figure style
+(`r/style.R`). Simulations use fixed seeds.
+
+Where another implementation offers a concrete advantage, a box on the lab page names it, the advantage, and what
+must be identical for a fair comparison. These comparisons are conceptual unless stated otherwise; no task requires
+them.
+
+| Situation | Second implementation | Advantage and limit of the comparison |
+|---|---|---|
+| Anonymisation, W4/W7 | [ARX](https://arx.deidentifier.org/) | An established tool with a graphical interface, useful for teams without R. Quasi-identifiers and generalisation levels must be identical. |
+| Release of counts, W4 | [OpenDP](https://docs.opendp.org/) | Tested mechanisms and privacy-budget accounting instead of hand-written noise. Compare error distributions over many draws, not single values. |
+| Fairness metrics, W8 | [Fairlearn](https://fairlearn.org/) | Group metrics directly inside existing Python pipelines. Import identical predictions and align the metric definitions. |
+| Explanations, W8 | [SHAP](https://shap.readthedocs.io/) | Connects to published research implementations. Compare the stability of rankings, not raw values. |
+
+: Optional second implementations. {#tbl-languages}
+
+## Professional anchors
+
+| Dimension | What the course asks learners to do | Primary source or professional orientation |
+|---|---|---|
+| Ethics of technology and AI | Name the value assumptions in an artefact, close responsibility gaps, check the conditions of human oversight. | [Value Sensitive Design (Friedman & Hendry, 2019)](https://doi.org/10.7551/mitpress/7585.001.0001) · [Four responsibility gaps (Santoni de Sio & Mecacci, 2021)](https://doi.org/10.1007/s13347-021-00450-x) · [WHO guidance on AI for health (2021)](https://www.who.int/publications/i/item/9789240029200) |
+| Research ethics | Justify a review path and a consent model for data, software and device projects. | [Declaration of Helsinki (2024)](https://doi.org/10.1001/jama.2024.21972) · [MDR, Regulation (EU) 2017/745](https://eur-lex.europa.eu/eli/reg/2017/745/oj) |
+| Data protection | Work out Article 6 and Article 9 GDPR separately, back every measure with a test, document national research provisions. | [GDPR, Regulation (EU) 2016/679](https://eur-lex.europa.eu/eli/reg/2016/679/oj) · [EHDS, Regulation (EU) 2025/327](https://eur-lex.europa.eu/eli/reg/2025/327/oj) |
+| Statistics and evidence | Recognise misinterpretations, demand pre-specification, disclose thresholds as value decisions. | [ASA statement on p-values (2016)](https://doi.org/10.1080/00031305.2016.1154108) · [Decision curve analysis (Vickers & Elkin, 2006)](https://doi.org/10.1177/0272989X06295361) |
+| Fairness and measurement | Report error rates by group with denominators; uncover proxy targets and device error. | [Obermeyer et al. (2019)](https://doi.org/10.1126/science.aax2342) · [Sjoding et al. (2020)](https://doi.org/10.1056/NEJMc2029240) · [STANDING Together (2025)](https://doi.org/10.1016/S2589-7500%2824%2900224-3) |
+| Regulation and liability | Give version and date for every legal statement; separate legal from moral responsibility. | [AI Act, Regulation (EU) 2024/1689](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) · [Regulation (EU) 2026/1744](https://eur-lex.europa.eu/eli/reg/2026/1744/oj) · [Directive (EU) 2024/2853](https://eur-lex.europa.eu/eli/dir/2024/2853/oj) |
+
+: Professional anchors; legal status November 2026. {#tbl-anchors}
+
+## Accessibility and paper alternative
+
+Every figure has a text description. Every lab page prints its complete results, so all tasks can be done on paper;
+the case sheets for W3 and W9 need no computer at all. The site uses a light and a dark theme and can be printed
+from the browser. Please tell the course team early if you need other formats or adjustments.
+
+## Data and licence
+
+All examples use synthetic data generated with a fixed seed, or explicitly cited published figures. No number
+describes a commercial product, a real hospital or unpublished results. Texts are licensed under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), code under the
+[MIT licence](https://opensource.org/licenses/MIT).

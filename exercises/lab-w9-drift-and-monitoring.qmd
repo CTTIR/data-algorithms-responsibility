@@ -1,0 +1,232 @@
+---
+title: "Lab W9 · Drift and monitoring"
+description: "Teaching unit 36: twelve months of synthetic triage data, a replacement pulse oximeter from month 7, monthly sensitivity with exact intervals and calibration-in-the-large, a pre-specified trigger and a restart criterion that covers every group."
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../r/style.R")
+source("../r/course.R")
+source("../r/case.R")
+knitr::read_chunk("../r/w9-drift-monitoring.R")
+```
+
+::: {.callout-note appearance="simple" icon=false}
+**Workshop:** [W9 · Regulation, liability and responsibility](../lessons/w9-regulation-liability-responsibility.qmd) ·
+**Teaching unit:** 36, together with [card 4 of the case sheets](casebook-w9-tabletop.qmd#card-4) ·
+**Data:** *synthetic*, twelve monthly cohorts of the shared teaching case with fixed seeds; the size of the
+replacement oximeter's error is an *assumption* · **Script:** [`r/w9-drift-monitoring.R`](../r/w9-drift-monitoring.R)
+(runs on its own in a fresh R session) · **Tables:** [`w9-monthly-monitoring.csv`](../data/w9-monthly-monitoring.csv),
+[`w9-monitoring-stream.csv`](../data/w9-monitoring-stream.csv) · **Run time:** under 10 seconds
+:::
+
+In each part of the lab, follow the same five steps. State the decision, examine the data, identify the
+assumption and perform the calculation in R. Summarise the result in one sentence for the person who must
+act. All numbers are *synthetic* or teaching *assumptions*; none describes a real pulse oximeter, a real
+score or a real hospital.
+
+If you are new to R, first read the code and printed output, then answer the questions on paper. The printed
+results are complete and include every denominator. If you are familiar with R, change the trigger or the
+sample size in the counter-check and determine which results change.
+
+The artefact is the monitoring stream of the shared case: the pulse oximeter, the early-warning score and the
+triage of the index case, observed month by month in hospital B of the [case sheets](casebook-w9-tabletop.qmd)
+(fictitious) as a pre-specified monitoring plan with a blood-gas sample would have observed them; in the case
+sheets no such plan existed ([card 4](casebook-w9-tabletop.qmd#card-4)).
+
+```{r w9-packages}
+#| message: false
+```
+
+## Part A · A monitoring plan written before the data (unit 36) {#part-a}
+
+**Decision.** Before the first month is observed, the clinical lead of the emergency department has to decide what
+will count as "the score has become worse" and who acts when that happens. A rule written after the data have
+arrived can be fitted to any result, so the plan is fixed and dated first.
+
+**Look at the data.** Each month brings 400 new synthetic patients of the shared case
+(`make_case_cohort()` with the seed 20261200 + month). The index patient is not part of the stream. For every
+patient the monitoring sample holds the oximeter reading (SpO2), the score, the triage and the arterial saturation
+from a blood gas (SaO2), which is the reference standard: hypoxaemia means SaO2 below 88%.
+
+**Assumption.** Every patient in the monitoring sample has a blood gas (*assumption*). In routine care only some
+patients receive one, mostly those who already look ill, which is the feedback loop of
+[W1](../lessons/w1-responsibility-along-the-chain.qmd). Taking blood gases only for monitoring puts a burden on
+patients and needs its own justification ([card 4](casebook-w9-tabletop.qmd#card-4)).
+
+```{r w9-plan}
+```
+
+The plan names one metric, its denominator, a threshold and a waiting rule. Two consecutive months are required
+because a single month with 55 to 88 patients with hypoxaemia can fall below 80% by chance.
+
+```{r w9-baseline}
+```
+
+**Report.** In months 1 to 6 the score rated
+`r format_prop(sum(monthly_baseline$detected), sum(monthly_baseline$hypoxaemia))` of patients with hypoxaemia as
+high priority. The lowest month was `r dar_percent(min(monthly_baseline$sensitivity))`, no month fell below 80% and
+the trigger did not fire. A handover sentence for the clinical lead: *"In the first six months about nine in ten
+patients with hypoxaemia in the monitoring sample were rated high priority; the pre-specified trigger has not
+fired."*
+
+::: {.callout-warning title="Common mistake"}
+Choosing the threshold after looking at the first months ("the lowest month was 89.8%, so let us use 85%"). The plan
+then describes the data instead of testing them. The threshold, the waiting rule, the role that acts and the date
+are written down before month 1.
+:::
+
+## Part B · A replacement oximeter from month 7 (unit 36) {#part-b}
+
+**Decision.** In month 7 the hospital replaces the pulse oximeters of the emergency department with another model.
+The manufacturer of the score is not told. Does the pre-specified plan notice, and when?
+
+**Assumption.** The replacement oximeter overestimates arterial saturation by 1.8 times as much as the original, in
+the same pattern: more at low saturation and more with darker skin pigmentation (*assumption*). The direction
+follows a published finding ([Sjoding et al. 2020](https://doi.org/10.1056/NEJMc2029240)); the size is set for
+teaching. The score itself is not changed.
+SpO2, score, triage and the ICU transfer label are recomputed; the label uses the same model as `r/case.R`, so a
+patient rated low is less likely to be transferred early.
+
+Before you run the next two chunks, write down in which month you expect the trigger to fire, if at all.
+
+```{r w9-replacement}
+```
+
+The small table shows what changed at the sensor. Among patients with hypoxaemia, the mean reading with darker skin
+pigmentation rose from 91.7% with the original to 97.5% with the replacement oximeter; with lighter pigmentation
+from 86.5% to 88.3%. Nothing in the score's code changed.
+
+```{r w9-monitor}
+```
+
+```{r fig-w9-sensitivity}
+#| fig-cap: "Monthly sensitivity of high triage for hypoxaemia with exact 95% confidence intervals. Dashed line = pre-specified trigger threshold of 80%; dotted line = replacement oximeter from month 7. Synthetic monitoring stream, n = 400 patients per month (55 to 88 with hypoxaemia); the size of the replacement oximeter's error is an assumption."
+#| fig-alt: "Line chart of sensitivity over months 1 to 12. Months 1 to 6 lie between 89.8% and 94.5%, all above the dashed 80% line. After a dotted vertical line between months 6 and 7, sensitivity drops to 55.6% in month 7 and stays between 55.6% and 77.1% in months 7 to 12, all below the line. A label at month 8 marks the month in which the trigger fires."
+```
+
+**Report.** With the replacement oximeter, the score detected
+`r format_prop(monthly$detected[7], monthly$hypoxaemia[7])` of patients with hypoxaemia in month 7 and
+`r format_prop(monthly$detected[8], monthly$hypoxaemia[8])` in month 8. The pre-specified trigger fires with the
+report for month `r first_fire`, the second month after the change. Over months 7 to 12 the score detected
+`r format_prop(sum(monthly$detected[7:12]), sum(monthly$hypoxaemia[7:12]))`. A handover sentence: *"Since the
+oximeters were replaced, about one in three patients with hypoxaemia in our monitoring sample is rated low
+priority; the trigger has fired, and the rating must not decide triage on its own until the cause is known."*
+
+::: {.callout-tip title="Counter-check: predict first"}
+Arterial blood gases hurt and take time. If only one patient in four (100 a month) had a blood gas for
+monitoring, how often would the same trigger fire falsely in months 1 to 6, and how often would it still fire by
+month 9? Write down two percentages, then run the chunk. It repeats the monitoring 1,000 times with a random
+quarter of each month's patients.
+:::
+
+```{r w9-countercheck}
+```
+
+With 100 blood gases a month the trigger fired falsely in months 1 to 6 in `r dar_percent(small_false)` of the
+runs and fired by month 9 in `r dar_percent(small_by_9)`; in the remaining runs the signal came later or not at
+all. The size of the sample is not a technical detail. It decides who carries the burden of the blood gas and who
+carries the burden of a late signal.
+
+::: {.callout-warning title="Common mistake"}
+Treating the trigger as a diagnosis. The trigger says that the rating has changed for patients with hypoxaemia; it
+does not say why. A software update, a new device, a different population or a change in triage practice are all
+candidates until each has been checked, and each belongs to a different role
+([card 4](casebook-w9-tabletop.qmd#card-4)).
+:::
+
+## Part C · What the aggregate hides, and when to restart (unit 36) {#part-c}
+
+**Decision.** The trigger has fired. Before the score is relied on again, the team needs to know whom the change
+affected, which signals were visible without blood gases, and what must be true before the rating may again
+decide triage.
+
+**Look at the data.** The same stream, split by skin pigmentation and by oximeter.
+
+**Assumption.** Skin pigmentation is recorded for every patient in the monitoring sample (*assumption*). Whether
+it may be recorded, and how, is a data protection question: such a record may reveal ethnic origin, a special
+category under Article 9 GDPR. It is *open* for the data protection officer.
+
+```{r w9-groups}
+```
+
+```{r fig-w9-groups}
+#| fig-cap: "Monthly sensitivity of high triage for hypoxaemia by skin pigmentation, with exact 95% confidence intervals. Synthetic monitoring stream, n = 400 patients per month; per month 10 to 30 patients with hypoxaemia and darker, 42 to 59 with lighter skin pigmentation. Dashed line = trigger threshold of 80%; dotted line = replacement oximeter from month 7."
+#| fig-alt: "Two lines over months 1 to 12. Lighter skin pigmentation (blue circles, solid line) stays between 91% and 100% in every month. Darker skin pigmentation (orange triangles, dashed line) lies between 69% and 77% in months 1 to 6, below the 80% line, with intervals reaching from about 35% to 93%. From month 7 it falls to between 0% and 12%."
+```
+
+Before the replacement, the score detected
+`r group_table$sensitivity[group_table$period == "1-6, original" & group_table$pigmentation == "lighter"]` of
+patients with hypoxaemia and lighter skin pigmentation, but only
+`r group_table$sensitivity[group_table$period == "1-6, original" & group_table$pigmentation == "darker"]` with
+darker pigmentation. After the replacement it was
+`r group_table$sensitivity[group_table$period == "7-12, replacement" & group_table$pigmentation == "darker"]` with
+darker pigmentation. The aggregate plan never fired in months 1 to 6. Applied to the group with darker pigmentation
+alone, the same rule fires in month `r first_fire_darker`, on denominators of `r darker$hypoxaemia[1]` and
+`r darker$hypoxaemia[2]` patients. The drift of month 7 was new; the gap was there from month 1.
+
+Some signals need no blood gas at all. The next chunk shows three of them per month: the number of high-priority
+ratings, calibration-in-the-large of the score for its training target (observed ICU transfers divided by the sum
+of predicted risks; 1 means calibrated in the large) and ICU transfers after a low rating, which the intensive care
+unit sees as late transfers.
+
+```{r w9-routine-signals}
+```
+
+High-priority ratings fell from 487 in months 1 to 6 to 347 in months 7 to 12. A full department may read that as
+relief. The ratio of observed to expected ICU transfers rose from `r sprintf("%.2f", oe_before)` to
+`r sprintf("%.2f", oe_after)`, so the score underestimated transfers more after the change, but single months range
+from 0.97 to 1.58 and would make a poor trigger. ICU transfers after a low rating reached 32 in months 9 and 12,
+against 16 to 25 per month before. Remember from [W8](../lessons/w8-learning-systems-fairness-deployment.qmd) that
+the ICU label records care decisions as well as illness.
+
+Finally, a restart criterion that includes every group: sensitivity of at least 85% overall and at least 80% in
+each pigmentation group, pooled over two consecutive months. Would the original oximeter have met it?
+
+```{r w9-restart}
+```
+
+**Report.** The original oximeter met the overall and the lighter-pigmentation conditions in every pair of months
+but never the condition for darker pigmentation (for months 1 and 2:
+`r restart_check$sensitivity[restart_check$months == "1-2" & restart_check$group == "darker"]`). Going back to the
+old device would restore the situation in which the index patient was rated low. A handover sentence: *"The
+score is used again only when, in two consecutive months, it detects at least 85% of patients with hypoxaemia
+overall and at least 80% in each pigmentation group; returning to the old oximeters does not meet this, so the
+device, the score or the triage rule must change first."*
+
+::: {.callout-warning title="Common mistake"}
+Restoring the previous state and calling it fixed. The baseline that the plan compared against was itself unequal:
+`r group_table$sensitivity[group_table$period == "1-6, original" & group_table$pigmentation == "darker"]` with
+darker skin pigmentation. A restart criterion that only asks for the old aggregate value would sign off this gap.
+:::
+
+## Your record for the workshop
+
+1. The monitoring plan from Part A, completed with your own restart criterion: metric, reference standard,
+   denominator, threshold, waiting rule, role that acts, who is informed, restart criterion and who signs it off.
+2. The month in which the trigger fires (Part B) and the handover sentence for the clinical lead.
+3. The number of blood gases per month you would choose, with its price in false triggers or delay
+   (counter-check), and the role that bears each.
+4. The group table (Part C) and one sentence on what the aggregate plan did not show.
+5. Your entry for [card 4](casebook-w9-tabletop.qmd#card-4): interim measure, role and game-clock time.
+
+Download the tables linked at the top if you want to continue in a spreadsheet. The script writes the same files
+to `output/` when you run it on your own.
+
+```{r w9-save}
+#| include: false
+```
+
+## Further reading
+
+- [Clinical Data Science in R: B20 · Pilot operation, impact and monitoring](https://cttir.github.io/clinical-data-science-in-r/chapters/b20-pilot-operation-monitoring.html#sec-b20-core)
+  – what to watch after go-live and how to stop.
+- [Clinical Data Science in R: B19 · From one centre or species to the next](https://cttir.github.io/clinical-data-science-in-r/chapters/b19-transfer-across-centres-and-species.html#sec-b19-core)
+  – why a model that worked in one setting changes in the next.
+- [Methods in R: Calibration Plots](https://cttir.github.io/methods-in-r/sec-ch-13-ml.html#sec-chapters-13-ml-calibration-plots)
+  – calibration beyond the single ratio used here.
+- [CTTIR Tutorials: Calibration Plots](https://cttir.github.io/tutorials/tutorials/machine-learning/calibration-plots.html)
+  – variants of the calibration plot.
+- [CTTIR Courses: TRIPOD-AI, fairness auditing, reproducibility at scale](https://cttir.github.io/courses/course4_ml_highdim/labs/lab_week4_session5.html)
+  – subgroup auditing as a routine step.

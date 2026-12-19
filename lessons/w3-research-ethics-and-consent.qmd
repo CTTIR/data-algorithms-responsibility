@@ -1,0 +1,270 @@
+---
+title: "W3 · Research ethics and consent in data and technology projects"
+description: "Workshop W3, teaching units 09–12: review paths for data, software and device studies, an ethics committee vote on a project to develop the early-warning score, consent-dependent selection in R, and consent models weighed by who carries the burden."
+---
+
+::: {.callout-note appearance="simple" icon=false}
+**Part II · Applying structures and tools** · **Level:** application · **Teaching units:** 09–12 (4 × 45 min) ·
+**Core reading:** on this page (about 10 minutes) · **Lab:** [Lab W3](../exercises/lab-w3-consent-selection.qmd) ·
+**Case sheets:** [Ethics review of data, software and device studies](../exercises/casebook-w3-ethics-review.qmd) ·
+**Legal status:** November 2026
+:::
+
+## Guiding question
+
+**Which review does this project need, what does it actually examine, and who is missing from the data when only
+those who consent are in it?**
+
+## Learning objectives
+
+By the end of this workshop you can
+
+1. assign a review path to a retrospective data study, a software development on routine data, a clinical
+   investigation of a medical device and a performance study of an in vitro diagnostic, naming the binding text that
+   triggers it and the question that has to be answered locally;
+2. act as an ethics committee on a data and AI project and turn benefit and risk, data minimisation,
+   representativeness, misclassification, incidental findings, data access and return of results into a vote with
+   testable conditions;
+3. show in R, with denominators, how consent-dependent selection changes the event rate, the calibration and the
+   discrimination of a model, and name the bias;
+4. compare study-specific consent, broad consent, opt-out and dynamic consent for one project and name the group
+   that carries the burden under each;
+5. write the outline of your position paper: case, question, demarcation, planned counter-check, provisional claim
+   and the strongest objection.
+
+## Core reading
+
+### What this workshop covers
+
+This workshop addresses research ethics in the context of data, software and devices. Examples include
+studies that reuse routine data, projects that develop software from these data, and studies that test a
+medical device or an in vitro diagnostic in people. Clinical care, trials of medicines and the relationship
+between clinician and patient are outside the scope of the workshop. If one of these issues arises,
+acknowledge it in one sentence and return to the artefact under review.
+
+The shared ground is the Declaration of Helsinki in its revision of October 2024 (World Medical Association, 2025).
+Three of its paragraphs matter most for data projects. Paragraph 23 requires that an independent research ethics
+committee approves the protocol before the study starts and keeps the right to monitor, request changes, withdraw
+approval and suspend. Paragraph 32 requires consent for collecting, storing and reusing identifiable data and
+biological material, refers multiple and indefinite uses to the Declaration of Taipei, and allows research on
+stored data without consent only where consent is impossible or impracticable and a committee has approved it.
+Paragraph 13 asks that groups underrepresented in research get appropriate access to it. The Declaration is a
+professional code, not law; it binds through national law and professional codes.
+
+### Which rule triggers which review
+
+For devices, the binding text is EU law. A clinical investigation that is meant to demonstrate conformity of a
+device, that is its performance, clinical benefit or safety, falls under Articles 62 ff. of the Medical Device
+Regulation (MDR). It needs authorisation by the Member State and may start only if an ethics committee set up under
+national law has not issued a negative opinion; at least one lay person takes part in the ethical review. For in
+vitro diagnostics, performance studies follow Articles 57 ff. of the In Vitro Diagnostic Regulation (IVDR). All of
+them, including studies on left-over samples, must comply with data protection law; studies with invasive sampling
+only for the study, interventional studies or other risks for participants carry the additional requirements of
+Article 58. *Who* reviews is national: in Germany, for example, § 32 of the Medical Devices Implementation Act
+(MPDG) admits only public-law committees whose members include a person with experience in medical technology and
+one in study design and statistics.
+
+A retrospective data study or the development of software on routine data has no EU procedure of this kind,
+because no person is involved in the study itself. The questions move to data protection law and professional
+codes: which legal basis allows the research use (in Germany, for example, § 27 of the Federal Data Protection Act,
+§ 6 of the Health Data Use Act or a state hospital law), and whether the professional code requires ethics advice
+before identifiable data are used (in Germany, the codes of the state medical chambers). Treat these as *open*
+questions with the role who answers them. Software that is later placed on the market changes the path: the
+development study and a later clinical investigation are different studies with different reviews.
+
+### What a committee should ask of a data or AI project
+
+Committees are practised at judging physical risk. In a data project the risks lie elsewhere: re-identification,
+use beyond the stated purpose, and decisions built on a sample that does not resemble the people the tool will meet.
+Useful questions are therefore concrete. Does the data set represent the population of intended use, and is a
+subgroup analysis pre-specified, with denominators? How good is the label, and how is misclassification handled?
+What happens with incidental findings, such as a device that is systematically wrong for one group? Who may access
+which data, where, and for how long? What returns to participants and the public? These questions turn the duty to
+weigh benefit against risk into checks an applicant can answer.
+
+### Consent: protection and filter
+
+Informed consent protects autonomy: people decide whether their data are used after being told the aims, methods,
+risks and their right to withdraw (paragraph 26 of the Declaration). Broad consent covers future research within a
+stated frame and is ethically acceptable when it is coupled with oversight and, where feasible, ongoing information
+(Grady et al., 2015). In Germany the Medical Informatics Initiative's model text, accepted by the data protection
+authorities in April 2020, is an example; it rests on mandatory safeguards: independent review of each project,
+organisational protection against disclosure, and public transparency (Zenker et al., 2022). Opt-out models use data
+unless the person objects; the European Health Data Space grants a right to opt out of secondary use (Article 71),
+applicable from 2029. Dynamic consent lets people adjust their choices over time through a digital interface (Kaye
+et al., 2015).
+
+Every consent model is also a filter. A systematic review of studies that needed consent to use medical records
+found that participants and non-participants differed in age, sex, race, education, income or health status, with
+no consistent direction; 66.9% of 161,604 eligible patients consented (Kho et al., 2009). If the sickest or oldest
+patients are rarely asked, the data under-represent exactly the people an early-warning score is for; the lab
+makes this concrete. An opt-out shifts the burden the other way: it includes more people but depends on the
+information reaching those who would object. A survey in one university hospital found 93.0% willing to give broad
+consent and 75.7% approving research without consent (Richter et al., 2019); acceptance measured in one setting does
+not settle the question for everyone.
+
+## Preparation
+
+- **Core reading:** this page (about 10 minutes). Optional: paragraphs 23, 26 and 32 of the
+  [Declaration of Helsinki](https://www.wma.net/policies-post/wma-declaration-of-helsinki/).
+- **Case journal:** bring your entry from W2 and the index case. In unit 12 you add the W3 entry.
+- **Roles for unit 10:** the course team assigns one team as applicants and the others as committees; each person
+  reads only their own role sheet in the [case sheets](../exercises/casebook-w3-ethics-review.qmd).
+- **Lab:** a laptop with R and `ggplot2`, or the printed lab output for the paper route.
+
+## Teaching units
+
+| Unit | Task | Minutes | Observable evidence |
+|---|---|---:|---|
+| 09 | Case sheet Part A: determine the review path for four vignettes (retrospective data study, software development on routine data, clinical investigation of a medical device, performance study of an in vitro diagnostic) ([Case sheets W3, Part A](../exercises/casebook-w3-ethics-review.qmd#part-a)). | 45 | Four worksheet rows, each with the binding text that triggers the path, a national example and one locally *open* question with the role who answers it. |
+| 10 | Case sheet Part B: vote simulation. Teams act as ethics committee on a fictitious outline: development of the early-warning score from retrospective routine data, then a prospective evaluation ([Part B](../exercises/casebook-w3-ethics-review.qmd#part-b)). | 45 | A short vote per phase with at least three numbered, testable conditions, each linked to a checklist item and a responsible role. |
+| 11 | Lab: consent-dependent selection. Compare the extract with the population, then a model trained on consenters with one trained on everyone; counter-check with consent that depends on the outcome ([Lab W3, Part A](../exercises/lab-w3-consent-selection.qmd#part-a), [Part B](../exercises/lab-w3-consent-selection.qmd#part-b)). | 45 | A comparison table with denominators (event rate 199/3,367 = 5.9% in the extract against 418/5,000 = 8.4% in the population) and the named bias. |
+| 12 | Weigh the consent models for the project with the card below and name the group that carries the burden under each. Write the first outline of the position paper ([project brief](../exercises/project-brief.qmd)). | 45 | A reasoned recommendation for one model with its condition; an outline with case, question, demarcation sentence, planned counter-check, provisional claim and strongest objection; the W3 case journal entry. |
+
+: Teaching units of W3, each 45 minutes, with the evidence each one produces. {#tbl-w3-units}
+
+### Consent models card (unit 12) {#consent-card}
+
+Work in the teams from unit 10, on the project "EWS-ED" from the case sheets. The first row is filled in as an
+example from the lab; complete the others. Every entry in the burden column names a group *and* what it loses.
+
+| Model | What the person decides | Who tends to be missing from the data | Who carries the burden, and what it costs them | Condition that would make the model defensible here |
+|---|---|---|---|---|
+| Study-specific informed consent | Yes or no to one named study | Patients too ill or too old to be asked in time (Lab W3: 60/200 = 30.0% consent in the most severe band) | The most severe patients: the score underestimates their risk (39.7% predicted, 55.0% observed) | A pre-specified calibration check by severity band in aggregate data of everyone |
+| Broad consent (for example the model text) | Yes or no to future research within a stated frame, with separate options | | | |
+| Opt-out | Data are used unless the person objects | | | |
+| Dynamic consent | Choices per project, changeable over time through an interface | | | |
+| Use without consent on a legal basis | No individual decision; review and safeguards instead | | | |
+
+: Consent models for one project. Lab numbers are *synthetic*; the rest is the team's reasoning. {#tbl-w3-consent-models}
+
+### Position paper outline (unit 12) {#outline-card}
+
+The outline is the first milestone of the individual [position paper](../exercises/project-brief.qmd); the paper is
+later assessed with the [rubric](../exercises/project-rubric.qmd). One page is enough; the course team comments in
+writing.
+
+| Element | Your outline |
+|---|---|
+| Chosen case (one of the cases in the project brief) and its artefact: device, data set, metric, model or process | |
+| Question (one sentence, with the decision it concerns) | |
+| Demarcation sentence: what the paper does not discuss, for example questions of clinical ethics | |
+| Planned quantitative counter-check: which lab or prepared output, which number, which denominator | |
+| Provisional claim | |
+| Strongest objection you expect, and a first reply | |
+| Responsible role and one open question | |
+
+### Case journal entry (end of unit 12)
+
+Re-assess the index case: *Which review would the development of the early-warning score have needed, and would its
+training data have contained patients like the index patient, aged 67, short of breath and with darker skin
+pigmentation?* Note one change to your responsibility hypothesis from W1, with its reason.
+
+## Legal status, November 2026
+
+::: {.callout-important appearance="simple" icon=false}
+**Checked against the primary texts in November 2026.** Publication, entry into force and date of application are
+kept apart. National provisions are German examples; which rules apply in a real project is *open*.
+
+- **Declaration of Helsinki**, revision adopted by the World Medical Association in October 2024: a professional
+  code, not law.
+- **MDR**, Regulation (EU) 2017/745: published 5 May 2017, in force since 25 May 2017, applicable since
+  26 May 2021. Clinical investigations: Articles 62 to 82.
+- **IVDR**, Regulation (EU) 2017/746: published 5 May 2017, in force since 25 May 2017, applicable since
+  26 May 2022, with transitional provisions. Performance studies: Articles 57 to 77.
+- The Commission's **proposal to amend the MDR and the IVDR** of 16 December 2025, COM(2025) 1023, is pending; not
+  adopted (status November 2026).
+- **GDPR**, Regulation (EU) 2016/679: applicable since 25 May 2018; research provisions in Articles 5(1)(b), 9(2)(j)
+  and 89.
+- **European Health Data Space**, Regulation (EU) 2025/327: published 5 March 2025, in force since 26 March 2025,
+  generally applicable from 26 March 2027; the chapter on secondary use, including the opt-out in Article 71, from
+  26 March 2029. Not yet applicable to the case.
+- **National examples (Germany):** § 32 MPDG (ethics committees for device studies), § 27 BDSG (research without
+  consent with safeguards), § 6 GDNG (further processing of care data by the institution that holds them),
+  professional codes of the state medical chambers. Interpretation in a real case is *open*.
+:::
+
+## Materials
+
+- [Case sheets W3](../exercises/casebook-w3-ethics-review.qmd): role sheets, four vignette cards, project outline,
+  checklist, card 5, vote form and legal anchors. One printed set per team; the course team keeps card 5 until
+  minute 15 of unit 10.
+- [Lab W3 · Consent and selection](../exercises/lab-w3-consent-selection.qmd) with
+  [`r/w3-consent-selection.R`](../r/w3-consent-selection.R).
+- Tables: [synthetic population with consent](../data/w3-consent-population.csv) (5,000 rows) and
+  [model comparison](../data/w3-consent-models.csv).
+- Paper version: the case sheets, the two cards above and the printed lab output.
+
+## Four perspectives in this workshop
+
+- **Ethics.** Consent protects autonomy and at the same time decides who is in the data. A vote has to say who is
+  missing and what that costs them, not only whether the form was signed.
+- **Regulation.** The review path follows the purpose of the study: demonstrating conformity of a device (MDR
+  Article 62), the performance of an in vitro diagnostic (IVDR Articles 57 ff.) or answering a research question
+  with existing data (national law).
+- **Data protection.** Consent under the GDPR and informed consent under research ethics are separate questions. A
+  project may rest on a statutory research basis for data protection and still need ethics review, or the other way
+  round.
+- **Security.** Only indirectly touched: the research extract, the pseudonymisation key and the consent register
+  must be protected, and access to them belongs in the committee's data access question.
+
+## Interplay
+
+Training only on consenters moves the burden from people who did not want their data used to people who could not
+be asked: the sickest and oldest patients, whose risk the model then underestimates (39.7% predicted against
+55.0% observed in the most severe band of Lab W3, *synthetic*). An opt-out moves it back onto those who object but are never
+reached by the information. A committee that checks only the consent form never sees this shift; one that asks for
+consent and calibration by subgroup, with denominators, does.
+
+## Transition to W4
+
+W3 asked whether, and on which basis, data may be used for research. W4 asks how much of each record the question
+really needs, and how much protection that resolution costs.
+
+## Further reading
+
+- [B21 · Ethics](https://cttir.github.io/clinical-data-science-in-r/chapters/b21-ethics.html#sec-b21-core) in
+  *Clinical Data Science in R* – the patient perspective in data projects.
+- [B26 · Secondary use and responsible open science](https://cttir.github.io/clinical-data-science-in-r/chapters/b26-secondary-use-open-science.html#sec-b26-core)
+  – research use of routine data without exporting raw data.
+- [B03 · How data arise](https://cttir.github.io/clinical-data-science-in-r/chapters/b03-how-data-arise.html#sec-b03-core)
+  – selection on the path from patient to data set.
+- [CTTIR Courses: MCAR, MAR, MNAR](https://cttir.github.io/courses/course3_design_causal/labs/lab_week2_session1.html)
+  – the missing-data vocabulary for consent-dependent selection.
+- [CTTIR Courses: Pre-registration and statistical analysis plans](https://cttir.github.io/courses/course3_design_causal/labs/lab_week4_session5.html)
+  – how to pre-specify the subgroup analysis a committee asks for.
+- [Strategy in R: Ethical Frameworks for Strategic AI](https://cttir.github.io/strategy-in-r/sec-ethics-frameworks.html)
+  – competing ethical frameworks made explicit, as a tool for the position paper.
+
+## Sources
+
+- World Medical Association. World Medical Association Declaration of Helsinki: ethical principles for medical
+  research involving human participants. *JAMA*. 2025;333:71–74.
+  [doi:10.1001/jama.2024.21972](https://doi.org/10.1001/jama.2024.21972) ·
+  [WMA text](https://www.wma.net/policies-post/wma-declaration-of-helsinki/)
+- World Medical Association. Declaration of Taipei on ethical considerations regarding health databases and
+  biobanks. [WMA text](https://www.wma.net/policies-post/wma-declaration-of-taipei-on-ethical-considerations-regarding-health-databases-and-biobanks/)
+- Regulation (EU) 2017/745 (MDR): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2017/745/oj)
+- Regulation (EU) 2017/746 (IVDR): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2017/746/oj)
+- Medizinprodukterecht-Durchführungsgesetz (MPDG), § 32 (German):
+  [gesetze-im-internet.de](https://www.gesetze-im-internet.de/mpdg/__32.html)
+- Regulation (EU) 2016/679 (GDPR): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- Federal Data Protection Act (Bundesdatenschutzgesetz, BDSG), § 27 (German):
+  [gesetze-im-internet.de](https://www.gesetze-im-internet.de/bdsg_2018/__27.html)
+- Health Data Use Act (Gesundheitsdatennutzungsgesetz, GDNG), § 6 (German):
+  [gesetze-im-internet.de](https://www.gesetze-im-internet.de/gdng/__6.html)
+- Regulation (EU) 2025/327 (European Health Data Space): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2025/327/oj)
+- Medical Informatics Initiative. Model text for patient consent (broad consent), German:
+  [medizininformatik-initiative.de](https://www.medizininformatik-initiative.de/de/mustertext-zur-patienteneinwilligung)
+- Grady C, et al. Broad consent for research with biological samples: workshop conclusions. *The American Journal
+  of Bioethics*. 2015;15:34–42. [doi:10.1080/15265161.2015.1062162](https://doi.org/10.1080/15265161.2015.1062162)
+- Zenker S, et al. Data protection-compliant broad consent for secondary use of health care data and human
+  biosamples for (bio)medical research: towards a new German national standard. *Journal of Biomedical
+  Informatics*. 2022;131:104096. [doi:10.1016/j.jbi.2022.104096](https://doi.org/10.1016/j.jbi.2022.104096)
+- Kho ME, et al. Written informed consent and selection bias in observational studies using medical records:
+  systematic review. *BMJ*. 2009;338:b866. [doi:10.1136/bmj.b866](https://doi.org/10.1136/bmj.b866)
+- Kaye J, et al. Dynamic consent: a patient interface for twenty-first century research networks. *European
+  Journal of Human Genetics*. 2015;23:141–146. [doi:10.1038/ejhg.2014.71](https://doi.org/10.1038/ejhg.2014.71)
+- Richter G, et al. Patient views on research use of clinical data without consent: legal, but also acceptable?
+  *European Journal of Human Genetics*. 2019;27:841–847.
+  [doi:10.1038/s41431-019-0340-6](https://doi.org/10.1038/s41431-019-0340-6)

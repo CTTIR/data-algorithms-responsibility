@@ -1,0 +1,251 @@
+---
+title: "W8 · Learning systems: target, fairness and deployment"
+description: "Workshop W8, teaching units 29–32: a proxy target that selects by cost instead of need, three fairness criteria that cannot all hold at different base rates, stations on explanation stability, automation bias and constructed language-model answers, and the fairness entry in the responsibility passport."
+---
+
+::: {.callout-note appearance="simple" icon=false}
+**Part III · Examining data and learning systems** · **Level:** advanced · **Teaching units:** 29–32 (4 × 45 min) ·
+**Core reading:** on this page (about 10 minutes) · **Lab:** [Lab W8](../exercises/lab-w8-proxy-labels-and-fairness.qmd) ·
+**Legal status:** November 2026
+:::
+
+## Guiding question
+
+**Which equal treatment is meant when a model should be fair, and what does the model actually predict?**
+
+## Learning objectives
+
+By the end of this workshop you can
+
+1. identify the target, the loss and the training population of a model as value decisions, and show with numbers
+   how a proxy target (cost, transfer to intensive care) shifts selection between groups;
+2. compute positive predictive value, false-alarm rate and miss rate per group from a table, and explain why a
+   calibrated score cannot equalise all of them when base rates differ;
+3. choose a fairness criterion for a stated use and name its price in absolute numbers and the people who pay it;
+4. test an explanation, a human–AI team or a language-model answer with a simple counter-check (bootstrap, reliance
+   scenarios, swapped attribute) and state the consequence for deployment;
+5. enter the fairness analysis in the section "Data and model" of the responsibility passport, with denominators,
+   documentation and one open question.
+
+## Core reading
+
+**The target is a decision.** A model learns what it is trained to predict. The target, the loss that weighs its
+errors and the population it is trained on are chosen by people, often for convenience: the label that is already
+in the data. Obermeyer et al. (2019) examined a widely used commercial algorithm that selected patients for a
+care-management programme in the United States. It predicted health-care costs as a stand-in for health needs. At
+a given risk score, Black patients were considerably sicker than White patients, because less money was spent on
+Black patients with the same level of need; remedying the disparity would have raised the share of Black patients
+receiving additional help from 17.7% to 46.5%. The algorithm predicted its target well; the target was the problem.
+The index case has the same structure: its score was trained on transfer to intensive care, and transfer depends on
+the triage a patient received.
+
+**Three meanings of "fair".** Three families of criteria are common. *Demographic parity* asks for equal alarm rates
+in each group. *Equal error rates* ask for equal false-alarm rates and equal miss rates; Hardt et al. (2016) call
+this equalised odds, and equal miss rates alone equal opportunity. *Calibration within groups* asks that a score of
+0.5 means a 50% risk in every group. Kleinberg et al. (2017) and Chouldechova (2017) showed that when base rates
+differ, a calibrated score cannot also have equal error rates, except in the trivial case of perfect prediction.
+Fairness therefore cannot be "switched on"; one criterion has to be chosen for the use at hand, and its price stated.
+Hardt et al. (2016) showed how group-specific thresholds, set after training, can equalise error rates. The price is
+paid in additional false alarms, and the group attribute is then needed at the moment of decision.
+
+**Groups in the data.** Models can perform worse for groups that were under-served in care or under-represented in
+the training data. Seyyed-Kalantari et al. (2021) found that chest radiograph classifiers trained on large public
+data sets underdiagnosed under-served groups such as female patients, Black patients and patients of low
+socioeconomic status more often, and intersectional groups such as Hispanic female patients more often still.
+Deleting the attribute does not delete the information: deep learning models recognised self-reported race from
+chest radiographs with an AUC of 0.91 to 0.99 under external validation, also from corrupted and cropped images,
+often where clinical experts could not (Gichoya et al., 2022). The STANDING Together recommendations ask dataset curators
+to document the composition and limitations of health data sets, and users to evaluate performance across groups
+and to report what they could not check (Alderman et al., 2025). Datasheets for data sets (Gebru et al., 2021) and
+model cards (Mitchell et al., 2019) are the documents in which this is written down.
+
+**Explanations and reliance.** Explanations are offered as the remedy for opaque models. Ghassemi et al. (2021)
+argue that current post-hoc explanation methods cannot reliably justify an individual decision and should not
+replace rigorous validation; Rudin (2019) argues for models that are interpretable as a whole when the stakes are
+high. Amann et al. (2020) show that explainability means different things from the technical, legal, medical and
+patient perspectives. Even a correct suggestion changes behaviour. Automation bias is the tendency to over-rely on
+automation; experience, trust, workload and time pressure modulate it, and training, emphasising the user's
+accountability and the design of the advice can reduce it (Goddard et al., 2012). In an experiment with 27
+radiologists reading mammograms with a purported AI system, the share of correct ratings fell from about 80% to
+about 20% for inexperienced readers and from 82% to 46% for very experienced readers when the suggested category
+was wrong (Dratsch et al., 2023).
+
+**Language models.** Omiye et al. (2023) asked four commercially available language models nine questions that
+check for race-based medicine or widespread misconceptions about race, five times each; all models gave some answers that reproduced
+race-based content, and answers to the same question were not consistent. The WHO guidance on large multi-modal
+models (2024) addresses developers, providers and deployers in turn and recommends, among other things,
+independent audits and impact assessments after release when such models are used on a large scale. In this course,
+language-model answers appear only as texts *constructed for teaching*; no output of a real model is shown.
+
+The workshop examines what a model predicts and which patients are affected by its errors. Whether a health
+system should offer a care-management programme at all is a question of general resource allocation outside
+the scope of this workshop.
+
+## Preparation
+
+- **Core reading** on this page (about 10 minutes).
+- **Bring** your draft of the [responsibility passport](../exercises/project-responsibility-passport.qmd); the
+  section [Data and model](../exercises/project-responsibility-passport.qmd#data-and-model) is due at the end of unit 32 (milestone, see [assessment](../syllabus.qmd#assessment)).
+- **Station choice for unit 31:** the course team assigns stations (a), (b) and (c) so that every station is taken
+  by at least one group.
+
+## Teaching units
+
+| Unit | Task | Minutes | Observable evidence |
+|---|---|---:|---|
+| 29 | Select the top 3% of 10,000 people for a care programme by cost, by measured need and by true need; then look at the target of the index case ([Lab W8, Part A](../exercises/lab-w8-proxy-labels-and-fairness.qmd#part-a)). | 45 | Share of group B among the 300 selected under each target (52/300 = 17.3% by cost against 155/300 = 51.7% by need) and a better target with its remaining weakness. *Synthetic.* |
+| 30 | Fixed table: a calibrated score, the same threshold, different base rates; then a group-specific threshold ([Part B](../exercises/lab-w8-proxy-labels-and-fairness.qmd#part-b), [criteria table](#criteria)). | 45 | Metrics per group (PPV 280/400 = 70.0% and 95/150 = 63.3%; false-alarm rate 120/660 = 18.2% and 55/820 = 6.7%; missed events 60/340 = 17.6% and 85/180 = 47.2%) and a reasoned choice of criterion with its named costs. |
+| 31 | Stations: (a) explanation stability, (b) automation bias, (c) constructed language-model answers with a swapped attribute ([Part C](../exercises/lab-w8-proxy-labels-and-fairness.qmd#part-c), [station card](#station-card)). | 45 | One station finding with its number and its consequence for deployment, on the station card. |
+| 32 | Exchange stations (five minutes per group); enter the fairness analysis in the passport ([fairness entry](#passport-entry)). | 45 | Completed section "Data and model" of the responsibility passport with denominators and one open question (milestone). |
+
+: Teaching units of W8. {#tbl-w8-units}
+
+### Choosing a criterion (unit 30) {#criteria}
+
+Complete the last two columns as a group before consulting the counter-check in the lab. "Who pays" refers to
+the people who bear the consequences of the errors accepted under the criterion.
+
+| Criterion | What is equal | In the fixed table | Who pays if it is chosen | Your use case |
+|---|---|---|---|---|
+| Calibration within groups | Meaning of a score | Holds (0.9 / 0.5 / 0.1 observed in both groups) | | |
+| Equal positive predictive value | Trust in an alarm | 70.0% vs 63.3% | | |
+| Demographic parity | Share with an alarm | 40% vs 15% | | |
+| Equal false-alarm rates | Burden on people without the event | 18.2% vs 6.7% | | |
+| Equal miss rates (equal opportunity) | Protection of people with the event | 17.6% vs 47.2% | | |
+
+: Fairness criteria for the fixed table of Lab W8, Part B (1,000 people per group, alarm at 0.5). {#tbl-w8-criteria}
+
+### Station card (unit 31) {#station-card}
+
+| | Station (a) · explanation stability | Station (b) · automation bias | Station (c) · constructed answers |
+|---|---|---|---|
+| Artefact | The "main reason" shown with a score | A suggestion that clinicians may adopt | A language-model assistant (answers *constructed for teaching*) |
+| Test | 200 bootstrap samples | Reliance 50%, 80%, 95% and a weaker subgroup | 12 paired questions, one word swapped |
+| Number that shows the result | | | |
+| Consequence for deployment | | | |
+| Responsible role | | | |
+
+: Station card for unit 31; one card per group. {#tbl-w8-stations}
+
+### Fairness entry for the passport (unit 32) {#passport-entry}
+
+The section [Data and model](../exercises/project-responsibility-passport.qmd#data-and-model) of the
+responsibility passport has fixed fields; its worked example covers the index case. The table shows which W8
+result goes into which field. Replace the examples with the numbers of your own case.
+
+| Passport field | What W8 contributes | Example from Lab W8 |
+|---|---|---|
+| **Target the model was trained on, and what it actually records** | Proxy check: does the label record need, or care received? | ICU transfer among hypoxaemic patients: 72.7% after high vs 49.4% after low triage (Part A, *synthetic*) |
+| **Population, and who is missing from the data** | Documented composition of the training data, as asked by STANDING Together; which attribute is recorded, and how | Is skin pigmentation recorded at all, by measurement or by self-report? |
+| **Performance by group** (*x*/*n* with interval) | Positive predictive value, false-alarm rate and miss rate per group with denominators | Missed events 60/340 = 17.6% vs 85/180 = 47.2% (Part B, fixed table) |
+| **Fairness criterion chosen**, and its price | The criterion for the stated use, the criterion given up, the price per 1,000 people and who pays it | Equal miss rates: 58.6 more false alarms per 1,000 people in group B (Part B counter-check) |
+| **Counter-check** | One station test with its prediction and result | Main reason changes in 34.5% of bootstrap samples (Station a); errors caused by the AI at 95% reliance 80.75 per 1,000 (Station b); 5 of 12 paired answers drop a test (Station c, *constructed for teaching*) |
+| **Limits of the evidence** | Small denominators, assumptions, constructed material; what the datasheet and model card would have to state | Explanation shown to users and its stability; conditions of human oversight (time, information, authority) |
+
+: Where the W8 results go in the section "Data and model" of the responsibility passport. {#tbl-w8-passport}
+
+## Materials
+
+- [Lab W8 · Proxy labels and fairness criteria](../exercises/lab-w8-proxy-labels-and-fairness.qmd) with
+  [`r/w8-proxy-fairness.R`](../r/w8-proxy-fairness.R).
+- Tables: [proxy population](../data/w8-proxy-population.csv) (10,000 rows, *synthetic*),
+  [fixed table](../data/w8-fixed-table.csv) (*assumption*), [paired answers](../data/w8-paired-answers.csv)
+  (24 answers, *constructed for teaching*, not outputs of any model).
+- Criteria table, station card and passport template on this page;
+  [responsibility passport](../exercises/project-responsibility-passport.qmd).
+- Paper version: the fixed table can be worked by hand; the printed lab output covers Parts A and C.
+
+## Four perspectives in this workshop
+
+- **Ethics.** Each fairness criterion encodes a different idea of equal treatment. Choosing one is a value decision
+  that has to be named and justified with its price; leaving the choice to the default threshold is also a choice.
+- **Regulation.** For high-risk AI systems the AI Act requires data governance including the examination of possible
+  biases (Article 10), information for deployers (Article 13) and human oversight (Article 14); for AI in products
+  under Annex I, such as medical devices, these requirements apply from 2 August 2028 after the amendment by
+  Regulation (EU) 2026/1744. The conditions under which special categories of personal data may be processed to
+  detect bias should be checked in the consolidated text (*open*). Clinical evaluation under the MDR refers to the
+  intended population, so performance by group belongs in it. Details follow in W9.
+- **Data protection.** Measuring fairness by group needs the group attribute, and data on racial or ethnic origin
+  are a special category under Article 9 GDPR. Not recording them protects privacy and makes a fairness audit
+  impossible; recording them needs a legal basis and safeguards.
+- **Security.** Touched indirectly. A manipulated label or a silent model update can hide a bias that was checked
+  once; the paired test set of Station (c) and the bootstrap check of Station (a) are only useful if they are kept
+  under version control and rerun with every update.
+
+## Interplay
+
+Choosing cost or transfer to intensive care as the target is cheap for the data science team, because the label is
+already in the data; the price is paid by the group that received less care, whose need the label under-records.
+Choosing calibration keeps every alarm equally trustworthy for the nurse but leaves group B with nearly half of its
+events missed; equalising miss rates moves the burden onto the nurses' workload and onto people in group B who are
+checked without need, and requires the group attribute at the bedside. A single "main reason" on the display, or a
+suggestion adopted by habit, shifts the burden of checking onto the clinician while hiding the information needed
+to do so.
+
+## Transition to W9
+
+W8 ends with a model whose target, fairness criterion and limits are written into the passport. W9 asks who carries
+the legal consequences when such a model is deployed, updated and drifts, and who notices when it gets worse.
+
+## Further reading
+
+- [Clinical Data Science in R: B07 · Reading an AI study critically](https://cttir.github.io/clinical-data-science-in-r/chapters/b07-reading-an-ai-study.html#sec-b07-core)
+  – target, population and subgroup results in a published study.
+- [Clinical Data Science in R: B08 · Language models](https://cttir.github.io/clinical-data-science-in-r/chapters/b08-language-models.html#sec-b08-core)
+  – background for Station (c).
+- [Clinical Data Science in R: B27 · Model passport and study report](https://cttir.github.io/clinical-data-science-in-r/chapters/b27-model-passport-study-report.html#sec-b27-core)
+  – documentation of a model for its users.
+- [Strategy in R: Fairness in Machine Learning](https://cttir.github.io/strategy-in-r/sec-fairness-ml.html)
+  – formal fairness criteria and why they conflict.
+- [CTTIR Courses: TRIPOD-AI, fairness auditing, reproducibility at scale](https://cttir.github.io/courses/course4_ml_highdim/labs/lab_week4_session5.html)
+  and [Methods in R: TRIPOD+AI](https://cttir.github.io/methods-in-r/sec-reporting-tripod-ai.html)
+  – reporting a prediction model with its subgroup results.
+- [CTTIR Courses: Explanation vs prediction; reporting](https://cttir.github.io/courses/course2_regression/labs/lab_week4_session5.html)
+  – what a coefficient can and cannot tell.
+
+## Sources
+
+- Obermeyer Z, Powers B, Vogeli C, Mullainathan S. Dissecting racial bias in an algorithm used to manage the health
+  of populations. *Science*. 2019;366:447–453. [doi:10.1126/science.aax2342](https://doi.org/10.1126/science.aax2342)
+- Kleinberg J, Mullainathan S, Raghavan M. Inherent trade-offs in the fair determination of risk scores. *8th
+  Innovations in Theoretical Computer Science Conference (ITCS 2017)*. LIPIcs 67:43:1–43:23.
+  [doi:10.4230/LIPIcs.ITCS.2017.43](https://doi.org/10.4230/LIPIcs.ITCS.2017.43)
+- Chouldechova A. Fair prediction with disparate impact: a study of bias in recidivism prediction instruments.
+  *Big Data*. 2017;5:153–163. [doi:10.1089/big.2016.0047](https://doi.org/10.1089/big.2016.0047)
+- Hardt M, Price E, Srebro N. Equality of opportunity in supervised learning. arXiv. 2016.
+  [doi:10.48550/arXiv.1610.02413](https://doi.org/10.48550/arXiv.1610.02413)
+- Seyyed-Kalantari L, et al. Underdiagnosis bias of artificial intelligence algorithms applied to chest radiographs
+  in under-served patient populations. *Nature Medicine*. 2021;27:2176–2182.
+  [doi:10.1038/s41591-021-01595-0](https://doi.org/10.1038/s41591-021-01595-0)
+- Gichoya JW, et al. AI recognition of patient race in medical imaging: a modelling study. *Lancet Digital Health*.
+  2022;4:e406–e414. [doi:10.1016/S2589-7500(22)00063-2](https://doi.org/10.1016/S2589-7500%2822%2900063-2)
+- Alderman JE, et al. Tackling algorithmic bias and promoting transparency in health datasets: the STANDING
+  Together consensus recommendations. *Lancet Digital Health*. 2025;7:e64–e88.
+  [doi:10.1016/S2589-7500(24)00224-3](https://doi.org/10.1016/S2589-7500%2824%2900224-3)
+- Ghassemi M, Oakden-Rayner L, Beam AL. The false hope of current approaches to explainable artificial intelligence
+  in health care. *Lancet Digital Health*. 2021;3:e745–e750.
+  [doi:10.1016/S2589-7500(21)00208-9](https://doi.org/10.1016/S2589-7500%2821%2900208-9)
+- Rudin C. Stop explaining black box machine learning models for high stakes decisions and use interpretable models
+  instead. *Nature Machine Intelligence*. 2019;1:206–215. [doi:10.1038/s42256-019-0048-x](https://doi.org/10.1038/s42256-019-0048-x)
+- Amann J, et al. Explainability for artificial intelligence in healthcare: a multidisciplinary perspective.
+  *BMC Medical Informatics and Decision Making*. 2020;20:310. [doi:10.1186/s12911-020-01332-6](https://doi.org/10.1186/s12911-020-01332-6)
+- Goddard K, Roudsari A, Wyatt JC. Automation bias: a systematic review of frequency, effect mediators, and
+  mitigators. *Journal of the American Medical Informatics Association*. 2012;19:121–127.
+  [doi:10.1136/amiajnl-2011-000089](https://doi.org/10.1136/amiajnl-2011-000089)
+- Dratsch T, et al. Automation bias in mammography: the impact of artificial intelligence BI-RADS suggestions on
+  reader performance. *Radiology*. 2023;307:e222176. [doi:10.1148/radiol.222176](https://doi.org/10.1148/radiol.222176)
+- Omiye JA, et al. Large language models propagate race-based medicine. *npj Digital Medicine*. 2023;6:195.
+  [doi:10.1038/s41746-023-00939-z](https://doi.org/10.1038/s41746-023-00939-z)
+- Mitchell M, et al. Model cards for model reporting. *Proceedings of the Conference on Fairness, Accountability,
+  and Transparency*. 2019:220–229. [doi:10.1145/3287560.3287596](https://doi.org/10.1145/3287560.3287596)
+- Gebru T, et al. Datasheets for datasets. *Communications of the ACM*. 2021;64:86–92.
+  [doi:10.1145/3458723](https://doi.org/10.1145/3458723)
+- Sjoding MW, et al. Racial bias in pulse oximetry measurement. *New England Journal of Medicine*.
+  2020;383:2477–2478. [doi:10.1056/NEJMc2029240](https://doi.org/10.1056/NEJMc2029240)
+- Inker LA, et al. New creatinine- and cystatin C–based equations to estimate GFR without race. *New England
+  Journal of Medicine*. 2021;385:1737–1749. [doi:10.1056/NEJMoa2102953](https://doi.org/10.1056/NEJMoa2102953)
+- World Health Organization. Ethics and governance of artificial intelligence for health: guidance on large
+  multi-modal models. 2024. [who.int](https://www.who.int/publications/i/item/9789240084759)
+- Regulation (EU) 2024/1689 (AI Act): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj);
+  Regulation (EU) 2026/1744 amending it: [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)
+- Regulation (EU) 2016/679 (GDPR): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj)

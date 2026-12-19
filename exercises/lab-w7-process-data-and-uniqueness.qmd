@@ -1,0 +1,293 @@
+---
+title: "Lab W7 · Process data, shortcuts and uniqueness"
+description: "Teaching units 26–28: lactate counted per measurement and per patient, a deterioration model that learns the order instead of the illness, uniqueness of quasi-identifiers with a protection step for the oldest patients, and a station on synthetic copies."
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../r/style.R")
+source("../r/course.R")
+knitr::read_chunk("../r/w7-process-data-uniqueness.R")
+```
+
+::: {.callout-note appearance="simple" icon=false}
+**Workshop:** [W7 · Big data and secondary use](../lessons/w7-big-data-and-secondary-use.qmd) ·
+**Teaching units:** 26–27, station in 28 (unit 25 works with the record excerpt on the lesson page) ·
+**Data:** *synthetic*, generated below with fixed seeds ·
+**Script:** [`r/w7-process-data-uniqueness.R`](../r/w7-process-data-uniqueness.R) (runs on its own in a fresh R session) ·
+**Tables:** [`w7-lactate-measurements.csv`](../data/w7-lactate-measurements.csv),
+[`w7-patients.csv`](../data/w7-patients.csv), [`w7-register.csv`](../data/w7-register.csv),
+[`w7-uniqueness.csv`](../data/w7-uniqueness.csv), [`w7-synthetic-copies.csv`](../data/w7-synthetic-copies.csv) ·
+**Run time:** under 10 seconds
+:::
+
+We return to the fictitious emergency department of the index case. The analysis now concerns the routinely
+recorded laboratory orders, time stamps and admissions register. Every number on this page is *synthetic* or a teaching
+*assumption*. The rules for who gets a lactate measurement, the size of the postcode areas and the synthesisers in
+Part D were chosen to make one point at a time; none of them describes a real hospital, laboratory or register.
+
+In each part of the lab, follow the same five steps. State the decision, examine the data, identify the
+assumption and perform the calculation in R. Summarise the result in one sentence for the person who must
+act. Everyone completes Parts A to C. Part D is one of the two stations in unit 28.
+
+If R is new to you, read the code and the printed output first and answer the questions on paper; the printed
+results are complete. If you are fluent in R, change the parameters named in the counter-checks and rerun the
+script.
+
+```{r w7-packages}
+#| message: false
+```
+
+## Part A · Counting measurements or counting patients (unit 26) {#part-a}
+
+**Decision.** The data science team wants to describe the "typical lactate" of adults admitted with suspected
+infection, as a reference value for a new feature of the early-warning score. Should every lactate value in the
+record count once, or every patient?
+
+**Look at the data.** The synthetic extract holds 500 patients and every lactate value measured in their first
+24 hours. Every patient has at least one value; some have up to nine. Who has many values?
+
+**Assumption.** A latent illness severity, which no record contains, raises both the lactate level and the
+clinician's suspicion. Suspicion decides how often lactate is measured (*assumption*). Values of the same patient
+vary only a little around that patient's own level.
+
+::: {.callout-tip title="Counter-check: predict first"}
+Will the mean over all measurements be higher than, lower than or equal to the mean over patients (each patient's
+own mean, then averaged)? Write down your guess and a reason, then run the chunk.
+:::
+
+```{r w7-measurements}
+```
+
+```{r fig-w7-measurements}
+#| fig-cap: "Share of patients and share of lactate measurements by the patient's own mean lactate. Patients with higher lactate are measured more often, so they make up a larger share of the measurements than of the patients. Synthetic data; n = 500 patients, 1,025 measurements."
+#| fig-alt: "Grouped bar chart with three groups. Below 2 mmol/L: 80% of patients but 69% of measurements. 2 to below 4 mmol/L: 18% of patients and 25% of measurements. 4 mmol/L or more: 2% of patients and 6% of measurements."
+```
+
+**Report.** Counted per measurement, the mean lactate is `r sprintf("%.2f", mean_meas)` mmol/L
+(`r dar_number(nrow(measurements))` values); counted per patient it is `r sprintf("%.2f", mean_person)` mmol/L
+(`r nrow(patients)` patients). Both are correct answers to different questions: the first describes the
+laboratory's workload, the second the patients. The `r band_table$persons[3]` patients with a mean of 4 mmol/L or
+more are `r dar_percent(band_table$share_persons[3])` of the patients but supply
+`r dar_percent(band_table$share_measurements[3])` of the values. The measurement-level interval
+(`r sprintf("%.2f", level_summary$ci_low[1])` to `r sprintf("%.2f", level_summary$ci_high[1])` mmol/L) treats
+`r dar_number(nrow(measurements))` values as independent observations; the person-level interval
+(`r sprintf("%.2f", level_summary$ci_low[2])` to `r sprintf("%.2f", level_summary$ci_high[2])` mmol/L) is wider and
+does not even overlap it. A handover sentence: *"The typical patient in this extract has a lactate of about
+1.5 mmol/L; values from very ill patients are over-represented in the raw record because they are measured more
+often."*
+
+::: {.callout-warning title="Common mistake"}
+Treating repeated measurements of the same person as independent observations (pseudoreplication). The sample size
+is the number of patients, not the number of rows, and a model trained on rows gives the most frequently measured
+patients the largest weight.
+:::
+
+## Part B · A model that learns the order instead of the illness (unit 26) {#part-b}
+
+**Decision.** The team builds a warning model for deterioration within 48 hours from routine data. A candidate
+feature, "lactate ordered within 2 hours of arrival (yes/no)", needs no laboratory value at all and performs well.
+Should it go into the model?
+
+**Look at the data.** The same 500 patients. For each patient the record shows whether lactate was ordered in the
+first 2 hours and whether the patient deteriorated.
+
+**Assumption.** Clinicians order lactate early when they suspect a serious infection; their suspicion follows the
+latent severity closely but not perfectly (*assumption*). Because the data are *synthetic*, the first lactate value
+is known for every patient, also for those whose sample was taken later. In a real record, a value that was never
+ordered does not exist, and its absence becomes information in its own right.
+
+```{r w7-order-shortcut}
+```
+
+**Report.** The order flag alone ranks patients with an AUC of `r sprintf("%.3f", auc_order)`, the first lactate
+value with `r sprintf("%.3f", auc_value)`. The order-only model has learnt what the clinicians already suspected:
+it is a model of the department's behaviour, not of the illness. Of the `r sum(patients$deterioration)` patients who
+deteriorated, `r n_unsuspected` had no early order; the order-only model gives every one of them the same low risk
+of `r dar_percent(missed_by_clinician$risk_order[1])`. These are exactly the patients for whom a warning would have
+added something. A handover sentence: *"The feature 'lactate ordered early' predicts deterioration because
+clinicians order it when they are worried; it cannot warn about patients nobody was worried about, and it will stop
+working when the ordering practice changes."*
+
+::: {.callout-tip title="Counter-check: predict first"}
+A new protocol orders lactate for every patient at arrival. The model is not retrained. What happens to the AUC of
+the order-only model: does it stay near `r sprintf("%.2f", auc_order)`, rise or fall to 0.5? And the value model?
+:::
+
+```{r w7-order-countercheck}
+```
+
+After the protocol change every patient has the same feature value, and the order-only model's AUC is
+`r sprintf("%.3f", auc_order_after)`, no better than chance. The shortcut has a name: **the model predicts from the
+care process (who was suspected), not from the patient's state**. Geirhos et al. (2020) describe such decision rules
+as shortcuts that work on the test data and fail when the conditions change.
+
+::: {.callout-warning title="Common mistake"}
+Reading a high AUC on retrospective data as evidence that a feature measures the patient. Before accepting a
+feature, ask who generated it, when and why, and what happens to it if that person or rule changes.
+:::
+
+## Part C · How few features make a person unique (unit 27) {#part-c}
+
+**Decision.** A research group asks for an extract of the admissions register with year of birth, sex, three-digit
+postcode area and admission date: "no names, no identifiers". Is the extract anonymous, and what would protect the
+patients who are rarest in it?
+
+**Look at the data.** A *synthetic* register of 10,000 admissions in one year, 300 postcode areas of very different
+size. The first rows:
+
+```{r w7-population}
+```
+
+**Assumption.** Ages and area sizes are *assumptions* chosen to resemble a regional register; the oldest patients
+(95 years and older) are the rare group. Uniqueness here means that no other record in the same register shares the
+combination. Whether someone can actually be named also depends on a second source with the same features, for
+example a local newspaper or a social media post about a hospital stay (Sweeney, 2000; Rocher et al., 2019).
+
+```{r w7-uniqueness}
+```
+
+```{r}
+#| label: tbl-w7-uniqueness
+#| tbl-cap: "Share of records that are unique, or in a group of fewer than five, for growing sets of quasi-identifiers. Synthetic register; n = 10,000 admissions, of whom 76 were aged 95 or older."
+knitr::kable(data.frame(uniqueness$quasi_identifiers,
+                        dar_percent(uniqueness$share_unique_all, 2), dar_percent(uniqueness$share_k_below_5, 1),
+                        mapply(format_prop, uniqueness$unique_oldest, uniqueness$n_oldest)),
+             col.names = c("Quasi-identifiers", "Unique (all)", "Group of fewer than 5 (all)",
+                           "Unique among aged 95+"))
+```
+
+```{r fig-w7-uniqueness}
+#| fig-cap: "Share of unique records for three sets of quasi-identifiers, for all admissions and for the 76 patients aged 95 or older. Synthetic register; n = 10,000 admissions."
+#| fig-alt: "Grouped bar chart. Birth year and sex: 0.04% of all records unique, 1.3% of the oldest. Adding the postcode area: 67.1% of all records and 97.4% of the oldest are unique. Adding the admission date: 99.9% of all records and 100% of the oldest."
+```
+
+**Report.** Year of birth and sex make `r dar_percent(uniqueness$share_unique_all[1], 2)` of the admissions
+unique. Adding the postcode area raises this to `r dar_percent(uniqueness$share_unique_all[2])`, and the admission
+date to `r dar_percent(uniqueness$share_unique_all[3])`. "No names" is not anonymous. The oldest patients are
+unique first: with year of birth, sex and postcode area, `r uniqueness$unique_oldest[2]` of the
+`r uniqueness$n_oldest[2]` patients aged 95 or older can be singled out.
+
+::: {.callout-tip title="Counter-check: predict first"}
+Two protection steps follow: first only the year of birth is top-coded ("1936 or earlier" for everyone aged 90 or
+older), then the year of birth is coarsened to five-year bands and the postcode to two digits; finally the
+admission month is added back. Which step protects the oldest patients most, and what does adding the month do?
+:::
+
+```{r w7-protection}
+```
+
+```{r}
+#| label: tbl-w7-protection
+#| tbl-cap: "Protection steps for the requested extract. Synthetic register; n = 10,000 admissions, 76 aged 95 or older."
+knitr::kable(data.frame(protection$release, dar_percent(protection$share_unique_all, 2),
+                        dar_percent(protection$share_k_below_5, 1),
+                        mapply(format_prop, protection$unique_oldest, protection$n_oldest)),
+             col.names = c("Released variables", "Unique (all)", "Group of fewer than 5 (all)",
+                           "Unique among aged 95+"))
+```
+
+**Report.** Top-coding alone reduces the unique oldest patients from `r protection$unique_oldest[1]` to
+`r protection$unique_oldest[2]` of `r protection$n_oldest[1]`, because the exact postcode still separates them.
+Five-year bands with a two-digit postcode bring the share of unique records down to
+`r dar_percent(protection$share_unique_all[3], 2)` and leave `r protection$unique_oldest[3]` unique patient aged 95
+or older; adding the admission month raises the share of unique records again to
+`r dar_percent(protection$share_unique_all[4])`. The protection has a price: the research group loses the exact age
+of the oldest patients, most of the geographic detail (300 areas become 30 regions) and the date. If the question needs that resolution,
+the alternative is not a coarser file but a protected environment in which the data stay and the analysis travels
+(data trustee or research data centre, see [W4](../lessons/w4-data-protection-and-governance.qmd)).
+
+::: {.callout-warning title="Common mistake"}
+Checking uniqueness only for the whole table. A release in which "only 0.4% are unique" can still expose most
+members of a small group; check the rarest groups (oldest patients, rare diagnoses, small areas) separately.
+:::
+
+## Part D · Station: a synthetic copy instead of the real table (unit 28) {#part-d}
+
+**Decision.** An external team asks for the patient table of Part B. Someone proposes to share a synthetic copy
+instead, "because synthetic data are not personal data". Which copy would you share, and under which condition?
+
+**Look at the data.** 400 of the 500 patients form the source table (age, heart rate, first lactate, deterioration).
+The other 100 are held out: they show how close a genuinely new patient usually is to the records in the source.
+
+**Assumption.** Two deliberately simple synthesisers. Copy 1 draws every column independently from its own
+distribution. Copy 2 draws within each outcome group a real record and adds small noise of 0.1 standard deviations
+(a kernel density estimate of the joint distribution). Utility is measured by the correlation between heart rate and
+log lactate and by the AUC of lactate for deterioration; risk by the distance of each synthetic record to the closest
+real record, in standard deviations (*assumption*: a crude measure, not a privacy guarantee).
+
+```{r w7-synthetic-copy}
+```
+
+```{r}
+#| label: tbl-w7-synthetic
+#| tbl-cap: "Utility and disclosure risk of two synthetic copies. Synthetic data; 400 source records, 100 held-out records; distance in standard deviations of the source table."
+knitr::kable(synthetic_table[1:4, ], digits = 3, row.names = FALSE,
+             col.names = c("Table", "Records", "Correlation heart rate–log lactate", "AUC of lactate",
+                           "Median distance to closest real record", "Share closer than 0.1"))
+```
+
+**Report.** Copy 1 is about as far from the real patients as a genuinely new patient would be (median distance
+`r sprintf("%.2f", synthetic_table$median_dcr[3])` against `r sprintf("%.2f", synthetic_table$median_dcr[2])`),
+but useless for the question: the correlation falls from
+`r sprintf("%.2f", synthetic_table$cor_hr_lactate[1])` to `r sprintf("%.2f", synthetic_table$cor_hr_lactate[3])` and
+the AUC of lactate from `r sprintf("%.2f", synthetic_table$auc_lactate[1])` to
+`r sprintf("%.2f", synthetic_table$auc_lactate[3])`. Copy 2 keeps both
+(`r sprintf("%.2f", synthetic_table$cor_hr_lactate[4])`, `r sprintf("%.2f", synthetic_table$auc_lactate[4])`), but
+its records sit closer to real patients (median `r sprintf("%.2f", synthetic_table$median_dcr[4])`) than a genuinely
+new patient does (`r sprintf("%.2f", synthetic_table$median_dcr[2])`), and
+`r dar_percent(synthetic_table$share_dcr_below_0.1[4], 0)` of them lie within 0.1 standard deviations of a real
+record. Utility and protection pull in opposite directions, and how much protection a given synthesiser offers is not
+predictable without testing it against attacks (Stadler et al., 2022).
+
+::: {.callout-tip title="Counter-check: predict first"}
+Copy 2 is generated again with five times more noise (h = 0.5). Which numbers will change, and in which direction?
+:::
+
+```{r w7-synthetic-countercheck}
+```
+
+With h = 0.5 the median distance rises to `r sprintf("%.2f", wide$median_dcr)`, slightly above that of a new
+patient,
+while the correlation falls to `r sprintf("%.2f", wide$cor_hr_lactate)` and the AUC to
+`r sprintf("%.2f", wide$auc_lactate)`. The bandwidth is a value decision between the external team's question and
+the protection of the patients in the source table; it belongs in the release decision, with a named responsible
+role.
+
+::: {.callout-warning title="Common mistake"}
+Calling a synthetic copy anonymous because no row belongs to a real person. A copy that keeps the joint structure
+can reproduce real records almost exactly, above all outliers and members of small groups.
+:::
+
+## Your record for the workshop
+
+1. Part A: both means with their denominators, the two intervals, and one sentence on which summary answers which
+   question.
+2. Part B: the two AUCs, the named shortcut, the number of deteriorations without an early order, and your decision
+   on the feature "lactate ordered within 2 hours".
+3. Part C: the uniqueness table and a protection measure for patients aged 95 or older, with its cost in
+   resolution, or a reasoned choice of a protected environment instead.
+4. Part D (station): utility and risk of both copies and a recommendation with a condition and the residual risk.
+5. Case journal: which entries in the index patient's record are process data (for example the time of the blood
+   gas, the training label "ICU transfer"), and what would a model learn from them?
+
+Download the tables linked at the top if you want to continue in a spreadsheet. The script writes the same files
+to `output/` when you run it on your own.
+
+```{r w7-save}
+#| include: false
+```
+
+## Further reading
+
+- [Clinical Data Science in R: B03 · How data arise](https://cttir.github.io/clinical-data-science-in-r/chapters/b03-how-data-arise.html#sec-b03-core)
+  – routine data as the result of care processes.
+- [Clinical Data Science in R: B26 · Secondary use and responsible open science](https://cttir.github.io/clinical-data-science-in-r/chapters/b26-secondary-use-open-science.html#sec-b26-core)
+  – research use without exporting raw data.
+- [CTTIR Courses: MCAR, MAR, MNAR](https://cttir.github.io/courses/course3_design_causal/labs/lab_week2_session1.html)
+  – when the absence of a value carries information, as in Part B.
+- [CTTIR Courses: Linear mixed models with lme4](https://cttir.github.io/courses/course3_design_causal/labs/lab_week2_session3.html)
+  – the proper model for repeated measurements, the next step after Part A.
+- [CTTIR Tutorials: Population vs. Sample](https://cttir.github.io/tutorials/tutorials/statistical-foundations/population-vs-sample.html)
+  – who is in the data, and who the result is about.

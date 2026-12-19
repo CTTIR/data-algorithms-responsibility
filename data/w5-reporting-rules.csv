@@ -1,0 +1,5 @@
+"rule","positive","studies","share","findings_per_100","participants_per_100"
+"Any of 20 outcomes, no correction",1278,2000,0.639,64,6400
+"Pre-registered primary outcome only",99,2000,0.0495,5,500
+"Any of 20 outcomes, Bonferroni",94,2000,0.047,5,500
+"Any of 20 outcomes, Benjamini-Hochberg",96,2000,0.048,5,500

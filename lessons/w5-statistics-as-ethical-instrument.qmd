@@ -1,0 +1,213 @@
+---
+title: "W5 · Statistics as an ethical instrument"
+description: "Workshop W5, teaching units 17–20: three common misreadings of p-values and intervals, forking paths in 2,000 simulated studies, a misleading and an honest graph of the same difference, and a short review with a pre-registration paragraph."
+---
+
+::: {.callout-note appearance="simple" icon=false}
+**Part II · Applying structures and tools** · **Level:** application · **Teaching units:** 17–20 (4 × 45 min) ·
+**Core reading:** on this page (about 10 minutes) · **Lab:** [Lab W5](../exercises/lab-w5-forking-paths-and-graphs.qmd)
+:::
+
+## Guiding question
+
+**How many paths did the analysis take before it found the one it reports, and which graph makes the finding look
+larger than it is?**
+
+## Learning objectives
+
+By the end of this workshop you can
+
+1. rewrite three common misreadings of a p-value or a confidence interval as correct sentences and state the
+   consequence each misreading would have for a treatment or purchasing decision;
+2. show by simulation how often studies without any true effect produce a reportable "significant" result, and
+   how pre-registration and correction change that share, giving every share as *x/n*;
+3. name the distortions in a results graph (truncated axis, bars instead of data, relative instead of absolute
+   risk, missing denominator, missing interval) and redraw the graph honestly;
+4. locate a misinterpretation in a published abstract or figure and describe who would act on it and who would
+   carry the error;
+5. write a pre-registration paragraph that fixes hypothesis, primary outcome, analysis and the handling of further
+   outcomes before the data are seen.
+
+## Core reading
+
+The artefact of this workshop is a number on a slide: a p-value below 0.05, a relative risk reduction, a bar
+chart. Such numbers decide whether a hospital adopts a new triage workflow, buys a software update or funds a
+follow-up study. They are produced by one group, the people who analyse and report, and their errors are carried
+by others: patients who receive an intervention that does not work, staff who absorb its extra alarms, and
+participants and laboratory animals enrolled in studies to confirm an effect that was never there. That is why the
+analysis plan and the display are ethical artefacts and not only technical ones.
+
+**What a p-value says.** A p-value is the probability, computed under the test hypothesis *and all other
+assumptions of the model*, of a result at least as extreme as the one observed. It is not the probability that the
+hypothesis is true, it does not measure the size of an effect, and a p-value above 0.05 is not evidence that there
+is no effect (Greenland et al., 2016). A 95% confidence interval shows the range of effect sizes that are
+reasonably compatible with the data, given the model; its width tells the reader how much the study can say. The
+American Statistical Association summarised these points in six principles, among them that scientific conclusions
+and business or policy decisions should not rest only on whether a p-value passes a threshold (Wasserstein & Lazar,
+2016). How far to go from there is disputed. One editorial proposed to stop using the phrase "statistically
+significant" altogether (Wasserstein et al., 2019); a later task force of the same association stressed that
+p-values and significance tests, properly applied and interpreted, increase the rigour of conclusions (Benjamini
+et al., 2021). The dispute concerns practice, not mathematics, and both sides agree on what a p-value cannot do.
+
+**Forking paths.** A study with one pre-specified outcome and one test has a 5% chance of a false positive when
+nothing works. Most analyses, however, pass many forks: which outcome, which time point, which subgroup, which
+covariates, which patients to exclude. Gelman and Loken (2014) call this the garden of forking paths and point out
+that it does not require dishonesty: each choice can look reasonable once the data are on the table. Simmons et al.
+(2011) showed by simulation that four such flexible choices together (two related outcomes, adding participants
+after a first look, an optional covariate and the option to drop one of three conditions) raised the
+false-positive rate from 5% to about 61%. In
+the lab you will see that 20 independent null outcomes give about two in three studies something to report.
+
+**False positives as harm.** A false finding is not a private error of the analyst. It is cited, it triggers
+follow-up studies with patients and animals, it is built into products and guidelines, and it displaces
+alternatives that might have worked. Responsibility follows control: whoever controlled the forks controls the
+false-positive rate, and only they can disclose how many forks there were.
+
+**Pre-registration and correction.** Pre-registration fixes the hypothesis, the primary outcome, the sample size and
+the analysis before the data are seen; it separates confirmatory analysis (prediction) from exploratory analysis
+(postdiction) without forbidding the latter (Nosek et al., 2018). Corrections for multiple testing, such as
+Bonferroni (controls the chance of any false positive) or Benjamini–Hochberg (controls the expected share of false
+positives among findings), work only for the tests that are disclosed. Neither tool helps if the reader cannot see
+how many paths were tried.
+
+**Misleading displays.** The same data can be shown so that a reader overestimates the effect. Four devices are
+common. A *truncated axis* lets a small difference fill the plot. *Bars instead of distributions* hide the spread,
+outliers and the number of observations behind a mean; in a review of 703 physiology papers, 85.6% contained at
+least one bar graph, while few showed the distribution of the data, and the authors recommend showing the
+individual data (Weissgerber et al., 2015). A *relative risk* ("20% fewer")
+without the *absolute* risk hides whether 1 in 12 or 1 in 1,250 patients benefits. A *missing denominator* hides how
+many observations a percentage rests on. Each device moves the work of checking from the author, who has the data,
+to the reader, who usually does not.
+
+**Where this workshop stops.** Whether a clinician should offer an intervention whose benefit is uncertain to a
+particular patient is a question of clinical ethics and is not treated here; this workshop stops at the claim, its
+analysis and its display.
+
+## Preparation
+
+- Read the core reading above (about 10 minutes).
+- Bring one abstract or one results figure from your own field, or take one of the two that the course team
+  provides for unit 20. A figure with a bar chart or a relative risk in the headline works best.
+- Optional: look at the abstract of Greenland et al. (2016), linked under Sources; its list of misinterpretations
+  is the reference for unit 17.
+
+## Teaching units
+
+| Unit | Task | Minutes | Observable evidence |
+|---|---|---:|---|
+| 17 | Correct three constructed sentences that misread a p-value or an interval, and state the consequence for a treatment or purchasing decision ([room card](#three-sentences)). | 45 | Three corrected sentences, each with the decision it would have changed. |
+| 18 | Forking paths: 2,000 simulated studies, 20 null outcomes each; reporting rules from "anything goes" to "pre-registered primary outcome" ([Lab W5, Part A](../exercises/lab-w5-forking-paths-and-graphs.qmd#part-a)). | 45 | Share of false-positive studies before and after correction: 1,278/2,000 = 63.9% without correction, 99/2,000 = 5.0% with a pre-registered primary outcome, 94/2,000 = 4.7% with Bonferroni; a written prediction for correlated outcomes. |
+| 19 | The same small difference as a misleading and as an honest graph ([Part B](../exercises/lab-w5-forking-paths-and-graphs.qmd#part-b)). | 45 | Both effect statements ("20% fewer" and "0.8 percentage points fewer, 95% CI −0.6 to 2.2") and the four named distortions. |
+| 20 | Find a misinterpretation in a published abstract or figure; write a pre-registration paragraph for the comparison in Part B ([review card](#review-card)). | 45 | A short review naming the location of the problem and its consequence, and the paragraph. Case journal entry. |
+
+: Teaching units of W5, each 45 minutes, with the evidence each one produces. {#tbl-w5-units}
+
+### Three sentences to correct (unit 17) {#three-sentences}
+
+Each sentence was constructed for teaching and illustrates a misinterpretation described by Greenland et al.
+(2016). Work in pairs. First correct the interpretation, then identify the decision affected by that
+correction.
+
+| Sentence (constructed for teaching) | Your correction | Decision that the misreading would change |
+|---|---|---|
+| "The new triage workflow reduced waiting times (p = 0.03), so there is only a 3% probability that it does not work." | | |
+| "Version 2 of the score was not better than version 1 (p = 0.28), so the two versions are equally safe." | | |
+| "The score worked in patients aged 65 and older (p = 0.01) but not in younger patients (p = 0.20), so it should be used only in older patients." | | |
+
+: Three constructed misreadings for unit 17. *Constructed for teaching*; no study is quoted. {#tbl-w5-sentences}
+
+### Review card and pre-registration paragraph (unit 20) {#review-card}
+
+**Review card.** Work on one abstract or figure. Keep to the claim; do not judge the clinical question.
+
+| Question | Your notes |
+|---|---|
+| Where is the claim: title, abstract sentence, figure? | |
+| Which number carries it, and what is its denominator? | |
+| Which misreading or distortion is present (name it)? | |
+| How many paths could the analysis have taken: outcomes, time points, subgroups, models? | |
+| Was a protocol or registration cited, and does the report match it? | |
+| Who would act on the claim, and who carries the error if it is false? | |
+| Your corrected sentence | |
+
+: Review card for unit 20. {#tbl-w5-review}
+
+**Pre-registration paragraph.** Write five to eight sentences for the comparison of versions 1 and 2 in
+[Lab Part B](../exercises/lab-w5-forking-paths-and-graphs.qmd#part-b), as if the study had not yet started. Cover:
+the hypothesis; the primary outcome with its definition and time window; the sample size and the effect it is
+meant to detect; the analysis, including the effect measure (absolute and relative) and its interval; how
+secondary outcomes and subgroups are labelled and corrected; and how deviations from the plan will be reported.
+
+## Materials
+
+- [Lab W5 · Forking paths and honest graphs](../exercises/lab-w5-forking-paths-and-graphs.qmd) with
+  [`r/w5-forking-paths-graphs.R`](../r/w5-forking-paths-graphs.R).
+- Tables: [study-level results of the simulation](../data/w5-forking-paths-studies.csv) (2,000 rows),
+  [shares by reporting rule](../data/w5-reporting-rules.csv), [the two versions in Part B](../data/w5-two-versions.csv).
+- Paper version: the three sentences and the review card above, and the printed lab output.
+
+## Four perspectives in this workshop
+
+- **Ethics.** A false-positive finding and an inflated graph both shift risk and cost onto people who did not make
+  the analytic choices: patients, staff and the participants of follow-up studies.
+- **Regulation.** Only indirectly touched. For clinical investigations of medical devices, the clinical
+  investigation plan, including its statistical design, is fixed before the investigation starts (MDR Annex XV),
+  and Article 7 MDR prohibits claims that may mislead users or patients about a device's performance. Whether a
+  truncated axis on a sales slide meets that bar is *open* and a question for regulatory affairs. Legal status:
+  November 2026.
+- **Data protection.** Only indirectly touched. Checking forking paths needs access to the analysis; sharing code,
+  the registration and aggregated or synthetic data lets others check without releasing patient records
+  ([W4](w4-data-protection-and-governance.qmd)).
+- **Security.** Only indirectly touched. A time-stamped registration and a version-controlled analysis make a later
+  change of the primary outcome visible; this is integrity of the record, not secrecy.
+
+## Interplay
+
+Choosing the outcome after seeing the data shifts the risk of a false finding from the team that analysed to the
+patients and staff who adopt the result. A truncated axis and a relative headline shift the work of checking from
+the author, who holds the data, to a reader who usually cannot check. Pre-registration, full reporting and honest
+displays move that burden back to where the choices were made.
+
+## Transition to W6
+
+W5 asked whether a number is a finding. W6 asks what happens when a number becomes a rule: a screening threshold
+or a reference interval that sorts people into normal and abnormal, and who carries the errors of that rule.
+**Case journal:** before W6, note one claim about the early-warning score of the index case that you would ask the
+data science team to support with a pre-specified analysis and a denominator.
+
+## Further reading
+
+- [Methods in R: P-values explained](https://cttir.github.io/methods-in-r/sec-ch-04-inferential.html#sec-chapters-04-inferential-p-values-explained)
+  and [Multiple comparisons](https://cttir.github.io/methods-in-r/sec-ch-04-inferential.html#sec-chapters-04-inferential-multiple-comparisons-overview)
+  – the methods behind units 17 and 18.
+- [Methods in R: Writing a report – effect sizes and intervals](https://cttir.github.io/methods-in-r/sec-appendices-d-writing-a-report.html#sec-appendices-d-writing-a-report-effect-sizes-and-intervals)
+  – how to report the absolute statement of Part B.
+- [CTTIR Courses: Pre-registration and statistical analysis plans](https://cttir.github.io/courses/course3_design_causal/labs/lab_week4_session5.html)
+  – a full lab on the paragraph you write in unit 20.
+- [CTTIR Courses: Bayesian thinking; α control vs decision error](https://cttir.github.io/courses/course4_ml_highdim/labs/lab_week3_session1.html)
+  – why error control and the cost of a wrong decision are separate questions.
+- [Clinical Data Science in R: B07 · Reading an AI study critically](https://cttir.github.io/clinical-data-science-in-r/chapters/b07-reading-an-ai-study.html#sec-b07-core)
+  – reporting guidelines for the review in unit 20.
+- [Scientometrics in R: Retraction Analysis](https://cttir.github.io/scientometrics-in-r/retraction-analysis.html)
+  – what happens to findings after they turn out to be wrong.
+
+## Sources
+
+- Greenland S, et al. Statistical tests, P values, confidence intervals, and power: a guide to misinterpretations.
+  *European Journal of Epidemiology*. 2016;31:337–350. [doi:10.1007/s10654-016-0149-3](https://doi.org/10.1007/s10654-016-0149-3)
+- Wasserstein RL, Lazar NA. The ASA statement on p-values: context, process, and purpose. *The American
+  Statistician*. 2016;70:129–133. [doi:10.1080/00031305.2016.1154108](https://doi.org/10.1080/00031305.2016.1154108)
+- Wasserstein RL, et al. Moving to a world beyond "p < 0.05". *The American Statistician*. 2019;73(sup1):1–19.
+  [doi:10.1080/00031305.2019.1583913](https://doi.org/10.1080/00031305.2019.1583913)
+- Benjamini Y, et al. The ASA president's task force statement on statistical significance and replicability.
+  *The Annals of Applied Statistics*. 2021;15:1084–1085. [doi:10.1214/21-aoas1501](https://doi.org/10.1214/21-aoas1501)
+- Gelman A, Loken E. The statistical crisis in science. *American Scientist*. 2014;102:460.
+  [doi:10.1511/2014.111.460](https://doi.org/10.1511/2014.111.460)
+- Simmons JP, et al. False-positive psychology: undisclosed flexibility in data collection and analysis allows
+  presenting anything as significant. *Psychological Science*. 2011;22:1359–1366.
+  [doi:10.1177/0956797611417632](https://doi.org/10.1177/0956797611417632)
+- Nosek BA, et al. The preregistration revolution. *Proceedings of the National Academy of Sciences*.
+  2018;115:2600–2606. [doi:10.1073/pnas.1708274114](https://doi.org/10.1073/pnas.1708274114)
+- Weissgerber TL, et al. Beyond bar and line graphs: time for a new data presentation paradigm. *PLOS Biology*.
+  2015;13:e1002128. [doi:10.1371/journal.pbio.1002128](https://doi.org/10.1371/journal.pbio.1002128)
+- Regulation (EU) 2017/745 (MDR), Article 7 and Annex XV: [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2017/745/oj)

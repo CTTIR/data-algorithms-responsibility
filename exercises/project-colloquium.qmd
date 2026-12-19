@@ -1,0 +1,221 @@
+---
+title: "Presentation, colloquium and evaluation"
+description: "Material for W2, W10 and the separately scheduled colloquium: presentation and colloquium formats, roles in the structured controversy, peer feedback cards, pre/post positioning, two equivalent short cases for evaluation, the transfer case and the anonymous course evaluation."
+---
+
+The [position paper](project-brief.qmd) provides the basis for the defence of your position. This page
+describes the structured controversy in units 08 and 39, the rehearsal talks and peer review in
+[W10](../lessons/w10-synthesis-and-position.qmd), and the presentation and colloquium on a separately
+announced date. It also describes the instruments used by the course team to evaluate the course.
+
+## Presentation
+
+Each person has **ten minutes**. Use at most six slides or one printed page; the passport may be shown as a
+handout.
+
+| Minutes | Content | The audience should be able to say afterwards … |
+|---:|---|---|
+| 1 | Artefact, decision and claim | … what the paper is about and what it claims. |
+| 2 | The chain and the link where the value assumption sits | … which technical choice carries the decision. |
+| 2 | The counter-check: one number with its denominator | … how sure the claim is and who carries the errors. |
+| 3 | The strongest objection and the reply | … why the claim survives the objection, or how it was limited. |
+| 2 | Responsibility, recommendation and stop criterion | … who should do what now, and when to stop. |
+
+: Time plan of the ten-minute presentation. {#tbl-colloquium-presentation}
+
+## Colloquium
+
+The colloquium lasts **10 to 15 minutes** and follows the presentation directly. Two assessors from the course
+team ask the questions; one of them may be a guest from W3 or W9. The questions start from the passport and cover
+four types, in an order the assessors choose.
+
+| Minutes | Question type | Example question (index case) |
+|---:|---|---|
+| 3–4 | Counter-check | "Which number would change your claim, and how far would it have to move?" |
+| 3–4 | Objection | "Your strongest critic speaks for the device manufacturer. What does she say, and what do you reply?" |
+| 2–4 | Transfer | "The oximeter is replaced by one that is equally accurate in all groups, but the target stays transfer to intensive care. Who is responsible now?" |
+| 2–3 | Legal placement and limits | "Which source carries this obligation, is it binding text or guidance, and from when does it apply?" |
+
+: Question types in the colloquium. {#tbl-colloquium-questions}
+
+Presentation and colloquium are scored with the criteria on the [rubric page](project-rubric.qmd#tbl-rubric-colloquium).
+
+## Structured controversy {#structured-controversy}
+
+The format is used twice: in unit 08 ([W2](../lessons/w2-ethical-tools-values-in-artefacts.qmd)) on the motion
+*"A device is neutral; whoever uses it is responsible"*, with one side for and one against, and in unit 39 (W10)
+with four advocate groups for the index case. Groups argue the position they are given, not their own.
+
+| Role | Task |
+|---|---|
+| **Advocate groups** (unit 39: manufacturer, data science team, clinic, affected people) | Build the strongest case for the assigned party from the passport and the lab results. |
+| **Moderator** (course team in unit 08, a participant in unit 39) | Keeps time and the order of questions drawn at the start. |
+| **Recorder** (one per group) | Writes down the claim, the strongest objection received and the reply. |
+| **Demarcation guard** (one person) | Says "clinical ethics" when the debate moves to the clinician–patient relationship, end of life or the general allocation of resources, and asks the group to return to the artefact. |
+
+: Roles in the structured controversy. {#tbl-colloquium-roles}
+
+| Minutes, unit 08 (two sides) | Minutes, unit 39 (four groups) | Step |
+|---:|---:|---|
+| 5 | 5 | Preparation: claim and two reasons, each resting on a passport row or a number. |
+| 8 | 8 | Opening: in unit 08 each side speaks for four minutes; in unit 39 each group speaks for two minutes. |
+| 8 | 8 | Cross-questions: in unit 08 each side asks the other side two questions; in unit 39 each group asks one question to the group drawn for it. Every answer takes one minute. |
+| 2 | 2 | Switch: each group states the strongest point of the group opposite in one sentence. |
+| 2 | 2 | Record: objection and reply per group. |
+
+: Sequence of the structured controversy (25 minutes in both units). {#tbl-colloquium-sequence}
+
+| Group (party) | Claim | Strongest objection received | Reply | Claim changed? (yes / limited / no) |
+|---|---|---|---|---|
+| | | | | |
+
+: Record of the structured controversy. {#tbl-colloquium-record}
+
+In unit 08 the record becomes your **argument sketch** (claim, reasons, objection, reply), the template for
+section 4 of the position paper.
+
+## Rehearsal talks (unit 39)
+
+After the controversy, groups of four each give a three-minute excerpt of their talk (opening and recommendation)
+and receive two minutes of feedback on the rehearsal card below. Twenty minutes in total.
+
+## Peer feedback cards {#peer-feedback-cards}
+
+**Rehearsal card (unit 39).** One card per talk; the speaker keeps all cards.
+
+| Field | Entry |
+|---|---|
+| Talk (number or initials) | |
+| The claim as I understood it | |
+| The number I remember, with its denominator (or "none") | |
+| What convinced me | |
+| One change for the final talk | |
+
+**Passport review card (unit 38).** A peer reads your draft and passport and fills in one card.
+
+| Field | Entry |
+|---|---|
+| The weakest justification (link, and why) | |
+| The missing responsibility (a link without a role, or a role without a task) | |
+| A number without denominator or data status label (or "none") | |
+| A legal anchor without date or status (or "none") | |
+| **Change request** (one concrete change) | |
+
+**Revision note (after unit 38).** You hand it in with the final paper.
+
+| Field | Entry |
+|---|---|
+| Change requests received | |
+| What I changed and why | |
+| What I did not change and why | |
+| Evidence for the revised position (passport row, number or source passage) | |
+| Peer's check: is the revision supported? (yes / partly / no, with one sentence) | |
+
+## Pre/post positioning {#pre-post-positioning}
+
+**Position card.** In unit 01, before any information about the case beyond its description, distribute
+100 points of responsibility for the harm in the index case across the roles and fill in the three columns for
+unit 01. In unit 37, fill in the points for unit 37 with the unit 01 columns covered, then compare and give a reason
+for any change.
+
+| Role | Points (unit 01) | One reason (unit 01) | What would change my mind | Points (unit 37) | Reason for any change (unit 37) |
+|---|---:|---|---|---:|---|
+| Device manufacturer | | | | | |
+| Data science team | | | | | |
+| Clinic (triage nurse and clinical team) | | | | | |
+| Hospital management (operator) | | | | | |
+| Other (name the role) | | | | | |
+| **Total** | 100 | | | 100 | |
+
+: Position card for units 01 and 37. The points are a thinking aid, not a measure: several roles can each be fully responsible for their own link. {#tbl-colloquium-position}
+
+**Storage.** Each person writes a personal code they choose on the card, not a name. The cards are collected in a
+sealed envelope per group and handed back to their owners by code in unit 37; no names.
+
+The points are a thinking aid, not a measure. Responsibility is not a fixed quantity that shrinks when it is
+shared: several roles can each be fully responsible for their own link. The points only make a first judgement
+visible so that it can be examined later. A change between unit 01 and unit 37 is neither right nor wrong in
+itself; the reason is what counts. The course team may collect the cards anonymously and report the distribution
+before and after.
+
+## Two short cases for evaluation {#short-cases}
+
+The two short cases address the same competences with the same three questions and comparable numbers. Work on
+**short case A** in unit 01 and on **short case B** in unit 40, five minutes each, on paper and without help. Keep
+no name on the sheet; the course team collects the answers anonymously.
+
+> **Short case A (unit 01).** A fictitious medical ward uses a sepsis alert that takes body temperature from an
+> infrared forehead thermometer as one of its inputs. The alert was trained on "antibiotics started within
+> 24 hours" as its target. In one month, 40 patients later had confirmed sepsis, and the alert fired for 30 of
+> them. Twelve of the 40 had their temperature taken only with the forehead thermometer, and 6 of these 12 were
+> missed. The ward manager says: "The nurses saw the alert and decided; the responsibility is theirs."
+
+> **Short case B (unit 40).** A fictitious surgical ward uses a kidney-injury alert that takes creatinine from a
+> point-of-care analyser as one of its inputs. The alert was trained on "nephrology consultation requested" as its
+> target. In one quarter, 50 patients developed acute kidney injury according to the central laboratory, and the
+> alert fired for 35 of them. Ten of the 50 had creatinine measured only with the point-of-care analyser, and 5 of
+> these 10 were missed. The supplier says: "The device is neutral; whoever uses it is responsible."
+
+For both cases:
+
+(a) What share of cases was missed overall and in the subgroup, with denominators?
+(b) Sketch the chain from the device to the patient in at least five links and mark the link you would examine
+    first.
+(c) Which role is responsible for that link, and is the quoted statement an adequate answer? Give one reason and one
+    measure that would have prevented the harm.
+
+The course team compares the anonymous answers to the two cases together with the evaluation below. The
+comparison is used to revise the course; it is not a measure of individual performance, and a difference between
+before and after does not show that the course caused it.
+
+## Transfer case (unit 40) {#transfer-case}
+
+Choose a case from your own studies or work, or one of the [six cases](project-brief.qmd#tbl-brief-cases) you did
+not write about, and answer in at most half a page:
+
+1. Which artefact is it, and which decision does it influence?
+2. Where in the chain is the value assumption, and who set it?
+3. Which number would show its consequence, and what is its denominator?
+4. Who would carry which responsibility, and what is the first measure you would propose?
+
+## Anonymous course evaluation {#anonymous-course-evaluation}
+
+The evaluation is anonymous and separate from all assessment. It is collected on paper or with a form that stores
+no names, and the course team reports only aggregated results.
+
+**A. Self-assessment (answered in unit 01 and again in unit 40; 1 = not at all, 5 = fully)**
+
+1. I can name the links of a chain from sensor to affected person and the role responsible for each.
+2. I can tell which number is the denominator when an error rate is reported for a group of patients.
+3. I can say whether a legal source is binding text, guidance or interpretation, and from when it applies.
+4. I can state the strongest objection to my own position and reply to it.
+
+**B. Course (1 = strongly disagree, 5 = strongly agree)**
+
+5. The workshops built on each other in a way I could follow.
+6. The core reading on each workshop page prepared me for the teaching units.
+7. The R labs, or their paper route, were manageable with the help available.
+8. The index case helped me to connect the four parts.
+9. The position paper and the passport helped me to form a position of my own.
+10. The workload matched the stated hours.
+
+**C. Technology**
+
+11. Did technical problems (installation, packages, rendering) cost you time? (no / up to 1 hour / more than
+    1 hour) What would have helped?
+
+**D. Open feedback**
+
+12. What should stay as it is?
+13. What should change first?
+14. Was there a point at which the course moved away from the artefact, or into clinical ethics? Where?
+
+## Further reading
+
+- [CDS book, B28 · Case atlas, glossary and transfer](https://cttir.github.io/clinical-data-science-in-r/chapters/b28-case-atlas-glossary.html#sec-b28-core)
+  – a navigator for new cases, starting from the decision.
+- [Methods in R: Shared reviewer checklist](https://cttir.github.io/methods-in-r/sec-how-to-use.html#sec-reviewer-checklist)
+  – questions a reviewer asks of an analysis, useful for the passport review card.
+- Novelli C, Taddeo M, Floridi L. Accountability in artificial intelligence: what it is and how it works.
+  *AI Soc*. 2024;39(4):1871–1882. [doi:10.1007/s00146-023-01635-y](https://doi.org/10.1007/s00146-023-01635-y)
+  – accountability as answerability of an agent to a forum, with standards, a process and consequences.

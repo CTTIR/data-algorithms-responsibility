@@ -1,0 +1,416 @@
+{
+  "site": "https://cttir.github.io/data-algorithms-responsibility/",
+  "readings": {
+    "exercises/casebook-w3-ethics-review.html": {
+      "characters": 5826,
+      "selection_sha256": "8f9da45cf2555dbfcf149a22785e8d82414350fd3eadd129c72e97e06f89c9f7",
+      "body_sha256": "88142de7b99a849dbdb93e63261bed24dd3330b61e87686704d39988d1a8017a",
+      "omit": [
+        "19.0"
+      ],
+      "address_sha256": "53e1dda1da453e82b8a35463691702d71fd2c3346975bf13e92ea2b05b9406c8"
+    },
+    "exercises/casebook-w9-tabletop.html": {
+      "characters": 7481,
+      "selection_sha256": "0f4b1e5f88b2ccbcc53d8eac57f945f71bcf59caaea452b0a1d8fce72c219dda",
+      "body_sha256": "5f97501239f9ad85d494a1bd07cc6863f4c1c5f5450199b8e1f6577863889633",
+      "omit": [
+        "18.0"
+      ],
+      "address_sha256": "c46042670b4e07deaed515de2f877a41283864669c7deb263c1a0578e28eb9da"
+    },
+    "exercises/lab-w1-following-the-chain.html": {
+      "characters": 7904,
+      "selection_sha256": "fad6d96fbc593cc42f801277666dfe87dc3a8ee801ffc7c24ce8a5fc69ee983d",
+      "body_sha256": "7b46f6860d666d8348cc7a2e1c204980c314e15cc5343a26789a2942f9900ca1",
+      "omit": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "1.3",
+        "3.0",
+        "4.0",
+        "5.0",
+        "6.0",
+        "8.0",
+        "10.0",
+        "11.0",
+        "12.0",
+        "14.0",
+        "18.0",
+        "19.0",
+        "20.0",
+        "22.0",
+        "24.0",
+        "24.1"
+      ],
+      "address_sha256": "5a6b4172fff1ecda450b460f8b15d176d9167c77955b76498327ed2257fc6b64"
+    },
+    "exercises/lab-w2-thresholds-and-alarms.html": {
+      "characters": 7168,
+      "selection_sha256": "b5948ef834441e4240cd5cf665702c8baa777653786b9bd735996855746db937",
+      "body_sha256": "da21d79b3a920b7a1f48737e5e68f922d06014c7968460aedb849ae38ed90c0f",
+      "omit": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "1.3",
+        "3.0",
+        "4.0",
+        "5.0",
+        "8.0",
+        "10.0",
+        "12.0",
+        "13.0",
+        "14.0",
+        "15.0",
+        "18.0",
+        "20.0",
+        "20.1"
+      ],
+      "address_sha256": "b4094e01354d4468f7d2e3eb702df1c6a042e8d549e2bfe9307c8db1e2828a86"
+    },
+    "exercises/lab-w3-consent-selection.html": {
+      "characters": 6437,
+      "selection_sha256": "a256937fc8b6ba0b82897d6f197d6e59541471a0e1e295cb7b655a2c39560c4d",
+      "body_sha256": "4f83b25c94a92f951ddf128babb672afb056c02aa6315e6460aaf5bce5ae6619",
+      "omit": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "2.0",
+        "4.0",
+        "5.0",
+        "6.0",
+        "8.0",
+        "10.0",
+        "11.0",
+        "12.0",
+        "14.0",
+        "18.0"
+      ],
+      "address_sha256": "a5acdc3348367a510bb7a6a66ce6a55c426e814631932291ff7a26e23504a012"
+    },
+    "exercises/lab-w4-anonymity-and-release.html": {
+      "characters": 6554,
+      "selection_sha256": "3db90a99da4f88c0f70dbc89fa64570951c5c9cc7e7ba0b3c536f4ae4980d42d",
+      "body_sha256": "54b5c39f442413c5f24d5b2248e91fd7ed49f4df3d0e6ccf8e4697220ce771f1",
+      "omit": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "2.0",
+        "3.0",
+        "4.0",
+        "5.0",
+        "9.0",
+        "12.0",
+        "13.0",
+        "14.0",
+        "15.0",
+        "21.0"
+      ],
+      "address_sha256": "4eb4aab6e7146b60863c74b38465530f01e81872f935eaecfdf7de15d6a1db2d"
+    },
+    "exercises/lab-w5-forking-paths-and-graphs.html": {
+      "characters": 6612,
+      "selection_sha256": "0db16f947b160f4f7cdd259d7666335e9765e467c0b5be72dd19f4280c94b722",
+      "body_sha256": "4a7ca4dc7e99d8e8c10b120903f25d152b552cac9a3af3a625c6cf622012b964",
+      "omit": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "2.0",
+        "3.0",
+        "4.0",
+        "6.0",
+        "8.0",
+        "13.0",
+        "14.0",
+        "15.0",
+        "17.0",
+        "21.0",
+        "21.1"
+      ],
+      "address_sha256": "dd5096c86ef0ff72b1a5276d634276ffe53a95a1e138401853a6b061a1471668"
+    },
+    "exercises/lab-w6-screening-and-reference-intervals.html": {
+      "characters": 9834,
+      "selection_sha256": "1ec7064ef739261e7cd975b47dc3a7eb08d2d1712ebc2809e9cf4bc400eb2156",
+      "body_sha256": "6b6c101db3b32c646771850ec67826234ee2ded570266af0c0d8b94e77358803",
+      "omit": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "2.0",
+        "3.0",
+        "4.0",
+        "5.0",
+        "6.0",
+        "7.2",
+        "9.0",
+        "10.0",
+        "11.0",
+        "13.0",
+        "15.0",
+        "16.0",
+        "17.0",
+        "19.0",
+        "23.0",
+        "24.0",
+        "25.0",
+        "28.0",
+        "30.0",
+        "30.1"
+      ],
+      "address_sha256": "74bba610406f73494ddff64f75827be67193590240e92605daf35771dcfe8c92"
+    },
+    "exercises/lab-w7-process-data-and-uniqueness.html": {
+      "characters": 9501,
+      "selection_sha256": "e39ed9ff305bf575686351b6b33c626f1fe4a447adc81e4ff1c71c8740d55389",
+      "body_sha256": "915e8c860aa29569aca5df5e9eca06cf003a021ef0db6a7abcd4ce81f2a55797",
+      "omit": [
+        "2.0",
+        "2.1",
+        "2.2",
+        "3.0",
+        "3.1",
+        "4.0",
+        "5.0",
+        "6.0",
+        "8.0",
+        "10.0",
+        "11.0",
+        "12.0",
+        "13.0",
+        "17.0",
+        "18.0",
+        "19.0",
+        "20.0",
+        "22.0",
+        "24.0",
+        "25.0",
+        "26.0",
+        "27.0",
+        "31.0",
+        "31.1"
+      ],
+      "address_sha256": "677d93788e1899a3bce1eab452193c8580dfb129193f98b440f168cb3a093b33"
+    },
+    "exercises/lab-w8-proxy-labels-and-fairness.html": {
+      "characters": 11521,
+      "selection_sha256": "7ad9d1df8f25f54b09e1f63bd24509e51744dfaaacc20584e501a8be58f93641",
+      "body_sha256": "29a11dfd912f7165d97966d9536c46ece319a0f3bde0b049229ab979901c2652",
+      "omit": [
+        "2.0",
+        "2.1",
+        "2.2",
+        "3.0",
+        "3.1",
+        "4.0",
+        "5.0",
+        "6.0",
+        "7.0",
+        "9.0",
+        "11.0",
+        "12.0",
+        "13.0",
+        "14.0",
+        "16.0",
+        "19.0",
+        "20.0",
+        "21.0",
+        "22.0",
+        "23.0",
+        "24.0",
+        "25.0",
+        "26.0",
+        "31.0",
+        "32.0",
+        "33.0",
+        "34.0",
+        "36.0",
+        "36.1"
+      ],
+      "address_sha256": "bcfba4e04c084fd46cde20eb22da2c9ec901ab21030247709c8261136abf95c4"
+    },
+    "exercises/lab-w9-drift-and-monitoring.html": {
+      "characters": 8485,
+      "selection_sha256": "89461156d1a4817d4f57a2201e89e23b388cf0d6d726cb1d76010b0ffe85ae00",
+      "body_sha256": "23fcb0ed82a33fade7e66899a81635c2c54621ad5b660c4af748b6ef106d02e7",
+      "omit": [
+        "1.0",
+        "1.1",
+        "1.2",
+        "4.0",
+        "5.0",
+        "6.0",
+        "8.0",
+        "10.0",
+        "11.0",
+        "14.0",
+        "18.0",
+        "19.0",
+        "20.0",
+        "25.0",
+        "27.0",
+        "27.1"
+      ],
+      "address_sha256": "c719037facfe8c8547d19b173fedcdf9ea119e1e7e08d19b16c3a166deff799e"
+    },
+    "exercises/project-brief.html": {
+      "characters": 2389,
+      "selection_sha256": "3811807cc8758842c36b17c7a4353ce36e7309c70aa9d5fb6de1780f5fa2957b",
+      "body_sha256": "3811807cc8758842c36b17c7a4353ce36e7309c70aa9d5fb6de1780f5fa2957b",
+      "omit": [],
+      "address_sha256": "086594861b374bb41024f5654aaa2c26df827aeeb8831c868eb9f981efb4d1ed"
+    },
+    "exercises/project-colloquium.html": {
+      "characters": 3604,
+      "selection_sha256": "44533f628d1960167cbe82f9076aba6696927f577a1c518dc386f6ed80eaac0e",
+      "body_sha256": "4a7216b4994c422d530f95f116bb0abc8b3f6f98b6851d1a97792710470fb438",
+      "omit": [
+        "17.0",
+        "18.0"
+      ],
+      "address_sha256": "7c3de1c4919f6a28a52d491e090ab1d6e370d91190a3764420ab89b3d8b9db17"
+    },
+    "exercises/project-responsibility-passport.html": {
+      "characters": 2876,
+      "selection_sha256": "ef0aacb0fabe9ee6a3d8b68709b77591d89630d4b1eeadd5c4bd8d2cf26406d8",
+      "body_sha256": "ef0aacb0fabe9ee6a3d8b68709b77591d89630d4b1eeadd5c4bd8d2cf26406d8",
+      "omit": [],
+      "address_sha256": "52687d7f37d4db722ede7eedba1b9ff0352c1c35bad57e0feb901405d223a0a7"
+    },
+    "exercises/project-rubric.html": {
+      "characters": 2290,
+      "selection_sha256": "949307d88a11b927d2fcd848b9964362e6290f5af1e36a6cdf6b48bba301c0d8",
+      "body_sha256": "949307d88a11b927d2fcd848b9964362e6290f5af1e36a6cdf6b48bba301c0d8",
+      "omit": [],
+      "address_sha256": "81539a4b0a79322af4ab59f47d7a7030870e5f7c63db9f9358f2c8e3f3e7bac2"
+    },
+    "exercises/self-test.html": {
+      "characters": 20126,
+      "selection_sha256": "af11ba7af229a8588789a0059b6df0e81bd9bcdceb9c2664905048fcb7941b7e",
+      "body_sha256": "40e9c7c9fee7e0eb68e37083389062000711fdc2e49d0d37b7b1080f40551f49",
+      "omit": [
+        "4.0",
+        "7.0",
+        "9.0",
+        "12.0",
+        "14.0",
+        "17.0",
+        "22.0",
+        "25.0",
+        "28.0",
+        "31.0",
+        "33.0",
+        "36.0",
+        "39.0",
+        "41.0",
+        "44.0",
+        "46.0",
+        "49.0",
+        "52.0",
+        "54.0",
+        "57.0"
+      ],
+      "address_sha256": "31d650c39b25aef9f03bac731aebd2ba55e2b8233dcfc52ce13c8424c96a3c3b"
+    },
+    "lessons/w1-responsibility-along-the-chain.html": {
+      "characters": 7518,
+      "selection_sha256": "d271e448ba11cdf0a17c439cb1922d4ae34c821f6b3a6ae770a6fb583270d8f5",
+      "body_sha256": "9dd7a2edadcd4d3bf6affe743c916fa53e12b3b39420e54467a728ab7e967045",
+      "omit": [
+        "3.0"
+      ],
+      "address_sha256": "1495bfba4b28085c1bdcf19449d99daebab488dc6bc07c0839682ad1a6cb52bd"
+    },
+    "lessons/w10-synthesis-and-position.html": {
+      "characters": 6737,
+      "selection_sha256": "6cc10260a2ded7247d8674de408e1fe79bdeee822849804f098a21059f9185c5",
+      "body_sha256": "bd1f26b101d882240a3ce444e057976478e6de900d320e9c3ed704686f39e726",
+      "omit": [
+        "2.0"
+      ],
+      "address_sha256": "573bea8917287c032c2eeb9961e7bfe78bfca56316833cf6a12efb1c22342f16"
+    },
+    "lessons/w2-ethical-tools-values-in-artefacts.html": {
+      "characters": 6746,
+      "selection_sha256": "bf3c78a4f7f132e3cecbe9e532adb488d1d7a084d6eec1953a64113da1a716dc",
+      "body_sha256": "752a66164215c77d0b73cdd80d84b42cb78b2a6171e9fa50d7454469dbdb0abe",
+      "omit": [
+        "2.0",
+        "9.0"
+      ],
+      "address_sha256": "b1f4c9b24e087620271161ee012cdd36f4316204922eb20e3058dcd4da19eaf0"
+    },
+    "lessons/w3-research-ethics-and-consent.html": {
+      "characters": 7536,
+      "selection_sha256": "cd9d6e21cea2dcbe9d603469406560a8e3f58edc14242c5615d24c9d3501272d",
+      "body_sha256": "0c5e9a78661d90e63ba5a27b490b123a3f63fe8ed9c6ce7f76d59872c0497b12",
+      "omit": [
+        "2.0",
+        "13.1"
+      ],
+      "address_sha256": "9e0e2aa5f2ec0ccd6e8ce6994a83efb0dd4a098d27d65ace8c439bdf0d7ab002"
+    },
+    "lessons/w4-data-protection-and-governance.html": {
+      "characters": 7551,
+      "selection_sha256": "05468498c8d7ba32161169fd91161859aea00daa88eed5e0d6462decebd09b9f",
+      "body_sha256": "5fd34ca4caab2fe4a99a363f498d66674e6a9b2cae54b1459a8fd4dad269d6f1",
+      "omit": [
+        "2.0"
+      ],
+      "address_sha256": "71f2330da90cca8a356d017a7d875b45ce07f96b0bcc5c20a9f9a1314818b803"
+    },
+    "lessons/w5-statistics-as-ethical-instrument.html": {
+      "characters": 6551,
+      "selection_sha256": "1804ad9f08f816676f8fddfc66f321c667ddd1de2bc0143803c2c504daba848a",
+      "body_sha256": "2c30c0dd55b981a1d10450f1b1003a37b705f477b40329153dc2f485b837e9e8",
+      "omit": [
+        "2.0",
+        "9.0"
+      ],
+      "address_sha256": "2b20c458efb2eb5383f2befc8430ecfba26874d202385d77bbf9f9f2fad49ef0"
+    },
+    "lessons/w6-evidence-thresholds-reference-values.html": {
+      "characters": 6629,
+      "selection_sha256": "5ff4b9c745f4de015f8cb5e63102cc0c2cb59d85f076677662ee30623a2347b6",
+      "body_sha256": "c95f7fb7a8b561d390561d1c1a7cc354d70db3ec7514d58e4a5f93751e10f33b",
+      "omit": [
+        "2.0",
+        "10.0"
+      ],
+      "address_sha256": "6cfbf17fe1efc5f3f1ba82b9feb94af942cb7ae61010800548deb3996c5426a2"
+    },
+    "lessons/w7-big-data-and-secondary-use.html": {
+      "characters": 6867,
+      "selection_sha256": "4535ed91e55a29845496097b567da4ccf0ac16545e726307184d9129f674089e",
+      "body_sha256": "75a41a83894a7a237071d9afa6e5fabbecc641942b9bf05e252f5d4cb08b5612",
+      "omit": [
+        "2.0"
+      ],
+      "address_sha256": "77104ec9da84a3041da8b6432d95be9c3ae11d2eb427e027bf88380ad32702b7"
+    },
+    "lessons/w8-learning-systems-fairness-deployment.html": {
+      "characters": 6507,
+      "selection_sha256": "c7f3698376ca043797ebe8e85d68538c007b32c002a4a11bf95374632abd7286",
+      "body_sha256": "36870ff13ce5929b2f62a6cc3b45a1ddc457e7723b07ce92756b150210de10f4",
+      "omit": [
+        "2.0"
+      ],
+      "address_sha256": "29681340abf344a03e5b1d3d7c124df45aca2055f0c627e97ce715c8c5d591c3"
+    },
+    "lessons/w9-regulation-liability-responsibility.html": {
+      "characters": 7200,
+      "selection_sha256": "5b49d1985bc72cca67a670ebcee07a84f55e98386d4c4e7d764eff29545c8ddd",
+      "body_sha256": "eba2db8a11b45a5b300bf1cc0726099ae2eda65e8e675990a27b66ee5830a340",
+      "omit": [
+        "2.0",
+        "9.1"
+      ],
+      "address_sha256": "e87e009d68a937a23cb4999b92838f6e640177d8da22a0d9545da444e32b871f"
+    }
+  }
+}

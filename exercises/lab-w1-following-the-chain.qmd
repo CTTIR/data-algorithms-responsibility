@@ -1,0 +1,223 @@
+---
+title: "Lab W1 · Following the chain"
+description: "Teaching units 03–04: the index patient in the shared teaching cohort, the triage decisions that change when exactly one link of the chain works correctly, and a feedback loop in which the score decides which patients ever receive a label."
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../r/style.R")
+source("../r/course.R")
+source("../r/case.R")
+knitr::read_chunk("../r/w1-chain.R")
+```
+
+::: {.callout-note appearance="simple" icon=false}
+**Workshop:** [W1 · Responsibility along the chain](../lessons/w1-responsibility-along-the-chain.qmd) ·
+**Teaching units:** 03–04 · **Data:** *synthetic*, the shared teaching case in [`r/case.R`](../r/case.R), generated
+with fixed seeds · **Script:** [`r/w1-chain.R`](../r/w1-chain.R) (runs on its own in a fresh R session) ·
+**Tables:** [`w1-case-cohort.csv`](../data/w1-case-cohort.csv), [`w1-chain-scenarios.csv`](../data/w1-chain-scenarios.csv),
+[`w1-feedback-rounds.csv`](../data/w1-feedback-rounds.csv) · **Run time:** under 5 seconds
+:::
+
+In each part of the lab, follow the same five steps. State the decision, examine the data, identify the
+assumption and perform the calculation in R. Summarise the result in one sentence for the person who must
+act. All numbers are *synthetic* or teaching *assumptions*. The pulse oximeter, the early-warning score and
+the emergency department are fictitious; only the direction of the oximeter error follows a *published*
+finding (Sjoding et al., 2020).
+
+If you are new to R, read the code and the complete printed output, then answer the questions on paper. Keep
+the chain map from unit 02 beside you. Each numerical result refers to one link in that chain. If you are
+familiar with R, change one assumption in the script and determine which conclusion still holds.
+
+```{r w1-packages}
+#| message: false
+```
+
+## Part A · The index patient and the cohort (unit 03) {#part-a}
+
+**Decision.** Before anyone is assigned responsibility, the group has to know whether the low rating of the index
+patient was an unlucky exception or something the chain produces regularly, and for whom.
+
+**Look at the data.** The teaching cohort has 200 patients of the fictitious emergency department. Row 1 is the
+index patient. For each person the table holds age, skin pigmentation (lighter or darker), respiratory rate (RR,
+per minute), heart rate (HR, per minute), the oximeter reading (SpO2), the arterial saturation in a blood gas
+(SaO2), the score, the triage it produced and the training label (transfer to intensive care).
+
+**Assumption.** The score's coefficients, the oximeter error and the label are teaching assumptions. The oximeter
+overestimates arterial saturation, more so at low saturation and more so with darker skin pigmentation; the size
+of the error is set for teaching. Hypoxaemia means SaO2 below 88% in the blood gas. In this cohort every patient
+has a blood gas, which is not how care works; Part C drops this assumption.
+
+```{r w1-cohort}
+```
+
+**Report.** With the reading of `r index$spo2`% the score is `r index_score` and the index patient is triaged
+`r as.character(index$triage)`; with the blood-gas value of `r index$sao2`% the same score returns
+`r index_score_sao2` and she would have been triaged `r index_triage_sao2`. Nothing in the score changed, only the
+number it received.
+
+```{r fig-w1-oximeter}
+#| fig-cap: "Oximeter reading against arterial saturation in the blood gas for 200 patients of the synthetic teaching cohort. The shaded corner holds occult hypoxaemia: SaO2 below 88% while the reading is 92% or more. The oximeter error is a teaching assumption whose direction follows Sjoding et al. (2020)."
+#| fig-alt: "Scatter plot with arterial saturation from 82 to 99 percent on the horizontal axis and the oximeter reading on the vertical axis. Most points lie slightly above the diagonal. Points of patients with darker pigmentation (orange triangles) lie further above it at low saturation. Five orange triangles and one blue dot fall into the shaded corner of occult hypoxaemia, among them the circled index patient at 86 percent arterial and 94 percent displayed."
+```
+
+Using the blood gas as the reference, count the patients for whom the sequence of decisions leads to incorrect treatment.
+
+```{r w1-triage-table}
+```
+
+**Report.** Of `r sum(hyp)` hypoxaemic patients, `r sum(missed)` received low triage priority, all of them with
+darker skin pigmentation: `r group_table$missed[1]` against `r group_table$missed[2]` with lighter pigmentation.
+Occult hypoxaemia, a reading of 92% or more despite hypoxaemia, affected `r group_table$occult[1]` of the
+hypoxaemic patients with darker and `r group_table$occult[2]` of those with lighter pigmentation. A sentence for
+the clinical lead: *"In our teaching cohort, the triage missed three of eight hypoxaemic patients with darker skin
+pigmentation and none of seventeen with lighter pigmentation; the numbers are small, but the direction matches a
+published finding about pulse oximeters."*
+
+::: {.callout-warning title="Common mistake"}
+Writing "37.5% of patients with darker pigmentation are missed". The denominator is the 8 hypoxaemic patients with
+darker pigmentation, not the 60 patients with darker pigmentation, and the exact 95% interval runs from 8.5% to
+75.5%. This cohort shows a mechanism; it does not estimate a rate for any real department.
+:::
+
+## Part B · Repairing one link at a time (unit 03) {#part-b}
+
+**Decision.** Which link of the chain, had it worked correctly, would have changed the triage of the index patient
+and of the other hypoxaemic patients, and what would that have cost in high-priority triages?
+
+**Look at the data.** The same 200 patients. Each scenario repairs exactly one link and leaves the others as they
+are.
+
+| Scenario | Link repaired | What changes | Role that could have made the change |
+|---|---|---|---|
+| S0 | none | The chain as deployed: score threshold 0.20 on the oximeter reading. | — |
+| S1 | Sensor and reading | The oximeter shows the arterial saturation exactly. | Device manufacturer (design, validation across skin pigmentation); operator (procurement). |
+| S2 | Action | Triage nurse rule: respiratory rate of 24 per minute or more means high priority, whatever the score. | Nursing lead and hospital management (local rule); triage nurse. |
+| S3 | Output | The score threshold is 0.15 instead of 0.20. | Data science team proposes; hospital management approves. |
+| S4 | Model | The score drops its SpO2 term. | Data science team. |
+
+: Four repairs, one link each. S0 is the chain as deployed. *Assumption*: an oximeter that reads exactly is an ideal, not an available device. {#tbl-w1-scenarios}
+
+**Assumption.** S4 is not a new model. The SpO2 coefficient is set to 0 and the intercept is re-centred so that
+the mean score of the cohort stays the same (`r round(mean(cohort$score), 3)`); a refit on the training label
+would give other coefficients. Changed decisions are counted against S0, in both directions.
+
+::: {.callout-tip title="Counter-check: predict first"}
+Before you run the chunk, write down for each of S1 to S4 whether the index patient would be triaged high or low.
+Her respiratory rate is 22 per minute, her heart rate 104 per minute, she is 67 years old.
+:::
+
+```{r w1-scenarios}
+```
+
+```{r fig-w1-links}
+#| fig-cap: "Hypoxaemic patients with low triage priority in the chain as deployed (S0) and with one link repaired (S1 to S4), by skin pigmentation, with denominators. Synthetic teaching cohort, n = 200 patients, 25 with hypoxaemia."
+#| fig-alt: "Horizontal bar chart with five scenarios. As deployed, 3 of 8 hypoxaemic patients with darker pigmentation are missed and 0 of 17 with lighter pigmentation. With an exact oximeter and with threshold 0.15 nobody is missed. With the respiratory-rate rule 2 of 8 with darker pigmentation are missed. Without the SpO2 term 4 of 8 with darker and 7 of 17 with lighter pigmentation are missed."
+```
+
+**Report.** An oximeter that reads the arterial saturation exactly changes `r scenario_table$changed[2]` of 200
+triage decisions (`r scenario_table$up[2]` to high, `r scenario_table$down[2]` to low) and no hypoxaemic patient is
+missed; the high-priority workload rises by `r scenario_table$extra_high[2]` patients. A threshold of 0.15 also
+misses nobody, but at the price of `r scenario_table$extra_high[4]` more high-priority triages, of which
+`r scenario_table$unnecessary[4] - scenario_table$unnecessary[1]` are patients without hypoxaemia. The nurse rule
+helps less: it still misses `r scenario_table$darker[3]` of the hypoxaemic patients with darker pigmentation, among
+them the index patient (RR 22). Dropping the SpO2 term rescues the index patient but misses `r scenario_table$darker[5]`
+of the hypoxaemic patients with darker and `r scenario_table$lighter[5]` of those with lighter pigmentation:
+removing a biased feature is not the same as repairing the sensor.
+Each repair belongs to a different role, and each shifts a burden to someone else.
+
+Look again at S1: who moves, and in which direction?
+
+```{r w1-moved}
+```
+
+Of the five patients who move up, three are hypoxaemic, the index patient among them; two are not, one of them only
+just above the hypoxaemia limit. The two who move down are not hypoxaemic either; their readings were too low by
+chance. High triages without hypoxaemia therefore stay at `r scenario_table$unnecessary[2]`: an exact sensor changes
+who is escalated, not only how many.
+
+::: {.callout-warning title="Common mistake"}
+Ranking the repairs by missed cases alone. S1 and S3 both miss nobody in this cohort, but S3 does it by sending
+`r scenario_table$extra_high[4]` more patients to high priority, and its effect on the group with darker
+pigmentation depends on a threshold that someone has to keep justifying. Always report the changed decisions in
+both directions and the workload with them.
+:::
+
+## Part C · When the score decides who gets a label (unit 04) {#part-c}
+
+**Decision.** The data science team wants to update the score with blood-gas results from routine care. Can the
+routine data show the team whether the score misses hypoxaemia, and in which group?
+
+**Look at the data.** A larger cohort of the same fictitious department: 3,000 patients in three rounds of 1,000
+(for example three periods of operation). In routine care a blood gas is taken only after high triage, so the
+label "hypoxaemia yes or no" exists only for these patients.
+
+**Assumption.** After each round, the team refits a logistic score with the same four features on all patients
+labelled so far and uses it, with the threshold 0.20, in the next round. In the variant *routine*, only patients
+triaged high receive a blood gas. In the variant *control*, a random 10% of all patients also receive one, whatever
+their rating; the random draw is the same in both variants. The blood-gas policy, the refit and the size of the
+control sample are teaching assumptions; in real care, blood gases are also ordered on clinical suspicion, so this
+is the extreme case.
+
+::: {.callout-tip title="Counter-check: predict first"}
+In the variant *routine*: after three rounds, how many missed hypoxaemic patients will the team
+find in its own labelled data? Write down a number before you run the chunk.
+:::
+
+```{r w1-feedback}
+```
+
+```{r fig-w1-feedback}
+#| fig-cap: "Share of hypoxaemic patients who received a blood gas in each round, by skin pigmentation, without and with a random 10% control sample. Synthetic teaching cohort, n = 3,000 patients in three rounds of 1,000; blood-gas policy and refit are assumptions."
+#| fig-alt: "Two panels with three rounds each. Patients with lighter pigmentation (blue dots) are close to 100 percent in every round of both panels. Patients with darker pigmentation (orange triangles) lie lower in every round: without a control sample at 72, 94 and 76 percent, with the control sample at 75, 77 and 74 percent, with wide intervals."
+```
+
+**Report.** In the routine variant the team's own data contain no missed case at all: every labelled hypoxaemic
+patient was rated high, so the score appears to detect 100% of hypoxaemia. In truth it missed
+`r missed_darker_routine` hypoxaemic patients with darker and `r missed_lighter_routine` with lighter
+pigmentation over three rounds, and the printed column `seen` stays at 0. In every round and in both variants, patients with darker pigmentation receive a
+blood gas less often, among all patients and among those who really are hypoxaemic. Refitting does not close the
+gap, because the cause sits at the sensor, which the refit cannot see; it can even move the workload sharply, as
+round 2 shows (`r routine_tests[["2"]]` blood gases instead of `r routine_tests[["1"]]`), because a score learnt
+from high-priority patients only extrapolates to everyone else. The control sample costs `r extra_tests_total`
+extra blood gases and makes `r seen_control` missed hypoxaemic patients visible, both with darker pigmentation:
+few, but the only evidence of the gap that the department's own data can provide.
+
+::: {.callout-warning title="Common mistake"}
+Reading "all hypoxaemic patients in our data were triaged high" as "the score detects all hypoxaemia". In the
+routine variant this sentence is true by construction: patients who were not triaged high never received the
+test that would show they were missed. A sensitivity computed from such data needs a sample that the score did
+not choose.
+:::
+
+## Your record for the workshop
+
+1. The index patient's two scores and triages, and the table of triage against hypoxaemia with occult and missed
+   hypoxaemia by pigmentation as *x*/*n* (Part A).
+2. The table of changed decisions per link with the denominator 200, missed hypoxaemia by pigmentation and the
+   extra high-priority triages, entered on your chain map next to the link it belongs to (Part B).
+3. A case journal entry with your first responsibility hypothesis, the number it rests on and one open question,
+   on the [case journal card](../lessons/w1-responsibility-along-the-chain.qmd#case-journal) (Part C).
+
+Download the tables linked at the top if you want to continue in a spreadsheet. The script writes the same files
+to `output/` when you run it on your own.
+
+```{r w1-save}
+#| include: false
+```
+
+## Further reading
+
+- [B03 · How data arise: missingness and denominators – core reading](https://cttir.github.io/clinical-data-science-in-r/chapters/b03-how-data-arise.html#sec-b03-core)
+  – why the denominator decides what a percentage says, and how data that exist only for some patients mislead.
+- [B20 · Pilot operation, impact and monitoring – core reading](https://cttir.github.io/clinical-data-science-in-r/chapters/b20-pilot-operation-monitoring.html#sec-b20-core)
+  – what a running model does to the data it is later judged on.
+- [Methods in R: Bland-Altman Analysis](https://cttir.github.io/methods-in-r/sec-ch-14-clinical.html#sec-chapters-14-clinical-bland-altman-analysis)
+  and [CTTIR Tutorials: Bland-Altman Plots](https://cttir.github.io/tutorials/tutorials/visualisation/bland-altman-plots.html)
+  – how agreement between a device and a reference is examined properly.
+- [CTTIR Courses: Diagnostic testing: Se, Sp, PPV, NPV, LR](https://cttir.github.io/courses/course1_foundations/labs/lab_week2_session3.html)
+  – the accuracy measures behind "missed hypoxaemia".
+- Sjoding MW, et al. Racial bias in pulse oximetry measurement. *New England Journal of Medicine*.
+  2020;383:2477–2478. [doi:10.1056/NEJMc2029240](https://doi.org/10.1056/NEJMc2029240) – the *published* finding
+  behind the direction of the oximeter error.

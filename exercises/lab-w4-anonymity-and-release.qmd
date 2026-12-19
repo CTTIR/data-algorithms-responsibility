@@ -1,0 +1,192 @@
+---
+title: "Lab W4 · Anonymity and release"
+description: "Teaching units 14 and 16: a generalisation ladder towards k-anonymity on a synthetic laboratory table, the records that pay for it, and noisy release of counts with the Laplace mechanism for a large and a small group."
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../r/style.R")
+source("../r/course.R")
+knitr::read_chunk("../r/w4-anonymity-release.R")
+```
+
+::: {.callout-note appearance="simple" icon=false}
+**Workshop:** [W4 · Data protection and governance](../lessons/w4-data-protection-and-governance.qmd) ·
+**Teaching units:** 14 (Part A) and 16 (Part B) · **Data:** synthetic, generated below with fixed seeds
+(1,000 laboratory records) · **Script:** [`r/w4-anonymity-release.R`](../r/w4-anonymity-release.R) (runs on its own
+in a fresh R session) · **Tables:** [`w4-laboratory-records.csv`](../data/w4-laboratory-records.csv),
+[`w4-generalisation-ladder.csv`](../data/w4-generalisation-ladder.csv),
+[`w4-laplace-release.csv`](../data/w4-laplace-release.csv) · **Run time:** under 10 seconds
+:::
+
+In each part of the lab, follow the same five steps. State the decision, examine the data, identify the
+assumption and perform the calculation in R. Summarise the result in one sentence for the person who must
+act. All numbers are *synthetic* or teaching *assumptions*; none describes a real hospital, a real register
+or a real data release.
+
+If you are new to R, first read the code and the complete printed output, then answer the questions on paper.
+If you are familiar with R, change the order of the ladder steps, for example by considering region before
+age. Assess whether the final release differs.
+
+```{r w4-packages}
+#| message: false
+```
+
+## Part A · How coarse must the table become? (unit 14) {#part-a}
+
+**Decision.** An external research group asks the fictitious hospital for its laboratory table of one year to
+study whether haemoglobin differs by age and season. The hospital is willing to share a version in which every
+combination of the quasi-identifiers is shared by at least five records (k ≥ 5). Which generalisation is needed,
+which records are lost, and can the question still be answered?
+
+**Look at the data.** 1,000 synthetic records: age in years, sex, two-digit postcode region, admission date in
+2025, and three laboratory values (haemoglobin in g/dL, creatinine in mg/dL, C-reactive protein in mg/L). Most
+patients live in the hospital's four home regions; some come from neighbouring regions, a few from elsewhere.
+
+**Assumption.** Age, sex, postcode region and admission date are treated as **quasi-identifiers**: an attacker
+could know them from other sources, for example a neighbour who knows a person's age, home region and the day of
+admission (*assumption*). The laboratory values are the sensitive content. The threshold k ≥ 5 is a common
+convention, not a legal rule; which threshold a local release policy demands is *open*.
+
+```{r w4-records}
+```
+
+Now climb the ladder. Each step generalises one quasi-identifier and keeps the others; k is the size of the
+smallest group of records that share all quasi-identifier values (the smallest **equivalence class**).
+
+::: {.callout-tip title="Counter-check: predict first"}
+Which single step will reduce the share of unique records the most: date to month, age to 5-year bands, age to
+10-year bands, or postcode region from two digits to one? Write down your guess before running the chunk.
+:::
+
+```{r w4-ladder}
+```
+
+```{r fig-w4-ladder}
+#| fig-cap: "Share of records that are unique (class size 1) and share in classes smaller than 5 after each step of the generalisation ladder; step 6 suppresses the remaining small classes. Synthetic laboratory table, n = 1,000 records; the catchment area and the threshold of 5 are teaching assumptions."
+#| fig-alt: "Line chart over seven steps. Unique records (orange triangles, dashed line) fall from 99.6% in the raw table to 89.1% after the date becomes a month, 60.2% after 5-year age bands, 43.0% after 10-year bands, 7.6% after the postcode is cut to one digit, 5.4% after the date becomes a quarter and 0% after suppression. Records in classes below 5 (blue circles, solid line) stay near 100% for the first three steps, then fall to 94.0%, 28.2%, 7.2% and 0%."
+```
+
+The largest single drop comes from cutting the postcode region to one digit: unique records fall from
+`r dar_percent(ladder$unique[4])` to `r dar_percent(ladder$unique[5])`. Yet k stays at `r ladder$k[6]` through step 5:
+k is a worst-case measure, and a single record that is still alone keeps it at 1. After step 5,
+`r dar_percent(ladder$below_5[6])` of records are still in classes below 5. Generalisation alone does not reach
+k ≥ 5 here; step 6 removes those records from the release (**suppression**).
+
+```{r w4-suppressed}
+```
+
+**Report.** The release reaches k = `r ladder$k[7]` with `r dar_number(ladder$records[7])` of `r dar_number(n)`
+records in `r ladder$classes[7]` classes, at a resolution of 10-year age bands, one-digit region and quarter. The
+price is not spread evenly. Of the patients living elsewhere, `r suppressed_by_residence$suppressed[3]` were
+suppressed; of those from the home regions, `r suppressed_by_residence$suppressed[1]`; of the patients aged 20 to 29,
+`r suppressed_by_age["20-29", "suppressed"]` of `r sum(suppressed_by_age["20-29", ])`.
+The age-and-season question can still be answered with 10-year bands and quarters, but no longer for patients from
+outside the catchment area or by month. A handover sentence for the release decision: *"Our 5-anonymous version
+answers the age-and-season question for residents of the home and neighbouring regions; it contains no patient from
+elsewhere, so any statement about them needs a different route, for example an analysis inside a secure
+environment."*
+
+::: {.callout-warning title="Common mistake"}
+Calling the k ≥ 5 table "anonymous". k-anonymity protects against picking out a single record, not against
+learning an attribute or linking with other tables. The next chunk counts released classes in which every member
+shares the same anaemia status.
+:::
+
+```{r w4-homogeneity}
+```
+
+In `r homogeneity[["all_without_anaemia"]]` of the `r homogeneity[["classes"]]` released classes nobody has anaemia
+(haemoglobin below 12.0 g/dL, a teaching threshold). Anyone who knows that a person is in such a class learns that
+she or he was not anaemic, without ever identifying the record. Whether a table is anonymous in the sense of the
+GDPR depends on all means reasonably likely to be used, including other data the recipient holds; k is one input to
+that judgement, not the judgement itself.
+
+## Part B · Noise on counts, for a large and a small group (unit 16) {#part-b}
+
+**Decision.** Instead of sharing records, the hospital could publish counts, for example the number of patients
+with anaemia per subgroup and quarter, with random noise added so that no single person's presence can be inferred.
+How much accuracy does that cost a group of 1,000 people and a group of 20?
+
+**Look at the data.** No records are needed: the Laplace mechanism adds noise to a true count. A count changes by
+at most 1 when one person is added or removed (sensitivity 1). The noise has scale sensitivity / ε, so its median
+absolute size is scale × ln 2, about 0.69 at ε = 1, **whatever the size of the group**.
+
+**Assumption.** Privacy parameter ε = 1 and ε = 0.5 per release (*assumption*; smaller ε means more noise and more
+protection). Which ε is acceptable is a policy decision for the data holder, *open* in the case. Each setting is
+simulated with 10,000 draws.
+
+```{r w4-laplace}
+```
+
+```{r fig-w4-noise}
+#| fig-cap: "Absolute relative error of a count released with the Laplace mechanism (sensitivity 1) for a true count of 1,000 and of 20, at two values of epsilon; point = median, line up to the 90th percentile; logarithmic scale. 10,000 simulated releases per point; epsilon values are assumptions."
+#| fig-alt: "Point chart on a logarithmic scale. For a true count of 1,000 the median relative error is 0.07% at epsilon 1 (blue circle) and 0.14% at epsilon 0.5 (orange triangle), with 90th percentiles of about 0.23% and 0.46%. For a true count of 20 the medians are 3.44% and 6.93%, with 90th percentiles of about 11% and 23%, roughly fifty times higher."
+```
+
+**Report.** At ε = 1 the released count of 1,000 is off by a median of
+`r dar_percent(release$median_rel_error[1], 2)`, the count of 20 by `r dar_percent(release$median_rel_error[2], 2)`:
+`r sprintf("%.0f", ratio[1])` times as much, because the same absolute noise meets a smaller denominator. At
+ε = 0.5 the figures are `r dar_percent(release$median_rel_error[3], 2)` and
+`r dar_percent(release$median_rel_error[4], 2)`; the small group's count is off by more than 10% in
+`r dar_percent(release$off_by_10pct[4])` of releases. A handover sentence: *"Noisy counts protect every individual
+equally, but they are precise only for large groups; for subgroups of about 20 people we publish the count with its
+uncertainty or pool it with a neighbouring cell."*
+
+The next chunk looks at a small cell, a true count of 3, the kind of number that classic release rules suppress.
+
+```{r w4-small-cells}
+```
+
+At ε = 0.5 the release shows 0 or less in `r dar_percent(small_cell$at_or_below_zero[2])` of draws and lies within
+±1 of the truth in only `r dar_percent(small_cell$within_1[2])`. Rounding negative values up to 0 afterwards is
+allowed (post-processing does not weaken the protection), but it does not make the number more accurate.
+
+::: {.callout-tip title="Counter-check: predict first"}
+Two monthly releases differ by exactly one new patient. With exact counts, the difference reveals whether that
+patient has the attribute. With noise at ε = 1 on each release, how often does an attacker who guesses "has it"
+whenever the difference exceeds 0.5 guess correctly: about 95%, about 75% or about 60%?
+:::
+
+```{r w4-differencing}
+```
+
+With exact counts the attacker is always right; with noisy counts, right in
+`r dar_percent(differencing$attacker_correct[2])` of cases, only modestly better than tossing a coin. The two
+releases together spend ε = 2: privacy loss adds up over releases, so a dashboard that is updated every month needs
+a budget for the whole year, not for one table.
+
+::: {.callout-warning title="Common mistake"}
+Choosing ε by looking at the large groups only. At ε = 1 the count of 1,000 looks exact
+(`r dar_percent(release$median_rel_error[1], 2)` median error), and the count of 20 is the one that becomes unusable.
+Report the error for the smallest group you publish, with its size.
+:::
+
+## Your record for the workshop
+
+1. The ladder table (Part A): k, share unique and share below 5 per step, and the resolution lost at each step.
+2. The suppression table with denominators: who pays for the release, and which question can no longer be
+   answered for them.
+3. One sentence on why the 5-anonymous table is not automatically anonymous (homogeneity count).
+4. The noise table (Part B): median relative error for 1,000 and for 20 at both ε, and your choice of ε with a
+   reason. You will need it for the position card in unit 16 on the
+   [lesson page](../lessons/w4-data-protection-and-governance.qmd#position-card).
+
+Download the tables linked at the top if you want to continue in a spreadsheet. The script writes the same files
+to `output/` (or to the folder in `DAR_OUTPUT`) when you run it on your own.
+
+```{r w4-save}
+#| include: false
+```
+
+## Further reading
+
+- [B23 · Data protection along the entire data flow](https://cttir.github.io/clinical-data-science-in-r/chapters/b23-data-protection.html#sec-b23-core)
+  in *Clinical Data Science in R* – pseudonymisation, anonymisation and the data flow behind Part A.
+- [B26 · Secondary use and responsible open science](https://cttir.github.io/clinical-data-science-in-r/chapters/b26-secondary-use-open-science.html#sec-b26-core)
+  – research use without exporting raw data, the alternative named in the Part A report.
+- [Strategy in R: Monte Carlo Methods for Games](https://cttir.github.io/strategy-in-r/sec-monte-carlo.html)
+  – the simulation logic behind the 10,000 draws in Part B, in another domain.
+- [CTTIR Courses: Import, joins, and missingness with dplyr](https://cttir.github.io/courses/course1_foundations/labs/lab_week1_session4.html)
+  – joins are where linkage, and therefore re-identification, happens.

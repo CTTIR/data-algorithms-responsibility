@@ -1,0 +1,282 @@
+---
+title: "W4 · Data protection and governance"
+description: "Workshop W4, teaching units 13–16: legal basis and data flow for a research use, a generalisation ladder towards k-anonymity in R, technical and organisational measures with testable checks, and noisy release of counts before a company's request for data access."
+---
+
+::: {.callout-note appearance="simple" icon=false}
+**Part II · Applying structures and tools** · **Level:** application · **Teaching units:** 13–16 (4 × 45 min) ·
+**Core reading:** on this page (about 10 minutes) · **Lab:** [Lab W4](../exercises/lab-w4-anonymity-and-release.qmd) ·
+**Legal status:** November 2026
+:::
+
+## Guiding question
+
+**How much resolution does the question need, and how much protection does it cost?**
+
+## Learning objectives
+
+By the end of this workshop you can
+
+1. draw the data flow of a research use of routine data and name, for each station, the purpose, the legal basis
+   under Article 6 and the exception under Article 9 GDPR, the role, the recipient and the deletion point;
+2. distinguish pseudonymisation from anonymisation and measure, for a synthetic table, k and the share of unique
+   records along a generalisation ladder, naming the resolution lost at each step and whose records are suppressed;
+3. propose technical and organisational measures, each with one check that someone can watch;
+4. explain with numbers why noise that protects every individual costs a small group much more accuracy than a
+   large one;
+5. take and defend a position on a company's request for data access, with conditions, what returns to the public,
+   and the residual risk.
+
+## Core reading
+
+### Purpose before data
+
+Data protection law starts with the purpose, not with the data. Personal data are collected for specified purposes
+and not further processed in a way that is incompatible with them; further processing for scientific research is
+not considered incompatible if the safeguards of Article 89(1) are in place (Article 5(1)(b) GDPR). Data must be
+limited to what is necessary for the purpose (data minimisation, Article 5(1)(c)). Two separate checks follow.
+Every processing needs a legal basis under Article 6. Health data are a special category: their processing is
+prohibited unless an exception in Article 9(2) applies, for example explicit consent (a), health care (h), or
+research based on Union or Member State law with safeguards (j). National law fills in the research exception. In
+Germany, for example, § 27 of the Federal Data Protection Act (BDSG) allows research use without consent if it is
+necessary and the research interest significantly outweighs the person's interest, and requires anonymisation as
+soon as the purpose allows; § 6 of the Health Data Use Act (GDNG) lets health institutions further process the care
+data they hold for their own research, pseudonymised, with a concept of rights and roles and deletion after at most
+30 years. Which provision applies in a real project is *open*.
+
+### Pseudonymised is not anonymous
+
+Pseudonymisation replaces identifiers so that data can no longer be attributed to a person without additional
+information that is kept separately and protected (Article 4(5)). Pseudonymised data remain personal data for
+whoever can re-attribute them. Anonymous data fall outside the GDPR, but only if the person is not identifiable by
+any means reasonably likely to be used (Recital 26). In 2025 the Court of Justice held that pseudonymised data need
+not be personal data for a recipient who has no reasonable means of re-identification, while they remain personal
+data for the controller who holds the key (judgment in case C-413/23 P). That is an interpretation of the binding
+text, and its consequences for research data sharing are still being worked out (*open*). The European Data
+Protection Board's guidelines on pseudonymisation (01/2025) and on anonymisation (02/2026) are guidance, not law.
+
+Whether the records in a table are anonymous is also a question for empirical assessment. A systematic
+review of re-identification attacks found that about a quarter of records were re-identified on average,
+although most attacked data had not been de-identified to existing standards (El Emam et al., 2011).
+k-anonymity gives a measurable target: every combination of quasi-identifiers, the attributes an attacker
+could know such as age, sex, region and date, is shared by at least k records (Sweeney, 2002). It is reached
+by generalisation and suppression, and it does not protect an attribute that everyone in a class shares
+(Machanavajjhala et al., 2007).
+
+### Protection by design is a trade-off
+
+Article 25 requires data protection by design and by default; Article 32 requires technical and organisational
+measures appropriate to the risk, including pseudonymisation, encryption and regular testing of their effectiveness.
+Each measure costs something: resolution, time, or the groups that a coarser table no longer shows. In Lab W4,
+reaching k ≥ 5 removes every record of patients who live outside the catchment area. Use, protection and fairness
+pull against each other, so the resolution should be chosen with the question in view: how fine do age, place and
+time have to be for *this* analysis?
+
+### Who holds the data, and who uses them
+
+One alternative to transferring the data is to conduct the analysis where the data are held. Data trustees hold
+keys or link sources without using the data themselves; research data centres provide controlled access; secure
+processing environments let analysts work without downloading records and release only checked results. In
+Germany, for example, a trust centre pseudonymises statutory health insurance data before a research data centre
+makes them available for approved purposes (§§ 303c and 303d of the Fifth Book of the Social Code). The European
+Health Data Space (EHDS) generalises this for secondary use: health data access bodies issue data permits for
+specified purposes, processing takes place in secure processing environments, people may opt out (Article 71), and
+some uses, such as decisions detrimental to the people concerned, are excluded. It applies in general from
+26 March 2027 and to secondary use from 26 March 2029. Whether commercial users should get access, and what should
+flow back, is a question of data solidarity: facilitate uses with public value, prevent and remedy harm, and let
+the public share in the profits made from its data (Prainsack et al., 2022).
+
+### Releasing aggregates
+
+Publishing counts instead of records is not automatically safe. A small cell, say three patients with a rare
+finding in one region and quarter, points towards individuals, and two releases that differ by one person reveal
+that person by subtraction. Classic release rules suppress small cells. Differential privacy is a formal
+alternative (Dwork & Roth, 2014): a release is ε-differentially private if adding or removing any one person changes
+the probability of every possible output by at most a factor of e^ε. For counts, Laplace noise with scale 1/ε
+achieves this. The noise is absolute, so small groups lose more relative accuracy, a limitation a scoping review
+calls problematic for health research (Ficek et al., 2021); and privacy loss adds up over repeated releases.
+
+## Preparation
+
+- **Core reading:** this page (about 10 minutes).
+- **From W3:** your vote on the project "EWS-ED" from the [case sheets](../exercises/casebook-w3-ethics-review.qmd#outline);
+  units 13 and 15 use its data flows.
+- **Case journal:** bring your W3 entry.
+- **Lab:** a laptop with R and `ggplot2`, or the printed lab output for the paper route.
+
+## Teaching units
+
+| Unit | Task | Minutes | Observable evidence |
+|---|---|---:|---|
+| 13 | Legal basis and protection need: complete the data flow map for the research use of the EWS-ED data ([card below](#data-flow-card)). | 45 | A data flow map with at least five stations, each with purpose, legal basis (Article 6 and the Article 9 exception), role, recipient and deletion point; one station marked where the data might stop being personal data for the recipient, with the reason. |
+| 14 | Lab Part A: generalise a synthetic laboratory table towards k-anonymity; record k, the share unique and the resolution lost per step; find whose records are suppressed ([Lab W4, Part A](../exercises/lab-w4-anonymity-and-release.qmd#part-a)). | 45 | A ladder table: share unique from 99.6% to 5.4% before suppression; k = 1 up to step 5 and k = 5 after 72 records are suppressed, among them 62/62 patients from elsewhere. |
+| 15 | Technical and organisational measures: complete the matrix with one testable check per measure ([card below](#tom-card)). | 45 | A matrix with at least six measures, each with protection goal, a check someone can watch, the role that checks and the frequency. |
+| 16 | Lab Part B, then the position card: a company asks for access to the data ([Lab W4, Part B](../exercises/lab-w4-anonymity-and-release.qmd#part-b), [position card](#position-card)). | 45 | The noise table (median relative error 0.07% for a count of 1,000 against 3.44% for a count of 20 at ε = 1) and a written position with at least three testable conditions, the return to the public, the residual risk and who carries it. |
+
+: Teaching units of W4, each 45 minutes, with the evidence each one produces. {#tbl-w4-units}
+
+### Data flow map card (unit 13) {#data-flow-card}
+
+The project "EWS-ED" from W3 uses routine data of the fictitious emergency department to develop the early-warning
+score. Complete one row per station. The first row is filled in as an example; national retention rules are *open*.
+
+| Station | Data at this station | Purpose | Legal basis: Article 6 and Article 9(2) exception | Role | Recipient of the next flow | Deletion point | Protection need |
+|---|---|---|---|---|---|---|---|
+| 1 Emergency department record | Name, date of birth, vital signs incl. pulse oximetry, triage, blood gas, notes | Care | Article 6(1) with Article 9(2)(h) | Hospital as controller | Data integration unit (for consenting patients only) | Statutory retention period for records (*open*) | Very high |
+| 2 Data integration unit: pseudonymisation and key | | | | | | | |
+| 3 Research database: pseudonymised extract | | | | | | | |
+| 4 Analysis environment of the data science team | | | | | | | |
+| 5 Model weights and summary statistics for the software company | | | | | | | |
+| 6 Public release of aggregate counts | | | | | | | |
+
+: Data flow of a research use. Fictitious case; legal bases are to be checked locally. {#tbl-w4-data-flow}
+
+Below the table: mark the station at which the data might stop being personal data *for the recipient*, and give
+the reason (Recital 26; the means reasonably likely to be used; who holds the key).
+
+### Technical and organisational measures card (unit 15) {#tom-card}
+
+A measure counts only with a check that someone can watch. The first two rows are examples.
+
+| Measure | Protection goal | Technical or organisational | One testable check | Who checks | How often |
+|---|---|---|---|---|---|
+| Pseudonymisation key held only by the data integration unit | Confidentiality | Both | A data scientist asks for the identity behind a synthetic test pseudonym; the request is refused and logged | Information security officer | Every quarter |
+| Role-based access to the research database | Confidentiality | Technical | The account of a team member who has left the project tries to log in; access is denied | Data integration unit | At every change of team |
+| Output check before any result leaves the analysis environment (no cell below 5, or noise added) | Confidentiality | Organisational | | | |
+| Logging of queries and exports | Integrity, accountability | Technical | | | |
+| Encryption at rest and in transit | Confidentiality | Technical | | | |
+| Approved-version list with checksums for model weights handed to the company | Integrity | Technical | | | |
+| Restore of the research database from backup | Availability | Technical | | | |
+| Deletion of the extract at the end of the project | Storage limitation | Organisational | | | |
+| Confidentiality undertaking and training for everyone with access | Confidentiality | Organisational | | | |
+
+: Technical and organisational measures (Articles 25 and 32 GDPR) with observable checks. {#tbl-w4-tom}
+
+### Position card (unit 16) {#position-card}
+
+> A company that develops early-warning software asks for access to the pseudonymised research extract of 5,000
+> visits to train a commercial product. It offers a fee and a free licence of the product for the hospital. The
+> broad consent signed by the patients covers medical research "by the hospital and its research partners"; whether
+> a company developing a product counts as such a partner is disputed.
+
+| Entry | Your position |
+|---|---|
+| Decision: grant / grant with conditions / refuse / offer an alternative (analysis in a secure environment, noisy aggregates, synthetic data) | |
+| Legal basis you rely on, and what is *open* | |
+| Conditions (at least three, each testable) | |
+| What returns to patients and the public | |
+| Residual risk, and who carries it | |
+| One number from Lab W4, with its group size | |
+| Responsible role for the decision | |
+
+### Case journal entry (end of unit 16)
+
+Re-assess the index case: *Which quasi-identifiers would make the index patient's record unique in a research
+extract (age 67, darker skin pigmentation, the date of her visit), and who would decide whether a company may train
+on it?* Note one change to your responsibility hypothesis, with its reason.
+
+## Legal status, November 2026
+
+::: {.callout-important appearance="simple" icon=false}
+**Checked against the primary texts in November 2026.** Binding text, case law, guidance and proposals are kept
+apart. National provisions are German examples; which rules and which supervisory authority apply is *open*.
+
+- **GDPR**, Regulation (EU) 2016/679: published 4 May 2016, in force since 24 May 2016, applicable since
+  25 May 2018. Articles 4(5), 5, 6, 9, 25, 32, 35 and 89; Recital 26.
+- **Proposal:** the Commission's Digital Omnibus of 19 November 2025, COM(2025) 837, would amend the GDPR; it is
+  pending; not adopted (status November 2026). The articles above are cited in their current version.
+- **Case law (interpretation):** Court of Justice, judgment of 4 September 2025, EDPS v SRB, C-413/23 P,
+  ECLI:EU:C:2025:645.
+- **Guidance (not binding):** EDPB Guidelines 01/2025 on pseudonymisation (adopted for public consultation in
+  January 2025) and Guidelines 02/2026 on anonymisation (version for public consultation, July 2026).
+- **European Health Data Space**, Regulation (EU) 2025/327: published 5 March 2025, in force since 26 March 2025,
+  generally applicable from 26 March 2027; secondary use (Chapter IV, including the opt-out in Article 71) from
+  26 March 2029, for some data categories later. Not yet applicable to the case.
+- **National examples (Germany):** § 27 BDSG; GDNG of 22 March 2024, in force since 26 March 2024, § 6; §§ 303c and
+  303d of the Fifth Book of the Social Code (trust centre and research data centre for statutory health insurance
+  data).
+:::
+
+## Materials
+
+- [Lab W4 · Anonymity and release](../exercises/lab-w4-anonymity-and-release.qmd) with
+  [`r/w4-anonymity-release.R`](../r/w4-anonymity-release.R).
+- Tables: [synthetic laboratory records](../data/w4-laboratory-records.csv) (1,000 rows, with generalised columns
+  and a suppression flag), [generalisation ladder](../data/w4-generalisation-ladder.csv),
+  [Laplace release](../data/w4-laplace-release.csv).
+- The three cards above (data flow map, measures, position), one printed set per team.
+- Paper version: the cards and the printed lab output.
+
+## Four perspectives in this workshop
+
+- **Ethics.** Protection is paid for unevenly. Generalisation and noise decide which questions can still be answered
+  for small groups, and a commercial request raises the question of what flows back to the people whose data are
+  used.
+- **Regulation.** Only indirectly touched. The EHDS is data law for the health sector, not product law; a model
+  trained on the data may later be a medical device, which is the subject of W9.
+- **Data protection.** Central: purpose limitation, legal basis under Articles 6 and 9, pseudonymisation versus
+  anonymisation, protection by design (Article 25) and measures appropriate to the risk (Article 32).
+- **Security.** Every measure comes with a check that someone can watch: a refused re-identification request, a
+  refused login, a stopped export with a small cell, a successful restore.
+
+## Interplay
+
+Coarsening the *synthetic* laboratory table of Lab W4 to reach k ≥ 5 removed all 62 records of patients living outside the catchment area
+and 12 of the 36 patients aged 20 to 29: protection is paid for by rare groups, whose questions can then no longer
+be answered. Noise does the same in another currency: at ε = 1 a count of 1,000 is off by a median of 0.07%, a count
+of 20 by 3.44%. Choosing a threshold or an ε is therefore also a decision about whose questions remain answerable,
+and it should be made with the people who need the small-group answers at the table, not by the release officer
+alone.
+
+## Transition to W5
+
+W4 decided how much data leaves the secure environment and in which form. [W5](w5-statistics-as-ethical-instrument.qmd)
+asks what an analysis does with them: how many paths it takes before it reports one, and which graph makes the
+finding look larger than it is.
+
+## Further reading
+
+- [B23 · Data protection along the entire data flow](https://cttir.github.io/clinical-data-science-in-r/chapters/b23-data-protection.html#sec-b23-core)
+  in *Clinical Data Science in R* – the data flow, legal bases and the DPIA in more depth.
+- [B26 · Secondary use and responsible open science](https://cttir.github.io/clinical-data-science-in-r/chapters/b26-secondary-use-open-science.html#sec-b26-core)
+  – research without exporting raw data; secure environments and federated analysis.
+- [B24 · Information security and recovery](https://cttir.github.io/clinical-data-science-in-r/chapters/b24-information-security-recovery.html#sec-b24-core)
+  – how to test that a measure works, including restore tests.
+- [CTTIR Courses: Import, joins, and missingness with dplyr](https://cttir.github.io/courses/course1_foundations/labs/lab_week1_session4.html)
+  – joins are where linkage, and therefore re-identification, happens.
+- [Strategy in R: Ethical Frameworks for Strategic AI](https://cttir.github.io/strategy-in-r/sec-ethics-frameworks.html)
+  – frameworks for arguing the position in unit 16.
+
+## Sources
+
+- Regulation (EU) 2016/679 (GDPR): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- European Commission. Proposal for a regulation as regards the simplification of the digital legislative framework
+  (Digital Omnibus), COM(2025) 837 final, 19 November 2025, procedure 2025/0360(COD), which is pending; not adopted
+  (status November 2026).
+- Court of Justice of the European Union. Judgment of 4 September 2025, EDPS v SRB, C-413/23 P,
+  ECLI:EU:C:2025:645. [curia.europa.eu](https://curia.europa.eu/juris/liste.jsf?num=C-413/23)
+- European Data Protection Board. Guidelines 01/2025 on pseudonymisation, version for public consultation.
+  [edpb.europa.eu](https://www.edpb.europa.eu/our-work-tools/documents/public-consultations/2025/guidelines-012025-pseudonymisation_en)
+- European Data Protection Board. Guidelines 02/2026 on anonymisation, version 1.0.
+  [edpb.europa.eu](https://www.edpb.europa.eu/documents/guideline/guidelines-022026-on-anonymisation_en)
+- Federal Data Protection Act (Bundesdatenschutzgesetz, BDSG), German:
+  [gesetze-im-internet.de](https://www.gesetze-im-internet.de/bdsg_2018/), § 27:
+  [gesetze-im-internet.de](https://www.gesetze-im-internet.de/bdsg_2018/__27.html)
+- Health Data Use Act (Gesundheitsdatennutzungsgesetz, GDNG), German:
+  [gesetze-im-internet.de](https://www.gesetze-im-internet.de/gdng/BJNR0660B0024.html), § 6:
+  [gesetze-im-internet.de](https://www.gesetze-im-internet.de/gdng/__6.html)
+- Fifth Book of the Social Code (SGB V), § 303d, research data centre (German):
+  [gesetze-im-internet.de](https://www.gesetze-im-internet.de/sgb_5/__303d.html)
+- Regulation (EU) 2025/327 (European Health Data Space): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2025/327/oj)
+- Sweeney L. k-anonymity: a model for protecting privacy. *International Journal of Uncertainty, Fuzziness and
+  Knowledge-Based Systems*. 2002;10:557–570. [doi:10.1142/S0218488502001648](https://doi.org/10.1142/S0218488502001648)
+- Machanavajjhala A, et al. ℓ-diversity: privacy beyond k-anonymity. *ACM Transactions on Knowledge Discovery from
+  Data*. 2007;1:3. [doi:10.1145/1217299.1217302](https://doi.org/10.1145/1217299.1217302)
+- El Emam K, et al. A systematic review of re-identification attacks on health data. *PLoS ONE*. 2011;6:e28071.
+  [doi:10.1371/journal.pone.0028071](https://doi.org/10.1371/journal.pone.0028071)
+- Dwork C, Roth A. The algorithmic foundations of differential privacy. *Foundations and Trends in Theoretical
+  Computer Science*. 2014;9(3–4). [doi:10.1561/0400000042](https://doi.org/10.1561/0400000042)
+- Ficek J, et al. Differential privacy in health research: a scoping review. *Journal of the American Medical
+  Informatics Association*. 2021;28:2269–2276. [doi:10.1093/jamia/ocab135](https://doi.org/10.1093/jamia/ocab135)
+- Prainsack B, et al. Data solidarity: a blueprint for governing health futures. *The Lancet Digital Health*.
+  2022;4:e773–e774. [doi:10.1016/S2589-7500(22)00189-3](https://doi.org/10.1016/S2589-7500%2822%2900189-3)

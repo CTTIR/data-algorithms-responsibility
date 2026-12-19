@@ -1,0 +1,233 @@
+---
+title: "W7 · Big data and secondary use"
+description: "Workshop W7, teaching units 25–28: routine data read as process data, a summary per measurement against a summary per patient, a model that learns the order instead of the illness, uniqueness of quasi-identifiers, and stations on synthetic data, data trustees and the ethical evaluation of a big-data scenario."
+---
+
+::: {.callout-note appearance="simple" icon=false}
+**Part III · Examining data and learning systems** · **Level:** advanced · **Teaching units:** 25–28 (4 × 45 min) ·
+**Core reading:** on this page (about 10 minutes) · **Lab:** [Lab W7](../exercises/lab-w7-process-data-and-uniqueness.qmd) ·
+**Legal status:** November 2026
+:::
+
+## Guiding question
+
+**Does this variable measure the patient or the behaviour of the hospital, and how few features make a person
+unique?**
+
+## Learning objectives
+
+By the end of this workshop you can
+
+1. name, for an excerpt of a routine-data record, at least three process artefacts (timing, frequency, missing
+   values, defaults, labels set by care decisions) and state the effect each could have on a model;
+2. compute a summary per measurement and per patient, say which question each one answers and explain why an
+   interval that counts repeated measurements as independent is too narrow;
+3. show with a predict-first counter-check that a feature records clinician behaviour rather than illness, and name
+   the shortcut;
+4. compute the share of unique records for growing sets of quasi-identifiers, check the rarest group separately and
+   propose a protection step with its cost in resolution;
+5. evaluate a proposal for secondary use or for a synthetic copy with a recommendation, a condition and the residual
+   risk, naming who carries that risk.
+
+## Core reading
+
+**Routine data are records of care.** A hospital record is written to treat patients, bill for the treatment and
+document it, not to answer research questions. Each entry exists because someone decided to measure, order, type or
+code something at a particular time. Agniel et al. (2018) examined 272 common laboratory tests in the records of
+669,452 patients of two hospitals. The mere presence of an order, regardless of its result, was associated with
+three-year survival for 233 of the 272 tests, and the timing of the orders predicted survival better than the test
+results for 118 of 174 tests. The record therefore describes two things at once: the patient's state and the
+behaviour of the people and systems around the patient. In the course's index case the same is true. The arterial
+blood gas that showed 86% exists because someone ordered it three hours after arrival, and the training label of the
+early-warning score, transfer to intensive care, depends on the triage the patient received as well as on her
+illness.
+
+**Frequency, missing values and the unit of analysis.** Patients who are more ill are measured more often. A summary
+over all measurements therefore gives them more weight than a summary over patients, and an interval that treats
+every measurement as an independent observation is too narrow: the repeated values of one person are
+pseudoreplicates, not new people. Missing values follow the same logic. A value that was never ordered is not
+missing at random; its absence tells the model that nobody was worried. Which unit is right depends on the question:
+the laboratory's workload is a question about measurements, the typical patient a question about persons.
+
+**Shortcut learning.** Geirhos et al. (2020) describe shortcuts as decision rules that perform well on standard
+benchmarks but fail to transfer to more challenging conditions. In routine data the most convenient shortcuts are
+process features: whether a test was ordered, which ward or device produced an entry, how often a patient was seen.
+A model that uses them can look excellent on retrospective data and still predict nothing that the clinicians did not
+already know. The test is a counter-check: what would the model do if the ordering practice, the device or the
+documentation rule changed tomorrow?
+
+**How few features make a person unique.** Removing names does not make data anonymous. Using census data, Sweeney
+(2000) estimated that 87% of the population of the United States was likely to be unique on five-digit postcode, sex
+and date of birth alone. Rocher et al. (2019) estimated with a generative model that 99.98% of Americans would be
+correctly re-identified in any data set using 15 demographic attributes, even when only a sample is released.
+Images carry their own identifiers: face-recognition software matched faces reconstructed from cranial MRI scans to
+photographs of 70 of 84 volunteers (83%) as the most likely match (Schwarz et al., 2019). The evidence on actual
+attacks is more mixed: a systematic review found high re-identification rates mostly in small studies on data that
+had not been de-identified according to existing standards (El Emam et al., 2011). Rare people are exposed first:
+the oldest patients, people with a rare diagnosis, residents of a small area. A release that is safe for the average
+record can still single out most members of a small group.
+
+**Synthetic data and the ethics of big data.** Synthetic copies are often offered as a way out: data that look real
+but belong to nobody. Stadler et al. (2022) showed that synthetic data either do not protect against inference
+attacks or lose much of their utility, that outliers remain most exposed, and that the trade-off between the two
+cannot be predicted in advance for a given data set and generator. Mittelstadt and Floridi (2016) name five areas of
+concern for big data in biomedicine: informed consent, privacy (including anonymisation and data protection),
+ownership, epistemology and objectivity, and the "big data divides" between those who have the resources to analyse
+large data sets and those who do not. For this workshop they become five questions to a proposal for secondary use:
+who agreed, who can be identified, who controls and benefits, what the data really measure, and who is left out of
+the analysis or of its benefits.
+
+The analysis in this workshop concerns the data and the model. The question of whether a region should fund
+additional intensive care beds concerns general resource allocation and falls outside its scope.
+
+## Preparation
+
+- **Core reading** on this page (about 10 minutes).
+- **Bring** the case journal; the record excerpt below is the starting point of unit 25.
+- **Revisit** [Lab W4, Part A](../exercises/lab-w4-anonymity-and-release.qmd#part-a) (k-anonymity) before unit 27.
+- **Station choice for unit 28:** half of the groups take Station 1 (synthetic copy), the other half Station 2
+  (data trustee or common good). All groups finish with the evaluation card.
+
+## Teaching units
+
+| Unit | Task | Minutes | Observable evidence |
+|---|---|---:|---|
+| 25 | Read the record excerpt of the index patient as process data: for each entry ask who generated it, when, why, and what a model would learn from it ([record excerpt](#record-excerpt)). | 45 | Three process artefacts, each with its possible effect on a model (as feature, as label or as missing value). |
+| 26 | Lactate per measurement and per patient; a deterioration model that uses only "lactate ordered within 2 hours" ([Lab W7, Part A](../exercises/lab-w7-process-data-and-uniqueness.qmd#part-a) and [Part B](../exercises/lab-w7-process-data-and-uniqueness.qmd#part-b)). | 45 | Two analyses with different conclusions (mean 1.81 vs 1.48 mmol/L; order-only AUC 0.716, which falls to 0.500 after a protocol change) and the named shortcut. *Synthetic.* |
+| 27 | Uniqueness for growing sets of quasi-identifiers in a register of 10,000 admissions; protection for the oldest patients ([Part C](../exercises/lab-w7-process-data-and-uniqueness.qmd#part-c)). | 45 | Shares unique of 0.04%, 67.1% and 99.9%; 74 of 76 patients aged 95 or older unique with birth year, sex and postcode area; a protection measure with its loss of resolution. *Synthetic.* |
+| 28 | Stations: synthetic copy ([Part D](../exercises/lab-w7-process-data-and-uniqueness.qmd#part-d)) or data trustee and common good; then all groups evaluate a big-data scenario ([station cards](#stations)). | 45 | An evaluation with recommendation, condition and residual risk, naming who carries the residual risk. |
+
+: Teaching units of W7. {#tbl-w7-units}
+
+### Record excerpt for the room (unit 25) {#record-excerpt}
+
+Read each line twice. First consider what it records about the patient, then which decision by a person or
+system it reflects. Identify at least three entries for which the presence of a record, its timing or its
+value depends on the department rather than on the patient.
+
+| Time | Entry in the record | Recorded by | Question to ask |
+|---|---|---|---|
+| 14:02 | Arrival registered; complaint "shortness of breath" | Reception | When does a patient "arrive" in the data? |
+| 14:09 | SpO2 94% (value transferred from the device) | Pulse oximeter, triage nurse | One reading or the best of several? Which device? |
+| 14:09 | Respiratory rate 22/min, heart rate 104/min (typed in) | Triage nurse | Counted or estimated? Rounded? Typed later? |
+| 14:10 | Early-warning score 0.168, triage "low" | Software | The score inherits every choice made at 14:09. |
+| 14:10–16:55 | No further vital signs | — | Missing because stable, or because the department was full? |
+| 17:05 | Arterial blood gas ordered | Physician | The order reflects a suspicion. |
+| 17:12 | SaO2 86% | Blood gas analyser | The reference value exists because someone ordered it. |
+| 18:40 | Request for an intensive care bed | Physician, bed management | The training label "ICU transfer" records a request and a free bed, not only illness. |
+
+: Record excerpt of the index patient. The times and the entries at 17:05 (blood gas ordered) and 18:40 (request for an intensive care bed) are an *assumption* for this exercise; the values, including SaO2 86%, follow the index case. {#tbl-w7-record}
+
+### Station cards (unit 28) {#stations}
+
+**Station 1 · A synthetic copy.** Work through [Lab W7, Part D](../exercises/lab-w7-process-data-and-uniqueness.qmd#part-d).
+Decide which copy, if any, you would give to an external team, and under which condition. *Evidence:* the utility
+and risk table with your choice of bandwidth and the role that signs the release.
+
+**Station 2 · Data trustee or common good.** Several fictitious emergency departments want to pool five years of
+routine data to retrain the early-warning score. Three options are on the table: (1) a central pool held by the data
+science team of one hospital; (2) a data trustee or research data centre in which the data stay and only approved
+analyses and aggregates leave (see [W4](w4-data-protection-and-governance.qmd)); (3) a synthetic copy released
+openly as a common good for research. For each option name who controls access, who benefits, who is missing from
+the data, what returns to the patients and departments, and what risk remains. *Evidence:* a ranked choice with one
+reason against each option you did not choose.
+
+### Evaluation card for a big-data scenario (all groups, last 15 minutes)
+
+| Question | Your entry |
+|---|---|
+| Purpose and benefit: what should improve, and for whom? | |
+| What does the label really measure (illness, care process or both)? | |
+| Which process artefacts could the model learn (orders, timing, frequency, missing values)? | |
+| Who is rare or missing in the data, and what does that mean for them? | |
+| Re-identification route: which features, which second source? | |
+| Consent, ownership and control (Mittelstadt and Floridi, 2016) | |
+| **Recommendation** | |
+| **Condition** under which you would agree | |
+| **Residual risk**, and who carries it | |
+
+: Evaluation card for unit 28. The scenario is the data pool of Station 2. {#tbl-w7-evaluation}
+
+## Materials
+
+- [Lab W7 · Process data, shortcuts and uniqueness](../exercises/lab-w7-process-data-and-uniqueness.qmd) with
+  [`r/w7-process-data-uniqueness.R`](../r/w7-process-data-uniqueness.R).
+- Tables: [lactate measurements](../data/w7-lactate-measurements.csv) (one row per value),
+  [patients](../data/w7-patients.csv) (500 rows), [admissions register](../data/w7-register.csv) (10,000 rows),
+  [uniqueness](../data/w7-uniqueness.csv), [synthetic copies](../data/w7-synthetic-copies.csv). All *synthetic*.
+- Record excerpt, station cards and evaluation card on this page.
+- Paper version: the record excerpt, the cards and the printed lab output.
+
+## Four perspectives in this workshop
+
+- **Ethics.** The frequency of measurement and the training label encode care decisions. A model trained on them can
+  turn unequal attention into unequal prediction, and the re-identification risk of a release falls almost entirely
+  on the rarest people in it.
+- **Regulation.** Touched indirectly. If a model trained on routine data becomes part of a medical device, its
+  training data and their limitations belong in the technical documentation. The data governance requirements of the
+  AI Act for high-risk systems (Article 10: relevant, sufficiently representative data, examination of possible
+  biases) apply to AI in products under Annex I, such as medical devices, from 2 August 2028 after the amendment by
+  Regulation (EU) 2026/1744; details follow in W9.
+- **Data protection.** The GDPR does not apply to anonymous information, and whether data are anonymous depends on
+  all the means reasonably likely to be used to identify a person (Recital 26); a release from which most of the
+  oldest patients can be singled out is not anonymous. Research use of health data needs a legal basis and an
+  exception under Article 9, with safeguards under Article 89. The European Health Data Space, Regulation (EU)
+  2025/327, was published and entered into force in March 2025; it applies from 26 March 2027 in general and its
+  chapter on secondary use from 26 March 2029, with staggered exceptions. Which national research provisions apply
+  is *open*.
+- **Security.** A released extract cannot be recalled. Linkage with a second source is the typical attack, and a
+  synthetic copy or an aggregate can still leak; a protected environment replaces the file with controlled access,
+  logged queries and checked outputs.
+
+## Interplay
+
+Ordering lactate only on suspicion is good clinical practice and saves laboratory work; in the data it turns the
+clinician's attention into a feature, and a model trained on it shifts the risk onto the patients nobody suspected,
+the very patients it was meant to protect. Releasing the exact year of birth and postcode area serves the analyst's
+question at little cost to most people and shifts almost all of the re-identification risk onto the rare, here the
+oldest patients. A synthetic copy moves the burden from the data holder's access control to an untested claim of
+privacy, which the patients in the source table carry.
+
+## Transition to W8
+
+W7 asked what routine data record. W8 asks what a model trained on them actually predicts: which target it learns,
+which kind of equal treatment it can offer to different groups, and what happens when people rely on it.
+
+## Further reading
+
+- [Clinical Data Science in R: B03 · How data arise](https://cttir.github.io/clinical-data-science-in-r/chapters/b03-how-data-arise.html#sec-b03-core)
+  – routine data as the result of care processes.
+- [Clinical Data Science in R: B26 · Secondary use and responsible open science](https://cttir.github.io/clinical-data-science-in-r/chapters/b26-secondary-use-open-science.html#sec-b26-core)
+  – research use without exporting raw data.
+- [Clinical Data Science in R: B23 · Data protection along the entire data flow](https://cttir.github.io/clinical-data-science-in-r/chapters/b23-data-protection.html#sec-b23-core)
+  – legal bases, pseudonymisation and anonymisation in one data flow.
+- [CTTIR Courses: MCAR, MAR, MNAR](https://cttir.github.io/courses/course3_design_causal/labs/lab_week2_session1.html)
+  – missing values that carry information.
+- [CTTIR Courses: Linear mixed models with lme4](https://cttir.github.io/courses/course3_design_causal/labs/lab_week2_session3.html)
+  and [Methods in R: random slopes](https://cttir.github.io/methods-in-r/sec-ch-07-regression.html#sec-chapters-07-regression-random-slopes)
+  – models for repeated measurements of the same person.
+- [CTTIR Tutorials: Population vs. Sample](https://cttir.github.io/tutorials/tutorials/statistical-foundations/population-vs-sample.html)
+  – who is in the data, and who the result is about.
+
+## Sources
+
+- Agniel D, Kohane IS, Weber GM. Biases in electronic health record data due to processes within the healthcare
+  system: retrospective observational study. *BMJ*. 2018;361:k1479. [doi:10.1136/bmj.k1479](https://doi.org/10.1136/bmj.k1479)
+- Geirhos R, et al. Shortcut learning in deep neural networks. *Nature Machine Intelligence*. 2020;2:665–673.
+  [doi:10.1038/s42256-020-00257-z](https://doi.org/10.1038/s42256-020-00257-z)
+- Sweeney L. Simple demographics often identify people uniquely. Data Privacy Working Paper 3. Carnegie Mellon
+  University; 2000. [doi:10.1184/r1/6625769.v1](https://doi.org/10.1184/r1/6625769.v1)
+- Rocher L, Hendrickx JM, de Montjoye YA. Estimating the success of re-identifications in incomplete datasets using
+  generative models. *Nature Communications*. 2019;10:3069. [doi:10.1038/s41467-019-10933-3](https://doi.org/10.1038/s41467-019-10933-3)
+- Schwarz CG, et al. Identification of anonymous MRI research participants with face-recognition software.
+  *New England Journal of Medicine*. 2019;381:1684–1686. [doi:10.1056/NEJMc1908881](https://doi.org/10.1056/NEJMc1908881)
+- El Emam K, Jonker E, Arbuckle L, Malin B. A systematic review of re-identification attacks on health data.
+  *PLoS ONE*. 2011;6:e28071. [doi:10.1371/journal.pone.0028071](https://doi.org/10.1371/journal.pone.0028071)
+- Stadler T, Oprisanu B, Troncoso C. Synthetic data – anonymisation groundhog day. *31st USENIX Security
+  Symposium*. 2022:1451–1468. [doi:10.48550/arXiv.2011.07018](https://doi.org/10.48550/arXiv.2011.07018) (preprint version)
+- Mittelstadt BD, Floridi L. The ethics of big data: current and foreseeable issues in biomedical contexts.
+  *Science and Engineering Ethics*. 2016;22:303–341. [doi:10.1007/s11948-015-9652-2](https://doi.org/10.1007/s11948-015-9652-2)
+- Regulation (EU) 2016/679 (GDPR): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- Regulation (EU) 2025/327 (European Health Data Space): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2025/327/oj)
+- Regulation (EU) 2024/1689 (AI Act): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj);
+  Regulation (EU) 2026/1744 amending it: [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)

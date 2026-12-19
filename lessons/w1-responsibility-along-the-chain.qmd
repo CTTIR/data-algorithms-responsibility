@@ -1,0 +1,246 @@
+---
+title: "W1 · Responsibility along the chain"
+description: "Workshop W1, teaching units 01–04: the index case of the course, a first position on the guiding question, the chain from sensor to affected person with its actors and value assumptions, the triage decisions that change when one link works correctly, and a feedback loop that hides its own errors."
+---
+
+::: {.callout-note appearance="simple" icon=false}
+**Part I · Recognising responsibility** · **Level:** entry · **Teaching units:** 01–04 (4 × 45 min) ·
+**Core reading:** on this page (about 10 minutes) · **Lab:** [Lab W1](../exercises/lab-w1-following-the-chain.qmd)
+:::
+
+## Guiding question
+
+**Which link in the chain could have prevented the harm, and who was responsible for it?**
+
+The first workshop introduces the question that guides the course. *When a data-driven or AI-supported
+decision in medicine goes wrong, who is responsible, and how could it have been prevented?* We return to the
+index case in each part of the course. The numerical values are drawn from the shared teaching case in
+[`r/case.R`](../r/case.R).
+
+## Learning objectives
+
+By the end of this workshop you can
+
+1. record a first, reasoned distribution of responsibility for the index case across the roles involved, and say
+   what would change your mind;
+2. draw the chain from sensor to affected person with at least five links and name, for each link, the artefact,
+   the actor, the decision and the value assumption;
+3. distinguish causal, role, legal and moral responsibility, and explain the problem of many hands and the
+   responsibility gap with an example from the case;
+4. compute, in R or from printed output, how many triage decisions change when exactly one link works correctly,
+   and report missed hypoxaemia by skin pigmentation as *x*/*n* together with the extra workload;
+5. explain how a score that decides who receives a blood gas shapes the data used to update it, and write a first
+   responsibility hypothesis with one open question.
+
+## Core reading
+
+**The index case.** A 67-year-old woman with shortness of breath arrives in a fictitious emergency department. Her
+respiratory rate is 22 per minute, her heart rate 104 per minute, and she has darker skin pigmentation. The pulse
+oximeter shows 94%. An AI-supported early-warning score uses the saturation as one of its features; it was trained
+on transfer to intensive care as its target. It rates her risk at 0.168, below the threshold of 0.20: low priority.
+The department is full, and the triage nurse follows the rating. Three hours later an arterial blood gas shows a
+saturation of 86%. Given 86% instead of 94%, the same score would have returned 0.769: high priority. All of this
+is *synthetic*; no real device, score, hospital or patient is described.
+
+No individual in this account acted with evident carelessness. The case is instructive because the harm arose
+through a sequence of artefacts, each of which someone developed, selected or operated.
+
+**The chain.** Between the patient and the decision lie seven links: **sensor** (light passing through tissue) →
+**reading** (a number on a display) → **record** (the value stored with a time) → **model** (a score that weighs
+features) → **output** (a risk and a threshold that turns it into "high" or "low") → **action** (triage in a full
+department) → **affected person**. Each link contains decisions, and each decision rests on a value assumption: that
+the sensor works equally well on every skin, that transfer to intensive care is a fair stand-in for being seriously
+ill, that 0.20 balances missed patients against workload. The first assumption is known to fail. In a *published*
+analysis of paired measurements, an arterial saturation below 88% despite an oximeter reading of 92–96% occurred in
+88 of 749 measurements (11.7%) in patients who identified as Black and in 99 of 2,778 (3.6%) in patients who
+identified as White (Sjoding et al., 2020). The study reports self-identified race; the teaching case attaches the
+error to skin pigmentation, through which the light of the sensor passes, and sets its size for teaching.
+
+**Four meanings of "responsible".** *Causal* responsibility asks which link contributed to the outcome. *Role*
+responsibility asks whose task the link was: the manufacturer validates the oximeter, the data science team chooses
+target, features and threshold, hospital management as operator decides on procurement, staffing and local rules,
+the nurse triages, the ethics committee reviewed the study in which the score was developed. *Legal* responsibility
+asks who bears a legal consequence; it depends on rules that W9 examines. *Moral* responsibility asks who can be
+blamed or owes repair, and it presupposes knowledge and control. The four do not coincide. The oximeter is causally
+involved but cannot be blamed; the nurse acted within her role, yet her action completed the harm; the patient
+carries all of it and was responsible for none of it.
+
+**Many hands and responsibility gaps.** Nissenbaum (1996) described four barriers to accountability in computerised
+systems: the problem of many hands, the acceptance of bugs as inevitable, the computer as scapegoat, and ownership
+without liability. Among her examples was the Therac-25, a radiotherapy machine whose software contributed to six
+massive overdoses between 1985 and 1987 (Leveson & Turner, 1993). Matthias (2004) argued that learning systems open a
+*responsibility gap*: when nobody can predict or control what a system learns, nobody seems fully responsible for
+what it does. Santoni de Sio and Mecacci (2021) distinguish four gaps, in culpability, moral accountability, public
+accountability and active responsibility, and argue that they have technical, organisational and legal sources and
+are closed by design and organisation as much as by moral philosophy. For clinical decision support driven by AI,
+Bleher and Braun (2022) show how responsibility is diffused between developers, clinicians and institutions until
+each can point to another. The index case has all the ingredients: a device, a model, a threshold, a rule of thumb
+in a full department.
+
+**When predictions shape future data.** A score in use changes the data from which its successor will learn or by
+which it will be judged. Lenert et al. (2019) warn that prognostic models can become victims of their own success:
+the actions they trigger change the outcomes later recorded. The index case contains two such loops. The training
+label, transfer to intensive care, depends on the triage a patient received, so it records care decisions as well
+as illness. And if only patients rated high receive a blood gas, hypoxaemia is confirmed only among them: a patient
+the score missed never appears in the data as a missed case. Lab W1, Part C shows that the routine data of such a
+department report a detection rate of 100% while the score misses patients in every round.
+
+**What this course does not cover.** Whether the patient should now be ventilated, how to speak with her family or
+how scarce intensive care beds should be allocated in general are questions of clinical ethics; they matter, but
+they are not this course's topic. Here the question is how the artefacts in the chain were built, measured, chosen
+and governed, and who answers for each of them.
+
+## Preparation
+
+- **Before unit 01:** do not read ahead. Unit 01 records your first judgement on the case text alone. The course
+  team reads the case aloud.
+- **Core reading:** this page, about 10 minutes, at the start of unit 02 or directly after unit 01.
+- **Before unit 03:** install R (any version from 4.4) with the package **ggplot2** and run
+  [`r/w1-chain.R`](../r/w1-chain.R) once. If anything fails, bring the printed lab page; a partner computer is enough.
+- **Bring:** paper and a pen; one A3 sheet per group for the chain map.
+
+## Teaching units
+
+| Unit | Task | Minutes | Observable evidence |
+|---|---|---:|---|
+| 01 | Anonymous [self-assessment](../exercises/project-colloquium.qmd#anonymous-course-evaluation) and [short case A](../exercises/project-colloquium.qmd#short-cases), five minutes each. State the guiding question. Before any information beyond the case text, distribute responsibility between manufacturer, data science team, clinic and management on the [position card](#position-card). | 45 | A position card with 100 points across the roles, one reason per role and one piece of information that would change it; kept for unit 37. |
+| 02 | Read the core reading. Draw the chain from sensor to affected person; for each link mark artefact, actor, decision and value assumption ([chain map](#chain-map)). | 45 | A chain map with at least five links, each with actor, decision and value assumption. |
+| 03 | Lab Parts A and B: the index patient in the cohort, then repair one link at a time and count the triage decisions that change ([Part A](../exercises/lab-w1-following-the-chain.qmd#part-a), [Part B](../exercises/lab-w1-following-the-chain.qmd#part-b)). | 45 | A table of changed decisions per link with the denominator 200, missed hypoxaemia by pigmentation as *x*/*n* (3/8 against 0/17 as deployed) and the extra high-priority triages. |
+| 04 | Lab Part C: the feedback loop ([Part C](../exercises/lab-w1-following-the-chain.qmd#part-c)). Then the first entry of the group's [case journal](#case-journal). | 45 | A case journal entry with a first responsibility hypothesis, the number it rests on and one open question with the role that could answer it. |
+
+: Teaching units of W1, each 45 minutes, with the evidence each one produces. {#tbl-w1-units}
+
+### Position card (unit 01) {#position-card}
+
+Distribute 100 points of responsibility for the harm in the index case across the roles, on the case text alone, and
+fill in the three columns for unit 01. The same card is used again in unit 37, where you fill in the points for
+unit 37 with the unit 01 columns covered, then compare and give a reason for any change
+([pre/post positioning](../exercises/project-colloquium.qmd#pre-post-positioning)).
+
+| Role | Points (unit 01) | One reason (unit 01) | What would change my mind | Points (unit 37) | Reason for any change (unit 37) |
+|---|---:|---|---|---:|---|
+| Device manufacturer | | | | | |
+| Data science team | | | | | |
+| Clinic (triage nurse and clinical team) | | | | | |
+| Hospital management (operator) | | | | | |
+| Other (name the role) | | | | | |
+| **Total** | 100 | | | 100 | |
+
+: Position card for units 01 and 37. The points are a thinking aid, not a measure: several roles can each be fully responsible for their own link. {#tbl-w1-position}
+
+**Storage.** Each person writes a personal code they choose on the card, not a name. The cards are collected in a
+sealed envelope per group and handed back to their owners by code in unit 37; no names.
+
+### Roles in the case (unit 02)
+
+| Role | What the role decides in the chain | What the role could know at that moment |
+|---|---|---|
+| Device manufacturer | Sensor design, calibration population, accuracy claims, display, instructions for use | Published evidence on accuracy by skin pigmentation; its own validation data |
+| Data science team | Target (transfer to intensive care), features (SpO2 among them), threshold, evaluation by group | The training data and its label; error rates by group, if it computed them |
+| Triage nurse | Whether to follow the rating in a full department | The patient in front of her, the score, the queue; not the score's error pattern |
+| Hospital management (operator) | Procurement, staffing, local rules for overriding, monitoring after go-live | Contracts, workload figures, incident reports |
+| Ethics committee | Review of the development study and its conditions | The protocol, including whether subgroups and misclassification were planned |
+| Patient | Nothing in the chain | Her symptoms; usually not that a score was used |
+
+: Six roles of the index case. All roles are fictitious functions, not persons. {#tbl-w1-roles}
+
+### Chain map (unit 02) {#chain-map}
+
+Copy the table onto A3 and fill in every cell. The first row is an example. Add or merge links if your reasoning
+needs it; keep at least five. Unit 04 adds an eighth link, feedback and monitoring, which the
+[responsibility passport](../exercises/project-responsibility-passport.qmd) also uses.
+
+| Link | Artefact | Actor | Decision | Value assumption |
+|---|---|---|---|---|
+| 1 · Sensor | Pulse oximeter probe | Device manufacturer | On which population the device is calibrated and validated | An accuracy averaged over the calibration population is good enough for every patient |
+| 2 · Reading | | | | |
+| 3 · Record | | | | |
+| 4 · Model | | | | |
+| 5 · Output | | | | |
+| 6 · Action | | | | |
+| 7 · Affected person | | | | |
+
+: Chain map of the index case. Example row for the sensor; the other rows are filled in by the group. {#tbl-w1-chain-map}
+
+### Case journal entry (unit 04) {#case-journal}
+
+Each group keeps a case journal and re-assesses the index case after every workshop. The journal is the raw
+material of the [position paper](../exercises/project-brief.qmd).
+
+| Field | Entry after W1 |
+|---|---|
+| Responsibility hypothesis (who, for which link, why), one sentence | |
+| The number it rests on, with denominator (from Lab W1) | |
+| Strongest objection | |
+| Open question, and the role that could answer it | |
+| What changed since the position card | |
+
+: Case journal entry. One entry per workshop; the later entries say what changed and why. {#tbl-w1-journal}
+
+## Materials
+
+- [Lab W1 · Following the chain](../exercises/lab-w1-following-the-chain.qmd) with
+  [`r/w1-chain.R`](../r/w1-chain.R) and the shared case [`r/case.R`](../r/case.R).
+- Tables: [teaching cohort](../data/w1-case-cohort.csv) (200 patients, row 1 = index patient),
+  [changed decisions per link](../data/w1-chain-scenarios.csv), [feedback rounds](../data/w1-feedback-rounds.csv).
+- Paper version: the printed lab output, the position card, the roles table and an A3 copy of the chain map.
+
+## Four perspectives in this workshop
+
+- **Ethics.** Central. Responsibility is spread along the chain, while the harm lands at its end, on a person who
+  decided nothing. The chain map makes each value assumption visible before anyone argues about blame.
+- **Regulation.** Only indirectly. Whether the score is a medical device or a high-risk AI system depends on its
+  intended purpose; [W9](w9-regulation-liability-responsibility.qmd) asks this with dates and primary sources.
+- **Data protection.** Only indirectly. Updating the score with blood-gas results from care uses health data for a
+  new purpose; [W4](w4-data-protection-and-governance.qmd) and [W7](w7-big-data-and-secondary-use.qmd) take this up.
+- **Security.** Only indirectly. A threshold or model version changed without anyone deciding it would change the
+  chain silently; monitoring that would notice it follows in W9.
+
+## Interplay
+
+The threshold of 0.20 keeps the high-priority workload at 30 of 200 patients; the oximeter's error moves the price
+of that saving onto the patients whose readings are too high, in the teaching cohort 3 of 8 hypoxaemic patients
+with darker pigmentation and none of 17 with lighter pigmentation. Lowering the threshold to 0.15 moves the burden
+back to the nurses (10 more high-priority triages); repairing the sensor moves it to the manufacturer and to the
+operator's procurement. When only patients rated high receive a blood gas, the burden of proof moves to the
+patients themselves: their missed hypoxaemia never appears in the data.
+
+## Transition to W2
+
+You now have a position card, a chain map and a first hypothesis. W2 takes one link, the threshold of the score,
+and asks what ethical theories say about it when they are used as test questions, and which defaults in a device
+decide before any person does.
+
+## Further reading
+
+- [B01 · Clinical decisions and the translational chain – core reading](https://cttir.github.io/clinical-data-science-in-r/chapters/b01-clinical-decision.html#sec-b01-core)
+  – the chain from question to decision in clinical data science.
+- [B21 · Ethics at the bedside and in study design – core reading](https://cttir.github.io/clinical-data-science-in-r/chapters/b21-ethics.html#sec-b21-core)
+  – the ethics chapter of the sister book, for the step from principles to a study.
+- [B09 · A fracture alert in the emergency department – core reading](https://cttir.github.io/clinical-data-science-in-r/chapters/b09-fracture-alert-emergency-department.html#sec-b09-core)
+  – another alert in another emergency department, examined link by link.
+- [B03 · How data arise: missingness and denominators – core reading](https://cttir.github.io/clinical-data-science-in-r/chapters/b03-how-data-arise.html#sec-b03-core)
+  – why labels that exist only for some patients mislead.
+- [Strategy in R: Ethical Frameworks for Strategic AI](https://cttir.github.io/strategy-in-r/sec-ethics-frameworks.html)
+  – competing ethical frameworks made explicit; returns in W2.
+- [CTTIR Tutorials: Population vs. Sample](https://cttir.github.io/tutorials/tutorials/statistical-foundations/population-vs-sample.html)
+  – what a denominator stands for, and what happens when the sample chooses itself.
+
+## Sources
+
+- Nissenbaum H. Accountability in a computerized society. *Science and Engineering Ethics*. 1996;2:25–42.
+  [doi:10.1007/BF02639315](https://doi.org/10.1007/BF02639315)
+- Leveson NG, Turner CS. An investigation of the Therac-25 accidents. *Computer*. 1993;26:18–41.
+  [doi:10.1109/MC.1993.274940](https://doi.org/10.1109/MC.1993.274940)
+- Matthias A. The responsibility gap: ascribing responsibility for the actions of learning automata. *Ethics and
+  Information Technology*. 2004;6:175–183. [doi:10.1007/s10676-004-3422-1](https://doi.org/10.1007/s10676-004-3422-1)
+- Santoni de Sio F, Mecacci G. Four responsibility gaps with artificial intelligence: why they matter and how to
+  address them. *Philosophy & Technology*. 2021;34:1057–1084.
+  [doi:10.1007/s13347-021-00450-x](https://doi.org/10.1007/s13347-021-00450-x)
+- Bleher H, Braun M. Diffused responsibility: attributions of responsibility in the use of AI-driven clinical
+  decision support systems. *AI and Ethics*. 2022;2:747–761.
+  [doi:10.1007/s43681-022-00135-x](https://doi.org/10.1007/s43681-022-00135-x)
+- Lenert MC, et al. Prognostic models will be victims of their own success, unless… *Journal of the American
+  Medical Informatics Association*. 2019;26:1645–1650. [doi:10.1093/jamia/ocz145](https://doi.org/10.1093/jamia/ocz145)
+- Sjoding MW, et al. Racial bias in pulse oximetry measurement. *New England Journal of Medicine*.
+  2020;383:2477–2478. [doi:10.1056/NEJMc2029240](https://doi.org/10.1056/NEJMc2029240)

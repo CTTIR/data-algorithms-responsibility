@@ -1,0 +1,7 @@
+"group","score","people","events","observed","alarm"
+"A",0.9,200,180,0.9,TRUE
+"A",0.5,200,100,0.5,TRUE
+"A",0.1,600,60,0.1,FALSE
+"B",0.9,50,45,0.9,TRUE
+"B",0.5,100,50,0.5,TRUE
+"B",0.1,850,85,0.1,FALSE

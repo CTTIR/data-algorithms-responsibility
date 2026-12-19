@@ -1,0 +1,6 @@
+"scenario","link","changed","up","down","index","high","extra_high","unnecessary","missed_darker_n","missed_lighter_n","darker","lighter"
+"S0 as deployed","none",0,0,0,"low",30,0,8,3,0,"3/8 = 37.5% (8.5% to 75.5%)","0/17 = 0.0% (0.0% to 19.5%)"
+"S1 exact reading","sensor/reading",7,5,2,"high",33,3,8,0,0,"0/8 = 0.0% (0.0% to 36.9%)","0/17 = 0.0% (0.0% to 19.5%)"
+"S2 RR rule","action",5,5,0,"low",35,5,12,2,0,"2/8 = 25.0% (3.2% to 65.1%)","0/17 = 0.0% (0.0% to 19.5%)"
+"S3 threshold 0.15","output",10,10,0,"high",40,10,15,0,0,"0/8 = 0.0% (0.0% to 36.9%)","0/17 = 0.0% (0.0% to 19.5%)"
+"S4 no SpO2 term","model",19,7,12,"high",25,-5,11,4,7,"4/8 = 50.0% (15.7% to 84.3%)","7/17 = 41.2% (18.4% to 67.1%)"

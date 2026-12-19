@@ -1,0 +1,158 @@
+---
+title: "Position paper rubric and scoring rule"
+description: "Seven criteria with weights, four levels from 0 to 3, the scoring rule, the proposed course weighting, criteria for the presentation and colloquium, and a worked, fictitious scoring example in R."
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../r/style.R")
+source("../r/course.R")
+```
+
+The [position paper](project-brief.qmd) with its [responsibility
+passport](project-responsibility-passport.qmd) is assessed with the rubric below. Feedback on the outline in
+unit 12 and on the draft in unit 38 follows the same rubric. The assessment criteria are thus available at
+each stage. Assessment and participation conditions for a particular run of the course are announced by the
+course team before the course starts.
+
+## Criteria and weights
+
+| Criterion | Weight | Observable anchor for a strong paper |
+|---|---:|---|
+| Question, case and demarcation | 10% | The question names one artefact and one decision; the case is described along its chain; the point where it would become clinical ethics is named and left aside. |
+| Technical and data facts | 20% | Artefact, data, target, threshold and known errors are described correctly, each with a source and a data status label. |
+| Quantitative counter-check | 15% | One number that could have refuted the claim is computed or recomputed, with denominator and interval, and its consequence for the claim is stated, even when it weakens the claim. |
+| Ethical argument with counter-position | 25% | Claim, reasons, the strongest objection stated fairly and a reply; ethical theories work as test questions to the technical decision. |
+| Legal and governance placement | 10% | Sources are dated; publication, entry into force and date of application are separated; binding text, guidance and interpretation stay distinguishable; local rules are marked *open*. |
+| Responsibility assignment and recommendation | 15% | Every link of the passport has a responsible role; the gap is named; the recommendation has an addressee, a condition and a stop criterion. |
+| Sources and labelling | 5% | Every claim about a source rests on a passage; every number is labelled. |
+
+: Assessment criteria of the position paper. The weights add up to 100%. {#tbl-rubric-weights}
+
+**Declaration of AI use.** Without the declaration of AI use the paper is incomplete and is returned for completion
+before it is scored; the 5% criterion "Sources and labelling" assesses sources and labelling, not the declaration.
+
+## Levels
+
+Every criterion is scored on the same four levels.
+
+| Level | Meaning | Example for "quantitative counter-check" (case 2, pooled reference interval) |
+|---:|---|---|
+| 0 | **Missing.** The criterion is not addressed. | No number. |
+| 1 | **Named.** The relevant point is mentioned in general terms. | "A pooled interval disadvantages one group." |
+| 2 | **Applied to the case.** The argument draws on the specific findings in this case. | Compare the two groups under the pooled interval. |
+| 3 | **Applied to the case and tested against an alternative.** The recommendation follows from this comparison. | Test the alternative and explain the choice. |
+
+: The four levels of the rubric. {#tbl-rubric-levels}
+
+### How to distinguish levels 2 and 3 in case 2
+
+**Level 2.** In [Lab W6, Part C](lab-w6-screening-and-reference-intervals.qmd#part-c), each group comprises 1,000 healthy people. With the pooled interval, 50 results in group F are classified as low and 50 in group M as high.
+
+**Level 3.** The assessor also considers the findings obtained with group-specific intervals. In each group, 25 results are classified as low and 25 as high. In group M, only the group-specific interval flags the value 12.8. The recommendation should follow from this comparison and specify which interval the laboratory reports and when it reviews that choice.
+
+## Scoring rule
+
+$$
+\text{paper percentage} = \sum_{k=1}^{7} \text{weight}_k \times \frac{\text{level}_k}{3}
+$$
+
+For runs with a grade, the course proposes 50% for the individual examination (20 single-best-answer questions,
+scheduled separately), 30% for the position paper with responsibility passport and 20% for the presentation with
+colloquium (scheduled separately):
+
+$$
+\text{course percentage} = 0.5 \times \text{examination} + 0.3 \times \text{paper} + 0.2 \times \text{presentation and colloquium}
+$$
+
+The split is a proposal; the course team states the conditions that apply before the course starts (see the
+[syllabus](../syllabus.qmd#assessment)). Self-assessment and peer feedback serve as feedback only and never enter a
+grade.
+
+## Criteria for the presentation and colloquium
+
+The presentation (10 minutes) and the colloquium (10–15 minutes) are scored on the same four levels, with the
+weights below adding up to 100% of this component. Formats and roles are on the page
+[presentation, colloquium and evaluation](project-colloquium.qmd).
+
+| Part | Criterion | Weight | Observable anchor for level 3 |
+|---|---|---:|---|
+| Presentation | Claim and case | 10% | Within the first minute the audience knows the artefact, the decision and the claim. |
+| Presentation | Evidence | 10% | One number with its denominator is shown and explained for the person who has to act. |
+| Presentation | Responsibility and recommendation | 15% | The balance across the links and a recommendation with condition and stop criterion are stated. |
+| Presentation | Time and form | 5% | Ten minutes kept; at most six slides or one printed page. |
+| Colloquium | Grounding | 15% | Answers point to the passport, the paper or the counter-check rather than to general statements. |
+| Colloquium | Objection | 20% | The strongest objection is answered with reasons, and the claim is changed or limited where the objection holds. |
+| Colloquium | Transfer | 15% | A variation of the case (another device, group, threshold or date) is worked through on the spot. |
+| Colloquium | Limits | 10% | Open points, small denominators and the demarcation from clinical ethics are named without being asked twice. |
+
+: Criteria for the presentation and colloquium. {#tbl-rubric-colloquium}
+
+## Worked example (fictitious)
+
+A fictitious participant receives the following levels. The calculation is done in R so that every step can be
+checked.
+
+```{r}
+#| label: rubric-example
+paper <- data.frame(
+  criterion = c("Question, case and demarcation", "Technical and data facts", "Quantitative counter-check",
+                "Ethical argument with counter-position", "Legal and governance placement",
+                "Responsibility assignment and recommendation", "Sources and labelling"),
+  weight = c(10, 20, 15, 25, 10, 15, 5),   # percent
+  level  = c(2, 3, 2, 2, 1, 3, 2)          # fictitious levels 0-3
+)
+paper$points <- paper$weight * paper$level / 3
+paper_percent <- sum(paper$points)
+
+talk <- data.frame(
+  criterion = c("Claim and case", "Evidence", "Responsibility and recommendation", "Time and form",
+                "Grounding", "Objection", "Transfer", "Limits"),
+  weight = c(10, 10, 15, 5, 15, 20, 15, 10),
+  level  = c(3, 2, 2, 3, 2, 2, 1, 3)
+)
+talk$points <- talk$weight * talk$level / 3
+talk_percent <- sum(talk$points)
+
+exam_correct <- 14                          # fictitious: 14 of 20 questions correct
+exam_percent <- 100 * exam_correct / 20
+course_percent <- 0.5 * exam_percent + 0.3 * paper_percent + 0.2 * talk_percent
+
+paper
+talk
+c(examination = exam_percent, paper = paper_percent, presentation_colloquium = talk_percent,
+  course = course_percent)
+
+# Checks: weights add up to 100, levels are 0-3 and the example is reproduced exactly
+stopifnot(sum(paper$weight) == 100, sum(talk$weight) == 100,
+          all(paper$level %in% 0:3), all(talk$level %in% 0:3),
+          isTRUE(all.equal(paper_percent, 75)), isTRUE(all.equal(talk_percent, 70)),
+          isTRUE(all.equal(course_percent, 0.5 * 70 + 0.3 * 75 + 0.2 * 70)))
+```
+
+The fictitious participant reaches `r dar_number(paper_percent, 1)`% for the position paper and
+`r dar_number(talk_percent, 1)`% for the presentation and colloquium. With 14 of 20 examination questions correct
+(`r dar_number(exam_percent, 0)`%), the proposed weighting gives `r dar_number(course_percent, 1)`% for the course.
+Use the example to calibrate assessors: two assessors score the same paper independently, compare their levels
+criterion by criterion and agree on the reasons before scoring further papers.
+
+## Common mistakes the rubric catches
+
+- A share without its denominator ("the score misses many patients with darker skin pigmentation"): technical
+  facts and the counter-check stay at level 1.
+- An objection that is easy to answer instead of the strongest one: the ethical argument is at most level 1.
+- "The AI Act applies" without date of application, role and status of the source: legal placement stays at
+  level 1.
+- A recommendation without addressee or stop criterion is at most level 2.
+- A paper that slides into clinical ethics without marking the boundary loses points on criterion 1, not for the
+  topic but for the missing demarcation.
+
+## Further reading
+
+- [Strategy in R: Ethics frameworks](https://cttir.github.io/strategy-in-r/sec-ethics-frameworks.html)
+  – frameworks used as test questions, the way criterion 4 expects.
+- [Methods in R: Writing a report – Effect sizes and intervals](https://cttir.github.io/methods-in-r/sec-appendices-d-writing-a-report.html#sec-appendices-d-writing-a-report-effect-sizes-and-intervals)
+  – what "denominator and interval" means in criterion 3.
+- [CTTIR Courses: Common errors](https://cttir.github.io/courses/appendices/common_errors.html)
+  – a checklist before submission.

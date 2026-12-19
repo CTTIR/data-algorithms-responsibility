@@ -1,0 +1,4 @@
+"quasi_identifiers","unique_all","share_unique_all","share_k_below_5","unique_oldest","n_oldest","share_unique_oldest"
+"Birth year + sex",4,4e-04,0.001,1,76,0.0131578947368421
+"+ postcode area",6713,0.6713,0.9954,74,76,0.973684210526316
+"+ admission date",9990,0.999,1,76,76,1

@@ -1,0 +1,265 @@
+{
+  "project": {
+    "type": "website",
+    "output-dir": "_site",
+    "render": [
+      "index.qmd",
+      "syllabus.qmd",
+      "lessons/*.qmd",
+      "exercises/*.qmd",
+      "overview.qmd"
+    ],
+    "resources": [
+      "/data/*.csv",
+      "/r/*.R",
+      "/css/**",
+      "/assets/**",
+      "/artifacts/**"
+    ],
+    "pre-render": [
+      "python3 scripts/build_graph.py"
+    ],
+    "post-render": [
+      "python3 scripts/build_pagefind.py"
+    ]
+  },
+  "website": {
+    "title": "Data, Algorithms, Responsibility",
+    "site-url": "https://cttir.github.io/data-algorithms-responsibility/",
+    "repo-url": "https://github.com/CTTIR/data-algorithms-responsibility",
+    "repo-actions": [
+      "issue",
+      "source"
+    ],
+    "navbar": {
+      "left": [
+        {
+          "href": "overview.qmd",
+          "text": "Overview"
+        },
+        {
+          "href": "syllabus.qmd",
+          "text": "Syllabus"
+        },
+        {
+          "text": "Workshops",
+          "menu": [
+            {
+              "text": "Part I · Recognising responsibility"
+            },
+            {
+              "href": "lessons/w1-responsibility-along-the-chain.qmd",
+              "text": "W1 · Responsibility along the chain"
+            },
+            {
+              "href": "lessons/w2-ethical-tools-values-in-artefacts.qmd",
+              "text": "W2 · Ethical tools and values in the artefact"
+            },
+            {
+              "text": "---"
+            },
+            {
+              "text": "Part II · Applying structures and tools"
+            },
+            {
+              "href": "lessons/w3-research-ethics-and-consent.qmd",
+              "text": "W3 · Research ethics and consent in data and technology projects"
+            },
+            {
+              "href": "lessons/w4-data-protection-and-governance.qmd",
+              "text": "W4 · Data protection and governance"
+            },
+            {
+              "href": "lessons/w5-statistics-as-ethical-instrument.qmd",
+              "text": "W5 · Statistics as an ethical instrument"
+            },
+            {
+              "href": "lessons/w6-evidence-thresholds-reference-values.qmd",
+              "text": "W6 · Evidence, thresholds and reference values"
+            },
+            {
+              "text": "---"
+            },
+            {
+              "text": "Part III · Examining data and learning systems"
+            },
+            {
+              "href": "lessons/w7-big-data-and-secondary-use.qmd",
+              "text": "W7 · Big data and secondary use"
+            },
+            {
+              "href": "lessons/w8-learning-systems-fairness-deployment.qmd",
+              "text": "W8 · Learning systems: target, fairness and deployment"
+            },
+            {
+              "text": "---"
+            },
+            {
+              "text": "Part IV · Assigning and defending responsibility"
+            },
+            {
+              "href": "lessons/w9-regulation-liability-responsibility.qmd",
+              "text": "W9 · Regulation, liability and responsibility"
+            },
+            {
+              "href": "lessons/w10-synthesis-and-position.qmd",
+              "text": "W10 · Synthesis and position"
+            }
+          ]
+        },
+        {
+          "text": "Labs",
+          "menu": [
+            {
+              "text": "R labs"
+            },
+            {
+              "href": "exercises/lab-w1-following-the-chain.qmd",
+              "text": "W1 · Following the chain"
+            },
+            {
+              "href": "exercises/lab-w2-thresholds-and-alarms.qmd",
+              "text": "W2 · Thresholds, duties and alarms"
+            },
+            {
+              "href": "exercises/lab-w3-consent-selection.qmd",
+              "text": "W3 · Consent and selection"
+            },
+            {
+              "href": "exercises/lab-w4-anonymity-and-release.qmd",
+              "text": "W4 · Anonymity and release"
+            },
+            {
+              "href": "exercises/lab-w5-forking-paths-and-graphs.qmd",
+              "text": "W5 · Forking paths and honest graphs"
+            },
+            {
+              "href": "exercises/lab-w6-screening-and-reference-intervals.qmd",
+              "text": "W6 · Screening and reference intervals"
+            },
+            {
+              "href": "exercises/lab-w7-process-data-and-uniqueness.qmd",
+              "text": "W7 · Process data, shortcuts and uniqueness"
+            },
+            {
+              "href": "exercises/lab-w8-proxy-labels-and-fairness.qmd",
+              "text": "W8 · Proxy labels and fairness criteria"
+            },
+            {
+              "href": "exercises/lab-w9-drift-and-monitoring.qmd",
+              "text": "W9 · Drift and monitoring"
+            },
+            {
+              "text": "---"
+            },
+            {
+              "text": "Case sheets"
+            },
+            {
+              "href": "exercises/casebook-w3-ethics-review.qmd",
+              "text": "W3 · Ethics review of data, software and device studies"
+            },
+            {
+              "href": "exercises/casebook-w9-tabletop.qmd",
+              "text": "W9 · Tabletop exercise: an update, a new oximeter and a letter"
+            }
+          ]
+        },
+        {
+          "text": "Project",
+          "menu": [
+            {
+              "href": "exercises/project-brief.qmd",
+              "text": "Position paper and cases"
+            },
+            {
+              "href": "exercises/project-responsibility-passport.qmd",
+              "text": "Responsibility passport"
+            },
+            {
+              "href": "exercises/project-rubric.qmd",
+              "text": "Assessment rubric"
+            },
+            {
+              "href": "exercises/project-colloquium.qmd",
+              "text": "Colloquium, feedback and evaluation"
+            },
+            {
+              "text": "---"
+            },
+            {
+              "href": "exercises/self-test.qmd",
+              "text": "Formative self-test"
+            }
+          ]
+        }
+      ],
+      "right": [
+        {
+          "href": "https://cttir.github.io/courses/",
+          "text": "CTTIR courses"
+        },
+        {
+          "href": "https://cttir.github.io/courses/impressum.html",
+          "text": "Impressum"
+        },
+        {
+          "href": "https://github.com/CTTIR/data-algorithms-responsibility",
+          "icon": "github"
+        }
+      ],
+      "title": "#responsible-data-science"
+    },
+    "search": false,
+    "description": "Ten workshops on the ethical challenges of medical technology, data science and AI in medicine, with R labs and a linked learning network.",
+    "page-navigation": true,
+    "page-footer": {
+      "left": "Prose: CC BY 4.0 · Code: MIT",
+      "center": "[Syllabus](/syllabus.qmd) · [Overview](/overview.qmd) · [Biostatistics courses](https://cttir.github.io/courses/) · [Impressum & Datenschutz](https://cttir.github.io/courses/impressum.html)",
+      "right": "Built with [Quarto](https://quarto.org)"
+    }
+  },
+  "author": "R. Heller",
+  "lang": "en",
+  "format": {
+    "html": {
+      "theme": {
+        "dark": [
+          "darkly",
+          "assets/dark.scss"
+        ],
+        "light": [
+          "flatly",
+          "assets/light.scss"
+        ]
+      },
+      "toc": true,
+      "code-copy": true,
+      "fig-width": 7,
+      "fig-height": 4.5,
+      "fig-dpi": 150,
+      "toc-depth": 3,
+      "toc-location": "right",
+      "code-overflow": "wrap",
+      "link-external-newwindow": true,
+      "include-in-header": [
+        {
+          "text": "<link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n<link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n<link href=\"https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap\" rel=\"stylesheet\">\n<script>\n  (function () {\n    try {\n      if (!localStorage.getItem('quarto-color-scheme')) {\n        localStorage.setItem('quarto-color-scheme', 'dark');\n      }\n      if (localStorage.getItem('quarto-color-scheme') === 'dark') {\n        document.documentElement.classList.add('quarto-dark');\n        document.documentElement.classList.remove('quarto-light');\n      }\n    } catch (e) {}\n  })();\n</script>"
+        },
+        {
+          "file": "_includes/plausible.html"
+        }
+      ]
+    }
+  },
+  "execute": {
+    "error": false,
+    "warning": true,
+    "freeze": "auto"
+  },
+  "knitr": {
+    "opts_chunk": {
+      "comment": "#>"
+    }
+  }
+}

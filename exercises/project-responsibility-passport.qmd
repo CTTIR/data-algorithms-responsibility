@@ -1,0 +1,240 @@
+---
+title: "Responsibility passport"
+description: "The synthesis tool of the course and the mandatory annex of the position paper: an empty template with a header, the section 'Data and model', one row per link of the chain and the assignment, followed by a completed teaching example for the index case."
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../r/style.R")
+source("../r/course.R")
+source("../r/case.R")
+
+# The index case: synthetic cohort of 200 emergency patients, row 1 = index patient
+cohort <- make_case_cohort()
+index <- cohort[cohort$id == "INDEX", ]
+index_score_sao2 <- early_warning_score(index$sao2, index$resp_rate, index$heart_rate, index$age)
+
+n_group <- table(cohort$pigmentation)
+hyp <- cohort[cohort$hypoxaemia == 1, ]
+n_hyp <- table(hyp$pigmentation)
+occult <- table(hyp$pigmentation[hyp$spo2 >= 92])          # hypoxaemia with SpO2 >= 92%
+missed <- table(hyp$pigmentation[hyp$triage == "low"])     # hypoxaemia with low triage
+
+# Counter-check: the oximeter reads the arterial saturation exactly
+triage_exact <- case_triage(early_warning_score(cohort$sao2, cohort$resp_rate, cohort$heart_rate, cohort$age))
+changed <- sum(triage_exact != cohort$triage)
+low_to_high <- sum(cohort$triage == "low" & triage_exact == "high")
+high_to_low <- sum(cohort$triage == "high" & triage_exact == "low")
+high_now <- sum(cohort$triage == "high")
+high_exact <- sum(triage_exact == "high")
+missed_exact <- table(hyp$pigmentation[triage_exact[cohort$hypoxaemia == 1] == "low"])
+
+# Target values of the index case
+stopifnot(nrow(cohort) == 200, index$spo2 == 94, index$sao2 == 86,
+          round(index$score, 3) == 0.168, index$triage == "low", round(index_score_sao2, 3) == 0.769,
+          sum(cohort$hypoxaemia) == 25, n_hyp[["darker"]] == 8, n_hyp[["lighter"]] == 17,
+          occult[["darker"]] == 5, occult[["lighter"]] == 1,
+          missed[["darker"]] == 3, missed[["lighter"]] == 0,
+          changed == 7, low_to_high + high_to_low == changed, triage_exact[1] == "high")
+```
+
+The responsibility passport enables an external reader to examine each link in a data-driven or AI-supported
+decision. It identifies the underlying value assumption, the numerical result that illustrates its
+consequences, the responsible person and the applicable legal or governance rule. This mandatory annex to the
+[position paper](project-brief.qmd) brings together the work of the course. Begin with the chain map in W1
+and complete the passport in W10.
+
+Every entry is either a fact with its source, a number with its denominator, or an *open* point together with the
+information that would close it. Write roles, not names.
+
+## Template
+
+Copy the four tables into your annex and fill in every cell. Leave nothing blank: write *open* and what is missing.
+
+### Header
+
+| Field | Entry |
+|---|---|
+| **Case** | |
+| **Artefact(s) examined** (device, data set, metric, model or process) | |
+| **Intended purpose** (one sentence: who uses it, for whom, to do what) | |
+| **Decision examined** and what happens without the artefact | |
+| **Affected people** (who gains, who carries the errors, who does extra work) | |
+| **Date and legal status** | |
+| **Data status** (*synthetic*, *published*, *assumption*, *open*) | |
+
+: Header of the responsibility passport. {#tbl-passport-header}
+
+### Data and model {#data-and-model}
+
+This section is due in unit 32 ([W8](../lessons/w8-learning-systems-fairness-deployment.qmd)).
+
+| Field | Entry |
+|---|---|
+| **Data source and status** | |
+| **Population, and who is missing from the data** | |
+| **Reference standard** | |
+| **Target the model was trained on, and what it actually records** | |
+| **Inputs from devices or processes**, with their known errors | |
+| **Performance by group** (*x*/*n* with interval) | |
+| **Fairness criterion chosen**, and its price | |
+| **Counter-check** (what was changed, what you predicted, what happened) | |
+| **Limits of the evidence** | |
+
+: Section "Data and model" of the responsibility passport. {#tbl-passport-data-model}
+
+### Links of the chain
+
+One row per link, from the sensor to the affected person. Add or merge links if your case needs it, but keep at
+least five.
+
+| Link / artefact | Value assumption | Quantitative evidence (*x*/*n*) | Responsible role | Legal or governance anchor | Open question |
+|---|---|---|---|---|---|
+| 1 · Sensor | | | | | |
+| 2 · Reading and display | | | | | |
+| 3 · Record | | | | | |
+| 4 · Model | | | | | |
+| 5 · Output and threshold | | | | | |
+| 6 · Action | | | | | |
+| 7 · Affected person | | | | | |
+| 8 · Feedback and monitoring | | | | | |
+
+: One row per link of the chain. {#tbl-passport-links tbl-colwidths="[13,18,19,16,18,16]"}
+
+### Assignment and recommendation
+
+| Field | Entry |
+|---|---|
+| **Balance of responsibility** (which links could most have prevented the harm, and why) | |
+| **Responsibility gap** (where no role holds responsibility) | |
+| **Strongest objection and reply** | |
+| **Recommendation** (addressee, condition, stop criterion) | |
+| **Open points**, the information that would close each, and the responsible role | |
+
+: Assignment and recommendation. {#tbl-passport-assignment}
+
+## Worked teaching example: the index case
+
+A patient with shortness of breath arrives in a fictitious emergency department. The pulse oximeter shows 94%. The
+AI-supported early-warning score uses saturation as a feature, was trained on transfer to intensive care as its
+target and rates her low. The triage nurse follows the rating in a full department. The arterial blood gas three
+hours later shows 86%.
+
+All numbers come from the *synthetic* cohort in [`r/case.R`](../r/case.R) and are computed when this page is
+rendered. No number describes a real device, a real score or a real hospital.
+
+### Header
+
+| Field | Entry |
+|---|---|
+| **Case** | Index case of the course: pulse oximeter → AI-supported early-warning score → triage in a fictitious emergency department. |
+| **Artefact(s) examined** | Pulse oximeter (fictitious); early-warning score (fictitious logistic score with teaching coefficients); triage rule "score ≥ 0.20 → high priority". |
+| **Intended purpose** | For adults arriving at the emergency department, the score estimates the risk of deterioration from saturation, respiratory rate, heart rate and age, to support the triage nurse in setting priority. *Teaching purpose only.* |
+| **Decision examined** | Triage priority high or low at arrival. Without the score: the nurse's own assessment of the same vital signs. |
+| **Affected people** | Patients whose hypoxaemia the oximeter conceals. In published data, occult hypoxaemia was found more often in Black than in White patients (Sjoding et al., 2020); the case models this as a larger error with darker skin pigmentation (*assumption*). Triage nurses, who act on the rating under time pressure; clinicians, who receive the high-priority patients. |
+| **Date and legal status** | November 2026 · Legal status: November 2026. |
+| **Data status** | Cohort *synthetic* (`make_case_cohort()`, seed 20261111). Direction of the oximeter error *published*; its size, the score coefficients and the transfer label *assumption*. |
+
+: Header for the index case. {#tbl-passport-example-header}
+
+### Data and model
+
+| Field | Entry |
+|---|---|
+| **Data source and status** | *Synthetic* cohort of `r nrow(cohort)` emergency patients; the index patient is row 1. |
+| **Population, and who is missing from the data** | `r n_group[["darker"]]` patients with darker and `r n_group[["lighter"]]` with lighter skin pigmentation. Hypoxaemia (SaO2 below 88%) in `r sum(cohort$hypoxaemia)`: `r n_hyp[["darker"]]` with darker and `r n_hyp[["lighter"]]` with lighter pigmentation. |
+| **Reference standard** | Arterial blood gas. In the teaching cohort every patient has one (*assumption*); in care only tested patients do, which [Lab W1, Part C](lab-w1-following-the-chain.qmd#part-c) follows over three rounds. |
+| **Target the model was trained on, and what it actually records** | Transfer to intensive care. It depends on hypoxaemia **and** on the triage the patient received, so it records care decisions as well as illness (*assumption*). |
+| **Inputs from devices or processes**, with their known errors | SpO2 from the oximeter. It overestimates SaO2 at low saturation, more so with darker skin pigmentation (direction *published*, size *assumption*). Index patient: SpO2 `r index$spo2`% against SaO2 `r index$sao2`%. |
+| **Performance by group** | Occult hypoxaemia (hypoxaemia with SpO2 ≥ 92%): darker `r format_prop(occult[["darker"]], n_hyp[["darker"]])`, lighter `r format_prop(occult[["lighter"]], n_hyp[["lighter"]])`. Missed hypoxaemia (hypoxaemia with low triage): darker `r format_prop(missed[["darker"]], n_hyp[["darker"]])`, lighter `r format_prop(missed[["lighter"]], n_hyp[["lighter"]])`. |
+| **Fairness criterion chosen**, and its price | Equal share of missed hypoxaemia in both groups (equal false-negative rates for the patients at risk), because a missed case is the harm the case is about. Price: more high-priority triages and blood gases, to be quantified per 1,000 patients as in [Lab W2, Part A](lab-w2-thresholds-and-alarms.qmd#part-a). |
+| **Counter-check** | Prediction: an oximeter that reads SaO2 exactly changes few decisions. Result: `r changed` of `r nrow(cohort)` triage decisions change (`r low_to_high` from low to high, including the index patient with a score of `r sprintf("%.3f", index_score_sao2)`; `r high_to_low` from high to low). Missed hypoxaemia falls to `r missed_exact[["darker"]]`/`r n_hyp[["darker"]]` and `r missed_exact[["lighter"]]`/`r n_hyp[["lighter"]]`; high-priority triages change from `r high_now` to `r high_exact`. |
+| **Limits of the evidence** | Only `r n_hyp[["darker"]]` hypoxaemic patients with darker pigmentation: the interval for missed hypoxaemia in this group runs from `r dar_percent(prop_ci(missed[["darker"]], n_hyp[["darker"]])[["lower"]])` to `r dar_percent(prop_ci(missed[["darker"]], n_hyp[["darker"]])[["upper"]])`. Synthetic data; the direction of the difference rests on the published finding, not on these 200 patients. |
+
+: Section "Data and model" for the index case. {#tbl-passport-example-data-model}
+
+### Links of the chain
+
+| Link / artefact | Value assumption | Quantitative evidence (*x*/*n*) | Responsible role | Legal or governance anchor | Open question |
+|---|---|---|---|---|---|
+| 1 · Sensor: pulse oximeter | An accuracy specification averaged over a calibration population is good enough for everyone. | Index patient SpO2 `r index$spo2`% vs SaO2 `r index$sao2`%. Occult hypoxaemia `r occult[["darker"]]`/`r n_hyp[["darker"]]` (darker) vs `r occult[["lighter"]]`/`r n_hyp[["lighter"]]` (lighter). | Device manufacturer; operator at procurement. | MDR Article 61 and Annex I (binding); ISO 14971 (standard). Whether accuracy must be reported by pigmentation: interpretation, *open*. | How accurate is this device below 90% SaO2 by skin pigmentation? |
+| 2 · Reading and display | One number without an error margin is an adequate summary. | The display shows `r index$spo2`%, a value that looks reassuring. | Device manufacturer (usability); operator (default settings). | MDR Annex I, Section 23 (information supplied, binding); IEC 62366-1 (standard). | Should low readings be shown with their uncertainty? |
+| 3 · Record | A reading can be stored like a measured reference value. | Blood gas only three hours later; a reference for all `r nrow(cohort)` patients is an *assumption* of the teaching cohort. | Operator (documentation standard); data science team (data dictionary). | GDPR Article 5(1)(d), accuracy (binding); local documentation rules *open*. | Can a later analysis tell an oximeter value from a blood-gas value? |
+| 4 · Model: early-warning score | SpO2 as a feature, transfer to intensive care as target, overall performance as acceptance criterion. | Index score `r sprintf("%.3f", index$score)` (low) with SpO2; `r sprintf("%.3f", index_score_sao2)` (high) with SaO2. | Data science team (since 2024 at the manufacturer, the provider); ethics committee for the development study. | If high-risk under Article 6(1) AI Act: Article 10, for medical devices from 2 August 2028 (Regulation (EU) 2026/1744). MDR Rule 11; class *open*. | Was performance reported by pigmentation, and was the target checked against hypoxaemia? |
+| 5 · Output and threshold | A threshold of 0.20 balances missed cases against workload without a stated cost ratio. | Missed hypoxaemia `r missed[["darker"]]`/`r n_hyp[["darker"]]` (darker) vs `r missed[["lighter"]]`/`r n_hyp[["lighter"]]` (lighter); `r high_now` of `r nrow(cohort)` triaged high. | Data science team proposes; hospital management approves for local use. | Risk management file under ISO 14971 (standard); instructions for use. | Who approved 0.20 locally, and on which evidence? |
+| 6 · Action: triage nurse | In a full department, following the rating is quick and defensible. | `r changed` of `r nrow(cohort)` decisions would differ with an exact oximeter, including the index patient's. | Triage nurse (professional judgement); hospital management (time, staffing, authority to override). | AI Act Articles 14 and 26 (oversight by design and by competent persons; same dates). Professional rules *open*. | Did the nurse have the time, information, competence and authority to override? |
+| 7 · Affected person: patient | The patient can be represented by four numbers; she need not know a score was used. | Age `r index$age`, darker pigmentation, RR `r index$resp_rate`, HR `r index$heart_rate`; hypoxaemia confirmed after three hours. | None for the harm; she carries it. Operator: information and complaint route. | GDPR Article 22 arguably not triggered because a person decides (interpretation, *open*). Directive (EU) 2024/2853: software is a product; transposition by 9 December 2026; applies to products placed on the market from 9 December 2026; products placed earlier fall under the previous act. | How would she learn that the score contributed to her triage? |
+| 8 · Feedback and monitoring | Future training data can be taken from care as it happened. | Labels exist mainly where a blood gas was taken; [Lab W1, Part C](lab-w1-following-the-chain.qmd#part-c) shows which group is tested less after each round. | Data science team and manufacturer (monitoring); operator (reporting). | MDR Articles 83–86, post-market surveillance; AI Act Article 72, post-market monitoring (same dates). | Who notices when the score gets worse in one group? |
+
+: Links of the chain for the index case. {#tbl-passport-example-links tbl-colwidths="[13,18,19,16,18,16]"}
+
+### Assignment and recommendation
+
+| Field | Entry |
+|---|---|
+| **Balance of responsibility** | [Links 1, 4 and 5](#case-reasoning) |
+| **Responsibility gap** | [Monitoring by skin pigmentation](#case-reasoning) |
+| **Strongest objection and reply** | [The limits of an individual override](#case-reasoning) |
+| **Recommendation** | *To hospital management:* until the device's accuracy by skin pigmentation is documented, a low score does not lower priority on its own when respiratory rate or heart rate is abnormal; a blood gas is taken instead. *To the data science team:* replace the transfer label by an outcome based on the reference standard, report missed hypoxaemia by pigmentation and monitor it monthly with a pre-specified trigger ([Lab W9](lab-w9-drift-and-monitoring.qmd)). *Stop criterion:* the score is withdrawn from triage if missed hypoxaemia in either group exceeds the limit agreed in advance in two consecutive months. |
+| **Open points** | (1) Accuracy of the device by pigmentation at low saturation: needs the manufacturer's clinical data (device manufacturer). (2) MDR class and AI Act role of the score: the score was licensed to a software manufacturer in 2024 and its developers moved there, so that company is manufacturer and provider; the class is *open* (the manufacturer's regulatory affairs with the notified body; see [W9](../lessons/w9-regulation-liability-responsibility.qmd)). (3) Which product liability regime applies depends on when the version was placed on the market (legal department). (4) The limit for the stop criterion: needs agreement between clinicians, patient representatives and the operator (hospital management). (5) Local documentation and professional rules: *open* (operator). |
+
+: Assignment and recommendation for the index case. {#tbl-passport-example-assignment}
+
+### Who could have prevented the error in the index case? {#case-reasoning}
+
+**Balance of responsibility.** In this case, the greatest scope for preventing harm lay at links 1 and 4. Had the oximeter measured SaO2 exactly, the index patient would have been assigned high priority and `r changed` of `r nrow(cohort)` decisions would have differed. Validation by skin pigmentation before use would have identified missed hypoxaemia in `r missed[["darker"]]`/`r n_hyp[["darker"]]` cases in the darker group compared with `r missed[["lighter"]]`/`r n_hyp[["lighter"]]` in the lighter group. At link 5, these limitations were accepted without specifying a cost ratio. The nurse remained responsible within the conditions set by the operator.
+
+**Responsibility gap.** The manufacturer reports overall accuracy, the data science team optimised an overall target and the operator monitors waiting times (*assumption* of the case). No one was assigned to assess performance by skin pigmentation after deployment. Each party acted within its remit, yet the harm fell between these responsibilities. This illustrates the problem of many hands (Nissenbaum, 1996).
+
+**Strongest objection and reply.** *Objection:* Given the published error of the oximeter, a competent nurse should have obtained a blood gas measurement. *Reply:* In a full department, an override requires time, information on the screen and authority to act. Knowing the published limitation alone provides none of these. The operator and the manufacturer determine these conditions. The objection therefore qualifies our conclusion. The nurse retains a duty of care. That duty does not extend to responsibility for the design decision.
+
+## How the passport is used in the course
+
+- **Units 02–04 ([W1](../lessons/w1-responsibility-along-the-chain.qmd)):** the chain map becomes the first draft
+  of the link column; the first responsibility hypothesis goes into the case journal.
+- **Unit 24 ([W6](../lessons/w6-evidence-thresholds-reference-values.qmd)):** the chain from measurement error to
+  wrong decision, with a responsible role per link, fills the first two links for the index case.
+- **Unit 32 ([W8](../lessons/w8-learning-systems-fairness-deployment.qmd)):** the section "Data and model" for
+  your own case, including the fairness analysis (milestone).
+- **Unit 34 ([W9](../lessons/w9-regulation-liability-responsibility.qmd)):** the liability and responsibility
+  matrix of the [tabletop exercise](casebook-w9-tabletop.qmd#card-2) fills the anchor column and the gap.
+- **Unit 38 ([W10](../lessons/w10-synthesis-and-position.qmd)):** a peer looks for the weakest justification and
+  the missing responsibility; the passport is then revised.
+- **Colloquium:** the passport is the starting point of the questions; the rubric criterion "Responsibility
+  assignment and recommendation" is scored mainly from it.
+
+## Checks before you hand it in
+
+- Does every link have a responsible role, and is the gap named where none does?
+- Does every number have its denominator and a data status label?
+- Is every legal anchor dated, and is it clear whether it is binding text, guidance or interpretation?
+- Could the addressee act on the recommendation tomorrow, and does it say when to stop?
+
+## Further reading
+
+- [CDS book, B27 · Model passport, study report and decision](https://cttir.github.io/clinical-data-science-in-r/chapters/b27-model-passport-study-report.html#sec-b27-core)
+  – the model passport, a close relative that documents what a model can do.
+- [CDS book, B22 · Regulating research software and clinical AI](https://cttir.github.io/clinical-data-science-in-r/chapters/b22-regulation.html#sec-b22-core)
+  – intended purpose, roles and classification in more depth.
+- Mitchell M, et al. Model cards for model reporting. In: *Proceedings of the Conference on Fairness,
+  Accountability, and Transparency*. 2019:220–229.
+  [doi:10.1145/3287560.3287596](https://doi.org/10.1145/3287560.3287596)
+- Gebru T, et al. Datasheets for datasets. *Commun ACM*. 2021;64(12):86–92.
+  [doi:10.1145/3458723](https://doi.org/10.1145/3458723)
+- Raji ID, et al. Closing the AI accountability gap: defining an end-to-end framework for internal algorithmic
+  auditing. In: *Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency*. 2020:33–44.
+  [doi:10.1145/3351095.3372873](https://doi.org/10.1145/3351095.3372873)
+
+## Sources
+
+- Nissenbaum H. Accountability in a computerized society. *Sci Eng Ethics*. 1996;2(1):25–42.
+  [doi:10.1007/BF02639315](https://doi.org/10.1007/BF02639315)
+- Sjoding MW, et al. Racial bias in pulse oximetry measurement. *N Engl J Med*. 2020;383:2477–2478.
+  [doi:10.1056/NEJMc2029240](https://doi.org/10.1056/NEJMc2029240)
+- Regulation (EU) 2017/745 on medical devices (MDR). [eli/reg/2017/745/oj](https://eur-lex.europa.eu/eli/reg/2017/745/oj)
+- Regulation (EU) 2016/679 (GDPR). [eli/reg/2016/679/oj](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- Regulation (EU) 2024/1689 (AI Act). [eli/reg/2024/1689/oj](https://eur-lex.europa.eu/eli/reg/2024/1689/oj),
+  as amended by Regulation (EU) 2026/1744. [eli/reg/2026/1744/oj](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)
+- Directive (EU) 2024/2853 on liability for defective products.
+  [eli/dir/2024/2853/oj](https://eur-lex.europa.eu/eli/dir/2024/2853/oj)

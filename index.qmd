@@ -1,0 +1,156 @@
+---
+title: "Data, Algorithms, Responsibility"
+subtitle: "Responsible Data Science in R"
+description: "A course in ten workshops (40 teaching units) on the ethical challenges of medical technology, data science and AI in medicine: find the value decision in a technical artefact, quantify its consequences in R and assign responsibility."
+toc: false
+title-block-style: none
+---
+
+::: {.hero}
+::: {.kicker}
+TEN WORKSHOPS · DEVICES, DATA, ALGORITHMS · R
+:::
+# Data, Algorithms, Responsibility
+::: {.lead}
+Responsible Data Science in R. Find the value decision inside a device, a data set or a model, quantify who pays for it, and defend who is responsible.
+:::
+:::
+
+A pulse oximeter indicates 94%, although the arterial saturation is considerably lower. The reading enters an
+early-warning score that determines triage. The blood gas result is available three hours later. Each step
+proceeded as specified. This case illustrates the sequence of device measurement, data processing,
+algorithmic assessment and human decision that we examine throughout the course. Participants identify where
+a technical choice entails a value judgement and use R to quantify the consequences for those affected. They
+then defend a reasoned assignment of responsibility to a development team, a hospital or an ethics committee.
+
+::: {.callout-note appearance="simple" icon=false}
+**Guiding question of the course.** *When a data-driven or AI-supported decision in medicine goes wrong, who is
+responsible, and how could it have been prevented?* Participants answer it for themselves in the first unit and
+again in unit 37.
+:::
+
+| | Course profile |
+|---|---|
+| **For** | Students of data science, medical engineering and medicine towards the end of their first degree, doctoral researchers, and development teams in medical technology and health informatics. Mixed backgrounds are planned for: groups explain technology, statistics and clinical practice to each other. |
+| **Entry** | Basic statistics. Every R lab can be completed with a worked script and its printed output; participants who do not program work with the output and explain it to their group. No prior training in ethics or law is needed. |
+| **Scope** | Four parts, ten workshops (W1–W10), four teaching units of 45 minutes each: 40 units = 30 hours of contact time, plus about 60 hours of self-study. |
+| **Setting** | Laptop with R, or printed outputs on paper. All required cases use synthetic data. No external AI account is needed. |
+| **Completion** | An individual examination, a position paper with a responsibility passport, and a presentation with colloquium. |
+| **Subject** | Ethics of technology, data and AI in medicine. Clinical ethics, the clinician–patient relationship and questions at the beginning and end of life are not the subject of this course (see [scope](#scope)). |
+
+[Explore the workshop and exercise network](overview.qmd) to browse by part, topic or search term.
+
+## Four parts, ten workshops
+
+::: {.card-grid}
+
+::: {.card}
+::: {.kicker}
+I · Recognising responsibility (entry)
+:::
+### Where does this technology contain a value decision?
+[W1 · Responsibility along the chain](lessons/w1-responsibility-along-the-chain.qmd) · [W2 · Ethical tools and values in the artefact](lessons/w2-ethical-tools-values-in-artefacts.qmd)
+:::
+
+::: {.card}
+::: {.kicker}
+II · Applying structures and tools (application)
+:::
+### Which rule and which number carry the decision?
+[W3 · Research ethics and consent in data and technology projects](lessons/w3-research-ethics-and-consent.qmd) · [W4 · Data protection and governance](lessons/w4-data-protection-and-governance.qmd) · [W5 · Statistics as an ethical instrument](lessons/w5-statistics-as-ethical-instrument.qmd) · [W6 · Evidence, thresholds and reference values](lessons/w6-evidence-thresholds-reference-values.qmd)
+:::
+
+::: {.card}
+::: {.kicker}
+III · Examining data and learning systems (advanced)
+:::
+### What does a model take over from data and devices?
+[W7 · Big data and secondary use](lessons/w7-big-data-and-secondary-use.qmd) · [W8 · Learning systems: target, fairness and deployment](lessons/w8-learning-systems-fairness-deployment.qmd)
+:::
+
+::: {.card}
+::: {.kicker}
+IV · Assigning and defending responsibility (independent application)
+:::
+### Who carries which responsibility, and what would have prevented the harm?
+[W9 · Regulation, liability and responsibility](lessons/w9-regulation-liability-responsibility.qmd) · [W10 · Synthesis and position](lessons/w10-synthesis-and-position.qmd)
+:::
+
+:::
+
+In Part I, participants examine each step in a technical process and identify the underlying value
+assumptions. Part II addresses the rules and numerical findings that inform these decisions, including
+research ethics review, consent, data protection, statistical analysis, thresholds and reference values. In
+Part III, participants investigate what learning systems inherit from the data and devices. In Part IV, they
+assign responsibility and defend their position. Work on the individual [position
+paper](exercises/project-brief.qmd) and its [responsibility
+passport](exercises/project-responsibility-passport.qmd) extends from W3 to the end of the course. Consult
+the [syllabus](syllabus.qmd) for details of workload, assessment and organisation.
+
+## One case, many links
+
+Several workshops return to the same fictitious emergency department. Its pulse oximeter overestimates saturation,
+more so with darker skin pigmentation; its early-warning score uses the reading as a feature and was trained on
+transfer to intensive care; its triage nurse follows the score in a full department. W1 takes the chain apart,
+W2 asks which default decided first, W6 traces the measurement error, W8 examines the target and the error rates
+by group, and W9 asks who bears the legal and the moral responsibility when the score is rolled out and updated.
+All numbers of the case are generated in [`r/case.R`](r/case.R) with a fixed seed.
+
+## How a workshop works
+
+Each workshop page states the guiding question, observable learning objectives, a **core reading** of about ten
+minutes, a table of the four teaching units with the evidence each one produces, the materials, the four
+perspectives (ethics, regulation, data protection, security), the **interplay** between technical choice and
+responsibility, and the transition to the next workshop. The **labs** contain the full R code with real output;
+every lab also runs as a stand-alone script in a fresh R session and checks its target values with `stopifnot()`.
+Review processes, legal classification and role play come as **case sheets** without code.
+
+Every lab follows the same five steps: state the **decision**, **look at the data**, name the **assumption**,
+**compute** in R and **report** in one sentence for the person who has to act.
+
+## Scope {#scope}
+
+This is not a course in medical ethics. Clinical ethics and ethics consultation, the relationship between
+clinicians and patients, questions at the beginning and end of life and the general allocation of scarce
+resources are not its subject. The course deals with the ethical questions that arise from technology, data and
+algorithms in medicine, and with the interplay between technical development, statistical analysis and clinical
+responsibility. Ethical theories appear as tools for examining technical and data-related decisions, and research
+ethics is treated for data studies, software development and studies with medical devices. Every workshop starts
+from an artefact: a device, a data set, a metric, a model or a process.
+
+## Connection to existing courses and books
+
+This course does not repeat general statistics or machine learning. Where a method is introduced only briefly,
+workshop and lab pages link to the place where it is explained in full.
+
+**Progression.** The four parts follow the stages of the CTTIR statistics curriculum, from introductory foundations
+through application and advanced methods to independent application. The five steps of every lab mirror the
+curriculum's lab template. Participants who have worked through the CTTIR courses will recognise the rhythm; those
+who have not can use them as a reference for every method used here.
+
+| Resource | What it offers this course |
+|---|---|
+| [CTTIR Courses](https://cttir.github.io/courses/) | A four-course biostatistics curriculum in R with runnable labs, for example on [diagnostic testing](https://cttir.github.io/courses/course1_foundations/labs/lab_week2_session3.html) and [decision curves](https://cttir.github.io/courses/course2_regression/labs/lab_week4_session4.html). |
+| [CTTIR Tutorials](https://cttir.github.io/tutorials/) | Stand-alone tutorials by topic, useful for looking up a single method during a lab. |
+| [Clinical Data Science in R](https://cttir.github.io/clinical-data-science-in-r/) | A book on clinical AI and translational research. Its chapters on ethics, regulation, data protection and security show how a team checks a concrete model; this course asks why those checks are needed and where the value decisions lie. |
+| [Methods in R](https://cttir.github.io/methods-in-r/) | A method reference for researchers and reviewers, with diagnostics, red flags and reporting templates. |
+| [Strategy in R](https://cttir.github.io/strategy-in-r/) | Simulation with explicit assumptions, decisions under uncertainty, and chapters on [fairness in machine learning](https://cttir.github.io/strategy-in-r/sec-fairness-ml.html) and [ethical frameworks](https://cttir.github.io/strategy-in-r/sec-ethics-frameworks.html). |
+| [Scientometrics in R](https://cttir.github.io/scientometrics-in-r/) | Research literature, full text and responsible metrics; relevant to source work in the position paper. |
+
+: Existing courses and books and their role in this course. {#tbl-connections}
+
+## Data status
+
+All numbers are labelled as *synthetic* (generated in the course with a fixed seed), *published* (taken from a cited
+source), *assumption* (set for teaching; would need local checking) or *open* (a question the course raises but does
+not answer). No number describes a commercial product, a real hospital or unpublished results. Texts presented as
+answers of a language model are constructed for teaching.
+
+## Licence and citation
+
+Texts are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), code under the
+[MIT licence](https://opensource.org/licenses/MIT).
+
+> Heller, R. (2026). *Data, Algorithms, Responsibility: Responsible Data Science in R.* <https://cttir.github.io/data-algorithms-responsibility/>
+
+This course does not replace individual medical, legal or statistical advice.

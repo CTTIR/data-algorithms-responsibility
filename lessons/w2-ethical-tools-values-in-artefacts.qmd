@@ -1,0 +1,249 @@
+---
+title: "W2 · Ethical tools and values in the artefact"
+description: "Workshop W2, teaching units 05–08: four ethical theories as test questions for the threshold of the early-warning score, an expected-harm threshold against a duty-constrained one, defaults and alarm limits of a monitor under alarm fatigue, and a structured controversy on the neutrality of devices."
+---
+
+::: {.callout-note appearance="simple" icon=false}
+**Part I · Recognising responsibility** · **Level:** entry · **Teaching units:** 05–08 (4 × 45 min) ·
+**Core reading:** on this page (about 10 minutes) · **Lab:** [Lab W2](../exercises/lab-w2-thresholds-and-alarms.qmd)
+:::
+
+## Guiding question
+
+**Do expected-harm reasoning and a duty constraint lead to the same threshold, and which default decides before a
+person does?**
+
+## Learning objectives
+
+By the end of this workshop you can
+
+1. turn principlism, consequence-based, duty-based and virtue-based reasoning into four test questions about the
+   same technical decision, the threshold of the score, and answer each with a number or a document from the case;
+2. compute a threshold that minimises expected harm under a stated cost ratio and one that also meets a duty to
+   each group, and report both with missed hypoxaemia and high-priority triages per 1,000 and their difference in
+   absolute numbers;
+3. explain, with one published argument, why lists of AI ethics principles need to be translated into measurable
+   properties of an artefact and into roles that answer for them;
+4. identify three design decisions in a device (a default, a unit or display, an alarm or mute behaviour), the group
+   each one affects and an alternative, and name where the manufacturer should document each;
+5. build an argument sketch (claim, reasons, objection, reply) on the neutrality of devices and mark the point at
+   which the question would become clinical ethics.
+
+## Core reading
+
+**Four theories as test questions.** Ethical theories enter this course as tools. Each turns a technical decision
+into a question that evidence can answer. Take one decision from the index case: the threshold at which the
+early-warning score sends a patient to high priority, deployed at 0.20.
+
+- *Principlism* offers four principles: respect for autonomy, non-maleficence, beneficence and justice (Beauchamp &
+  Childress, 2019). Read as test questions: are patients told that a score decides their priority, and can they
+  raise concerns? Whom does a missed case harm, and how badly? What does the score add at this threshold compared
+  with no score? Are missed cases and unnecessary escalations shared fairly between groups of patients? The course
+  adds one question about professional agency, its own adaptation and not part of principlism: can the triage nurse
+  see that a threshold decides, and question it?
+- *Consequences*: choose the threshold with the smallest expected harm. The calculation needs a cost ratio, the
+  number of unnecessary high-priority triages one missed hypoxaemia is worth. That ratio is a value judgement, and
+  a threshold chosen without a stated ratio still implies one.
+- *Duties*: some constraints are not traded against totals. A duty might say that in no group of patients may more
+  than one in ten hypoxaemic patients be missed, however good the average is.
+- *Virtues*: what would a conscientious professional in each role do? The data scientist reports error rates by
+  group without being asked; the manufacturer tests the sensor on the patients who will meet it; the nurse records
+  why she followed or overrode the rating.
+
+The four assessments may agree or differ. Part A of the lab shows how the cost ratio determines whether
+expected harm and duty point to the same threshold. The threshold in use implies a cost ratio that was never
+documented.
+
+**Principles and their limits.** AI ethics has produced a large number of guideline documents. Jobin et al. (2019)
+analysed 84 of them and found convergence on five principles (transparency, justice and fairness,
+non-maleficence, responsibility and privacy) but substantial divergence in how these are interpreted and how they
+should be implemented. Floridi and Cowls (2019) mapped six prominent documents onto five principles: the four of
+bioethics plus explicability. Mittelstadt (2019) argued that principles alone cannot guarantee ethical AI. Compared
+with medicine, AI development lacks common aims and fiduciary duties, a professional history with established
+norms, proven methods to translate principles into practice, and robust legal and professional accountability.
+Morley et al. (2020) reviewed tools meant to turn the "what" of principles into the "how" of practice and found
+them spread unevenly over the principles and over the stages of development. In this course a principle counts
+only when it is tied to a measurable property of an artefact and to a role that answers for it.
+
+**Values in the artefact.** Value sensitive design treats values as something built into technology and examines
+them in conceptual, empirical and technical investigations, including the indirect stakeholders who never touch a
+device (Friedman & Hendry, 2019). The patient behind a monitor screen is one of them. Values hide in places that look
+purely technical: in **defaults**, such as the alarm limit preset at the factory, which most users never change; in
+**units and precision**, such as an integer SpO2 that suggests more certainty than the sensor has; in **displays**,
+such as a green "low" next to a patient nobody has examined yet; in **mute and pause** functions, such as how long
+an alarm can be silenced, and for one patient or for all. A default decides before a person does.
+
+Alarm limits make the trade-off concrete. A sensitive limit detects more true events but adds alarms, most of
+which require no action. In an observational study in a children's hospital, nurses responded more slowly the more
+non-actionable alarms they had been exposed to (Bonafide et al., 2015). More alarms can therefore mean fewer answered
+events. Lab Part B makes this countable under a stated assumption and shows that the answer depends on how many
+patients one nurse watches, and on the patient's skin pigmentation, because the oximeter of the case overestimates
+low saturation more with darker pigmentation.
+
+**Where these values should be written down.** Medical device standards provide the places. ISO 14971 (application
+of risk management to medical devices) asks the manufacturer to set criteria for risk acceptability, to estimate
+and evaluate each risk and to justify the residual risk; the cost ratio and the duty of Lab Part A are exactly such
+criteria. IEC 62366-1 (application of usability engineering to medical devices) asks how the intended users interact
+with the user interface under realistic conditions, including use errors under time pressure; a triage nurse in a
+full department is that condition. IEC 60601-1-8 deals with alarm systems of medical electrical equipment, including
+alarm presets and pauses. Standards are not law; manufacturers use them to show that legal requirements are met, a
+relation W9 examines. An operator who changes a factory default takes over part of the decision and should document
+it in the same way.
+
+**Where this workshop stops.** Whether the index patient's further treatment is right, or how a department should
+prioritise between patients in general, are questions of clinical ethics and of resource allocation. When a
+discussion moves there, name it in one sentence and return to the artefact.
+
+## Preparation
+
+- **Core reading:** this page, about 10 minutes, before unit 05.
+- **Bring:** your chain map and the case journal entry from [W1](w1-responsibility-along-the-chain.qmd), and the
+  printed Lab W1 output if you have it.
+- **Before unit 06:** run [`r/w2-thresholds-alarms.R`](../r/w2-thresholds-alarms.R) once, or bring the printed lab
+  page.
+- **For unit 08:** read the format of the [structured controversy](../exercises/project-colloquium.qmd#structured-controversy)
+  (one page).
+
+## Teaching units
+
+| Unit | Task | Minutes | Observable evidence |
+|---|---|---:|---|
+| 05 | Four theories as test questions to the same decision, the threshold of the score ([test-question card](#test-questions)). | 45 | Four test questions, one per theory, each with an answer that points to a number or a document of the case. |
+| 06 | Lab Part A: the threshold with minimum expected harm against the one that also meets the duty to each group; then the cost ratio as counter-check ([Part A](../exercises/lab-w2-thresholds-and-alarms.qmd#part-a)). | 45 | Two thresholds with missed hypoxaemia and high triages per 1,000 and their difference in absolute numbers; the cost ratio stated; the ratio the deployed threshold implies. |
+| 07 | Lab Part B: alarm limits and alarm fatigue. Then the [device documentation card](#device-card): defaults, units, display, mute ([Part B](../exercises/lab-w2-thresholds-and-alarms.qmd#part-b)). | 45 | Three design decisions, each with the group it affects, an alternative and the file where it belongs. |
+| 08 | Structured controversy on the motion "A device is neutral; whoever uses it is responsible". Mark where the question would become clinical ethics ([controversy card](#controversy)). | 45 | An argument sketch (claim, reasons, objection, reply) with the demarcation point marked; template for section 4 of the position paper. |
+
+: Teaching units of W2, each 45 minutes, with the evidence each one produces. {#tbl-w2-units}
+
+### Test-question card (unit 05) {#test-questions}
+
+Work in pairs. Write one test question per theory about the threshold of 0.20, then name the evidence that would
+answer it and give the answer you can give today. Mark an answer *open* if the evidence is missing.
+
+| Theory | Test question for the threshold of 0.20 (example) | Evidence that would answer it | Your answer |
+|---|---|---|---|
+| Principlism | Justice: are missed hypoxaemias shared equally between patients with darker and lighter pigmentation? | Missed hypoxaemia by group with denominators ([Lab W1, Part A](../exercises/lab-w1-following-the-chain.qmd#part-a)) | |
+| Consequences | Which threshold minimises expected harm, and at which stated cost ratio? | Harm per 1,000 across thresholds (Lab W2, Part A) | |
+| Duties | Which constraint must hold whatever the total, and does 0.20 meet it? | Missed share in each group at 0.20 | |
+| Virtues | What would a conscientious data science team have reported before the score went live? | The validation report: was performance shown by group? | |
+
+: Four theories as test questions for one technical decision. Replace the examples with your own questions if you prefer. {#tbl-w2-test-questions}
+
+### Device documentation card (unit 07) {#device-card}
+
+The fictitious monitor and the display of the score come with the factory settings below. Choose three rows, fill
+in the empty cells and use the numbers of Lab W2, Part B where they apply. The first row is an example.
+
+| Design decision | Factory setting | Value assumption | Affected group | Alternative | Where it belongs |
+|---|---|---|---|---|---|
+| Low-SpO2 alarm limit | Alarm below 92% | Detecting every desaturation is worth any number of alarms | Nurses (49 alarms per shift for eight patients); through them all monitored patients. At 88%: patients with darker pigmentation (14.5% of their true events detected) | Limit set per patient; a short alarm delay with escalation; display of signal quality | Risk management file (ISO 14971); usability file (IEC 62366-1) |
+| Alarm delay | None: alarm as soon as the display is below the limit | | | | |
+| Audio pause | Two minutes, for all patients on the central screen | | | | |
+| SpO2 display | Whole numbers, no uncertainty, no signal-quality indicator | | | | |
+| Score display | "LOW" in green; the numeric risk is hidden | | | | |
+| Escalation | An unanswered alarm is not forwarded | | | | |
+| Accuracy by skin pigmentation | Mentioned only in the instructions for use | | | | |
+
+: Device documentation card. All settings are fictitious. {#tbl-w2-device-card}
+
+### Structured controversy (unit 08) {#controversy}
+
+The motion is *"A device is neutral; whoever uses it is responsible."* One side argues for it, one against;
+groups argue the side they are given, not their own view. Roles, sequence (25 minutes) and the record sheet are on
+the [colloquium page](../exercises/project-colloquium.qmd#structured-controversy). One person acts as demarcation
+guard and says "clinical ethics" when the debate leaves the artefact.
+
+After the controversy, each person writes an argument sketch. It is the template for section 4 of the
+[position paper](../exercises/project-brief.qmd).
+
+| Element | Your entry |
+|---|---|
+| Claim (one sentence) | |
+| Reasons (two or three, each resting on a fact or number from the case) | |
+| Strongest objection | |
+| Reply | |
+| Where the question would become clinical ethics, in one sentence | |
+
+: Argument sketch. {#tbl-w2-argument-sketch}
+
+Examples of the demarcation point. "Should the patient have been admitted to intensive care at all?" is a clinical
+question about one patient. "How should nurses be distributed between patients in a full department?" is general
+resource allocation. "Did the monitor's default leave the nurse a realistic chance to notice the desaturation?"
+stays inside the course, because it asks about an artefact and the role that set it.
+
+## Materials
+
+- [Lab W2 · Thresholds, duties and alarms](../exercises/lab-w2-thresholds-and-alarms.qmd) with
+  [`r/w2-thresholds-alarms.R`](../r/w2-thresholds-alarms.R) and the shared case [`r/case.R`](../r/case.R).
+- Tables: [thresholds](../data/w2-thresholds.csv) (46 thresholds from 0.05 to 0.50),
+  [cost ratios](../data/w2-cost-ratios.csv), [alarm defaults](../data/w2-alarm-defaults.csv) (alarm limits 84–94%,
+  1 to 12 patients per nurse).
+- Paper version: the printed lab output, the test-question card, the device documentation card and the argument
+  sketch. Unit 08 needs no computer.
+
+## Four perspectives in this workshop
+
+- **Ethics.** Central. The same threshold looks different under each theory; the lab shows when the theories agree
+  and what it costs, per 1,000 patients, when they do not.
+- **Regulation.** Indirectly. Risk management and usability engineering standards are where a manufacturer should
+  document the cost ratio, the duty and the alarm presets; how standards relate to binding law follows in
+  [W9](w9-regulation-liability-responsibility.qmd) (legal status: November 2026).
+- **Data protection.** Only indirectly. Tuning thresholds or alarm presets on recorded monitor data from care would
+  use health data for a new purpose; [W4](w4-data-protection-and-governance.qmd) asks under which conditions.
+- **Security.** Only indirectly. An alarm setting that can be changed without a log, or a software update that
+  silently restores a factory preset, changes the artefact without anyone deciding it.
+
+## Interplay
+
+A sensitive alarm default moves the burden from the manufacturer's risk file to the nurse's attention: in the lab,
+49 alarms per shift for eight patients and a chance of only 0.29 that any one of them is answered. A conservative
+default moves the burden back to the patients and, because the reading overestimates low saturation more with
+darker pigmentation, onto patients with darker pigmentation, of whose true desaturations only about one in seven
+crosses the 88% limit. A threshold chosen by expected harm puts the burden where the cost ratio says; a duty
+constraint puts a floor under the group that would otherwise carry it. A default nobody chose decides all of this
+before anyone looks.
+
+## Transition to W3
+
+You leave W2 with four test questions, a device documentation card and an argument sketch. W3 moves from the device
+to the project: which review a data and technology project needs, what an ethics committee actually examines, and
+who is missing from the data when only those who consent are in it.
+
+## Further reading
+
+- [B21 · Ethics at the bedside and in study design – core reading](https://cttir.github.io/clinical-data-science-in-r/chapters/b21-ethics.html#sec-b21-core)
+  – principles applied to a clinical data science project.
+- [B22 · Regulating research software and clinical AI – core reading](https://cttir.github.io/clinical-data-science-in-r/chapters/b22-regulation.html#sec-b22-core)
+  – the regulatory frame in which risk management files are read.
+- [B06 · Accuracy, calibration and clinical utility – core reading](https://cttir.github.io/clinical-data-science-in-r/chapters/b06-accuracy-calibration-utility.html#sec-b06-core)
+  – thresholds and the clinical utility of a score.
+- [Strategy in R: Ethical Frameworks for Strategic AI](https://cttir.github.io/strategy-in-r/sec-ethics-frameworks.html)
+  – consequence-based, duty-based and virtue-based reasoning side by side.
+- [Scientometrics in R: Ethics and Responsible Metrics](https://cttir.github.io/scientometrics-in-r/ethics-and-responsible-metrics.html)
+  – how values enter a number in another domain.
+- [CTTIR Courses: Decision curves, NRI, IDI](https://cttir.github.io/courses/course2_regression/labs/lab_week4_session4.html)
+  – the threshold probability as a stated exchange rate between harms; returns in W6.
+
+## Sources
+
+- Beauchamp TL, Childress JF. *Principles of Biomedical Ethics*. 8th ed. Oxford University Press; 2019.
+  ISBN 9780190640873.
+- Jobin A, et al. The global landscape of AI ethics guidelines. *Nature Machine Intelligence*. 2019;1:389–399.
+  [doi:10.1038/s42256-019-0088-2](https://doi.org/10.1038/s42256-019-0088-2)
+- Mittelstadt B. Principles alone cannot guarantee ethical AI. *Nature Machine Intelligence*. 2019;1:501–507.
+  [doi:10.1038/s42256-019-0114-4](https://doi.org/10.1038/s42256-019-0114-4)
+- Floridi L, Cowls J. A unified framework of five principles for AI in society. *Harvard Data Science Review*.
+  2019;1(1). [doi:10.1162/99608f92.8cd550d1](https://doi.org/10.1162/99608f92.8cd550d1)
+- Morley J, et al. From what to how: an initial review of publicly available AI ethics tools, methods and research
+  to translate principles into practices. *Science and Engineering Ethics*. 2020;26:2141–2168.
+  [doi:10.1007/s11948-019-00165-5](https://doi.org/10.1007/s11948-019-00165-5)
+- Friedman B, Hendry DG. *Value Sensitive Design: Shaping Technology with Moral Imagination*. MIT Press; 2019.
+  [doi:10.7551/mitpress/7585.001.0001](https://doi.org/10.7551/mitpress/7585.001.0001)
+- Bonafide CP, et al. Association between exposure to nonactionable physiologic monitor alarms and response time in
+  a children's hospital. *Journal of Hospital Medicine*. 2015;10:345–351.
+  [doi:10.1002/jhm.2331](https://doi.org/10.1002/jhm.2331)
+- Sjoding MW, et al. Racial bias in pulse oximetry measurement. *New England Journal of Medicine*.
+  2020;383:2477–2478. [doi:10.1056/NEJMc2029240](https://doi.org/10.1056/NEJMc2029240)
+- Standards, named without links: ISO 14971:2019, Medical devices – Application of risk management to medical
+  devices; IEC 62366-1:2015 with Amendment 1:2020, Medical devices – Part 1: Application of usability engineering
+  to medical devices; IEC 60601-1-8, the collateral standard for alarm systems in medical electrical equipment.

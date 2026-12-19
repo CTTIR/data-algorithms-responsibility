@@ -1,0 +1,189 @@
+---
+title: "Lab W3 · Consent and selection"
+description: "Teaching unit 11: who signs a broad consent, how the research extract differs from the population it should represent, and what a model trained on consenters does when it meets everyone."
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../r/style.R")
+source("../r/course.R")
+knitr::read_chunk("../r/w3-consent-selection.R")
+```
+
+::: {.callout-note appearance="simple" icon=false}
+**Workshop:** [W3 · Research ethics and consent in data and technology projects](../lessons/w3-research-ethics-and-consent.qmd) ·
+**Teaching unit:** 11 · **Data:** synthetic, generated below with a fixed seed (5,000 emergency department visits) ·
+**Script:** [`r/w3-consent-selection.R`](../r/w3-consent-selection.R) (runs on its own in a fresh R session) ·
+**Tables:** [`w3-consent-population.csv`](../data/w3-consent-population.csv),
+[`w3-consent-models.csv`](../data/w3-consent-models.csv) · **Run time:** under 10 seconds
+:::
+
+In each part of the lab, follow the same five steps. State the decision, examine the data, identify the
+assumption and perform the calculation in R. Summarise the result in one sentence for the person who must
+act. All numbers are *synthetic* or teaching *assumptions*; none describes a real hospital, a real consent
+process or a real study.
+
+If you are new to R, first read the code and the complete printed output, then answer the questions on paper.
+If you are familiar with R, vary the assumption about consent in the population chunk. For example, let
+consent depend on age alone and identify which results in Part B change.
+
+The setting is the project from the [case sheets, Part B](casebook-w3-ethics-review.qmd#part-b): a data science team
+wants to develop the early-warning score of the index case from retrospective routine data. Only visits of patients
+who signed a broad consent during their stay may enter the research extract. The ethics committee asked one
+question that this lab answers with numbers: *who is missing, and does it matter?*
+
+```{r w3-packages}
+#| message: false
+```
+
+## Part A · Who is in the research extract (unit 11) {#part-a}
+
+**Decision.** The committee has to decide whether a consent-only extract is good enough for developing a score that
+will later be used on *every* patient in the emergency department, or whether it should ask for an additional
+analysis, a different consent model or a different legal basis.
+
+**Look at the data.** The synthetic population has 5,000 adult visits. For each visit we know age (years), a
+severity score at arrival (0 to 14 points), whether the patient deteriorated within 24 hours (transfer to intensive
+care or an emergency team call; *synthetic*) and whether the patient signed the broad consent.
+
+**Assumption.** Consent becomes less likely with higher severity and with higher age: very ill or very old patients
+are more often unable to sign, or are transferred or discharged before anyone asks, and there is no proxy consent
+(*assumption*). The overall consent share of about two thirds is chosen to lie close to the 66.9% of 161,604 eligible
+patients reported in a systematic review of consent for the use of medical records (Kho et al., 2009); the
+dependence on severity and age is ours, not theirs.
+
+```{r w3-population}
+```
+
+::: {.callout-tip title="Counter-check: predict first"}
+Before you run the next chunk: in the most severe band (7 points or more), did about 70%, about 50% or about 30% of
+patients sign the consent? And how many of the 110 deteriorations in that band remain in the extract?
+:::
+
+```{r w3-who-consents}
+```
+
+```{r fig-w3-consent}
+#| fig-cap: "Share of patients who signed the broad consent, by severity score at arrival and age group, with exact 95% confidence intervals. Synthetic population, n = 5,000 visits; the dependence of consent on severity and age is a teaching assumption."
+#| fig-alt: "Line chart with two lines that both fall from left to right. Patients aged 18 to 64 (blue circles, solid line): about 83% consent at 0 to 2 points, 71% at 3 to 4, 61% at 5 to 6 and 43% at 7 or more, with a wide interval in the last group. Patients aged 65 and older (orange triangles, dashed line) lie lower at every severity: about 73%, 57%, 41% and 26%."
+```
+
+**Report.** The extract contains `r dar_number(nrow(consenters))` of `r dar_number(n)` visits. Its event rate is
+`r format_prop(sum(consenters$deterioration), nrow(consenters))`, against
+`r format_prop(sum(population$deterioration), n)` in the population the score is meant for; among those who did
+not consent it is `r format_prop(sum(population$deterioration[population$consent == 0]), sum(population$consent == 0))`.
+In the most severe band only `r by_band$consented[4]` signed, and the extract keeps `r by_band$events_kept[4]` of
+the `r by_band$events_all[4]` deteriorations there. A handover sentence for the committee: *"In our teaching
+scenario the consent-only extract under-represents exactly the patients the score is for: the most severe band
+keeps only about one in four of its deteriorations."* The named bias is a **consent (selection) bias**: who enters
+the data depends on characteristics that are related to the outcome.
+
+::: {.callout-warning title="Common mistake"}
+Reporting the event rate of the extract as "the deterioration rate of the emergency department". The extract
+answers a question about consenters. Name the denominator every time:
+`r format_prop(sum(consenters$deterioration), nrow(consenters))` *consenters*, not visits.
+:::
+
+## Part B · A model trained on consenters meets everyone (unit 11) {#part-b}
+
+**Decision.** If the team develops the score on the extract, will its risk estimates be right for the full
+population? And would the team even notice a problem if it evaluated the model on the extract only?
+
+**Look at the data.** The same simple logistic model (age and severity, both linear; the model the project outline
+proposes) is fitted twice: once on the 3,367 consenters, once on all 5,000 visits as a reference that a real
+project never has. Row A is the reference, row B is what the project would report, row C is what deployment
+would meet.
+
+**Assumption.** The true risk rises more steeply with severity than a linear term can follow (*assumption*). This
+is common for scores that combine several abnormal vital signs, and it means that a model learns its slope mostly
+from the patients it sees.
+
+```{r w3-models}
+```
+
+```{r}
+#| label: tbl-w3-models
+#| tbl-cap: "The same logistic model (age and severity) trained on two data sets and evaluated where it will be used. Calibration-in-the-large compares the mean predicted risk with the observed event rate; the calibration intercept is 0 when they agree and positive when the model underestimates risk. Synthetic data; n as shown."
+knitr::kable(data.frame(
+  Row = results$model, `Trained on` = results$trained_on, `Evaluated on` = results$evaluated_on,
+  People = dar_number(results$n_eval), Events = results$events_eval, AUC = sprintf("%.3f", results$auc),
+  `Mean predicted` = dar_percent(results$mean_predicted), Observed = dar_percent(results$observed),
+  `Calibration intercept` = sprintf("%.2f", results$calib_intercept), check.names = FALSE))
+```
+
+Two things are worth noticing. A logistic model with an intercept is always calibrated-in-the-large on its own
+training data, so rows A and B show an intercept of 0.00 by construction; that number says nothing about the
+people who are missing. And the AUC of row B is lower than that of rows A and C, because the extract contains fewer
+severe patients and therefore a narrower range of risk: the evaluation in the extract would make the team believe
+the score ranks *worse* than it does, while hiding that it underestimates risk.
+
+```{r w3-by-band}
+```
+
+```{r fig-w3-calibration}
+#| fig-cap: "Observed share of deteriorations within 24 hours by severity band (grey squares, exact 95% CI) and the mean predicted risk of the same logistic model trained on the full population (blue circles) or on consenters only (orange triangles). Synthetic population, n = 5,000 visits; the steeper true risk curve is a teaching assumption."
+#| fig-alt: "Line chart of risk against four severity bands. All three series are close together below 7 points, between about 2% and 20%. In the band with 7 or more points the observed share is 55% (interval about 48% to 62%), the model trained on the full population predicts 49% and the model trained on consenters predicts 40%, clearly below the observed interval."
+```
+
+**Report.** Trained on consenters and applied to all `r dar_number(n)` visits, the model predicts a mean risk of
+`r dar_percent(results$mean_predicted[3])` against an observed `r dar_percent(results$observed[3])`, with an almost
+unchanged AUC (`r sprintf("%.3f", results$auc[3])` against `r sprintf("%.3f", results$auc[1])`). The shortfall is
+concentrated in the most severe band: predicted `r calibration_by_band$model_C[4]`, observed
+`r calibration_by_band$observed[4]`, a gap of `r sprintf("%.1f", gap_severe_pp)` percentage points. A defensible
+sentence for the committee: *"Developed on consenters only, the score would underestimate the risk of the sickest
+patients, the group least represented in the extract; we propose a pre-specified calibration check by severity
+band in the full population before any prospective use."* Whether that check is possible depends on the legal basis
+for using data of non-consenters in aggregate form, which is a question for the data protection officer (W4).
+
+::: {.callout-tip title="Counter-check: predict first"}
+Now let consent depend on the outcome itself: patients who deteriorate soon after arrival are rarely asked, and age
+and severity no longer matter. Before you run the chunk, decide: will the AUC fall, will the calibration fail, or
+both?
+:::
+
+```{r w3-countercheck}
+```
+
+When consent depends on the outcome, the extract keeps only `r countercheck$extract_events[2]` of
+`r countercheck$extract_events[1]` deteriorations. The AUC stays at `r sprintf("%.3f", countercheck$auc[2])`, but the
+mean predicted risk falls to `r dar_percent(countercheck$mean_predicted[2])` against an observed
+`r dar_percent(countercheck$observed[2])`; the calibration intercept is `r sprintf("%.2f", countercheck$calib_intercept[2])`.
+This is the logic of a case–control sample: selecting on the outcome leaves the logistic slopes almost untouched
+and shifts the intercept, so the ranking survives and the risks do not. In a real project nobody can tell from the
+extract alone which mechanism was at work; that is why the committee should ask for the comparison with aggregate
+data of everyone, not for a higher AUC.
+
+::: {.callout-warning title="Common mistake"}
+Judging representativeness from the overall consent share ("two thirds consented, that is plenty") or from an
+unchanged AUC. Both looked reassuring here. The consent share in the most severe band, `r by_band$consented[4]`,
+and the calibration by severity band showed the problem. Always report consent and calibration *by subgroup*, with
+*x/n*.
+:::
+
+## Your record for the workshop
+
+1. The comparison table (Part A): event rate in the extract and in the population, each as *x/n*, and the consent
+   share in the most severe band.
+2. The name of the bias and one sentence on the mechanism: who is missing, and why that is related to the outcome.
+3. The model table (Part B) with the calibration gap in the most severe band, and one condition you would add to
+   the committee's vote in the [case sheets](casebook-w3-ethics-review.qmd#part-b).
+4. Your answer to the counter-check: which number did not reveal the selection?
+
+Download the tables linked at the top if you want to continue in a spreadsheet. The script writes the same files
+to `output/` (or to the folder in `DAR_OUTPUT`) when you run it on your own.
+
+```{r w3-save}
+#| include: false
+```
+
+## Further reading
+
+- [CTTIR Courses: MCAR, MAR, MNAR](https://cttir.github.io/courses/course3_design_causal/labs/lab_week2_session1.html)
+  – the missing-data mechanisms behind Part A and the counter-check.
+- [CTTIR Courses: Calibration, discrimination, ROC/AUC, Brier score](https://cttir.github.io/courses/course2_regression/labs/lab_week3_session5.html)
+  – why a stable AUC can hide a calibration failure.
+- [CTTIR Tutorials: Population vs. Sample](https://cttir.github.io/tutorials/tutorials/statistical-foundations/population-vs-sample.html)
+  – the general question of which population a sample speaks for.
+- [B03 · How data arise](https://cttir.github.io/clinical-data-science-in-r/chapters/b03-how-data-arise.html#sec-b03-core)
+  in *Clinical Data Science in R* – selection along the path from patient to data set.

@@ -1,0 +1,5 @@
+"model","trained_on","evaluated_on","n_eval","events_eval","auc","mean_predicted","observed","difference_pp","calib_intercept"
+"A","Full population","Full population",5000,418,0.791647783400408,0.0836000000001358,0.0836,1.3582190927508e-11,7.75323279649771e-10
+"B","Consenters","Consenters (what the project reports)",3367,199,0.729039769554845,0.059103059103326,0.0591030591030591,2.66904554013792e-11,1.82923093127313e-08
+"C","Consenters","Full population (what deployment meets)",5000,418,0.791782489834363,0.0778467757434282,0.0836,-0.575322425657175,0.0873070351834238
+"D","Consenters, consent depends on outcome","Full population",5000,418,0.792378748545902,0.047495337503233,0.0836,-3.6104662496767,0.692174378242689

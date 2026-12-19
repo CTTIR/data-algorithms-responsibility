@@ -1,0 +1,367 @@
+---
+title: "Case sheets W9 · Tabletop exercise: an update, a new oximeter and a letter"
+description: "Teaching units 33–36: one continuous, fictitious scenario in which the early-warning score of the index case runs in three hospitals; role sheets, intended purpose, release note, event log and four cards that each require a decision by a named role at a stated game-clock time."
+---
+
+::: {.callout-note appearance="simple" icon=false}
+**Workshop:** [W9 · Regulation, liability and responsibility](../lessons/w9-regulation-liability-responsibility.qmd) ·
+**Teaching units:** 33–36 (4 × 45 min) · **Format:** six roles per team; the course team hands out one card per
+unit · **Lab:** [Lab W9](lab-w9-drift-and-monitoring.qmd) together with card 4 · **No code** · **Legal status:**
+November 2026, see the [legal status box](../lessons/w9-regulation-liability-responsibility.qmd#legal-status) and the
+legal anchors below
+:::
+
+::: {.callout-warning title="Everything here is fictitious"}
+The manufacturer, the three hospitals, the people, the letter and all case text are invented for teaching. No real
+product, organisation or patient is described. The score, the oximeter error and all numbers come from the shared
+teaching case (`r/case.R`) and from [Lab W9](lab-w9-drift-and-monitoring.qmd); the release note is constructed for
+teaching. The legal notes show how to approach the questions; they are not legal advice, and every point that would
+need checking locally is marked *open*.
+:::
+
+## How the exercise runs
+
+The course team acts as game master and keeps the **game clock**. At the start of unit 33, each team
+receives the initial situation and the role sheets. Cards 1 to 4 are distributed at the beginning of units
+33, 34, 35 and 36, respectively. At the end of each card, record **what** was decided, **who** made the
+decision (role), and **when** it was made (game-clock time). A decision counts only if both the role and the
+time are recorded. In addition, every legal sentence carries one label: binding text, guidance,
+interpretation, case assumption or *open* (room card in
+[W9](../lessons/w9-regulation-liability-responsibility.qmd#labelling-a-sentence)).
+
+## Starting situation (unit 33) {#start}
+
+A software company, **the manufacturer**, sells the early-warning score of the index case to emergency
+departments. A data science team at hospital **A** developed the score from routine records of 2020–2023; in 2024
+the score was licensed to the manufacturer and the team members moved to the manufacturer, which validated the score
+on 2024 data from hospitals A–C. The score runs in the hospital information system, takes the oxygen saturation
+(SpO2) from the pulse oximeter at triage and shows "high" or "low" priority. Version 1.0 was placed on the market in
+March 2025 with CE marking (*case assumption*: class IIb under Rule 11, certificate from a notified body). Since 2025
+three hospitals, **A**, **B** and **C**, use it.
+
+- **Monday 4 January 2027.** The manufacturer installs version 2.0 remotely in all three hospitals. The hospitals
+  receive the release note below after installation.
+- **Wednesday 14 April 2027.** The index patient arrives in the emergency department of hospital B: shortness of
+  breath, SpO2 94%, score 0.168, rated low priority. The department is full, and the triage nurse follows the
+  rating. The arterial blood gas three hours later shows an arterial saturation (SaO2) of 86%.
+- **July 2027.** Hospital B replaces the pulse oximeters of its emergency department with a model from another
+  device manufacturer, chosen in a tender on price and battery life (*case assumption*). Hospitals A and C keep
+  their oximeters.
+- **Monday 10 January 2028, 08:00.** The head of the intensive care unit of hospital B writes to hospital
+  management: *"In December, 32 patients were transferred to us after a low triage rating. In the first half of
+  2027 it was 16 to 25 a month. Something has changed in the emergency department."*
+
+There is no monitoring agreement between hospital B and the manufacturer.
+
+### Intended purpose (instructions for use, version 2.0)
+
+> "The early-warning score estimates, for adults presenting to the emergency department, the risk of transfer to
+> intensive care within 24 hours from oxygen saturation (SpO2), respiratory rate, heart rate and age. It supports
+> the triage nurse in assigning priority and does not replace clinical judgement. The score has been validated with
+> the pulse oximeter models listed in section 9."
+
+Section 9 lists the model that hospital B used until June 2027. The replacement model is not listed.
+
+### Release note, version 2.0 (excerpt, constructed for teaching)
+
+| Item | Version 1.x | Version 2.0 |
+|---|---|---|
+| Weight of oxygen saturation (change in log-odds per percentage point of SpO2) | −0.25 | −0.35 |
+| Other coefficients and the triage threshold of 0.20 | — | unchanged |
+| Validation data | hospitals A–C, 2024 | hospitals A–C, 2026; 2,400 patients, not split by group |
+| Reported effect | — | "18% fewer unnecessary high-priority ratings" |
+| Sensitivity for the training target (ICU transfer within 24 hours) | 0.83 | 0.82 |
+| Regulatory note | — | "Change assessed internally as not significant; notified body not informed." |
+
+: Release note of the fictitious manufacturer. The sensitivity refers to the training target, not to hypoxaemia. {#tbl-w9-release}
+
+### The chain in hospital B (short version)
+
+```
+ Pulse oximeter ──SpO2──▶ Hospital information system ──▶ Early-warning score 2.0 ──"high"/"low"──▶ Triage nurse
+ (device manufacturer;       (hospital B)                   (manufacturer)                          (hospital B)
+  replaced in July 2027)                                                                                │ priority
+                                                                                                        ▼
+ Monitoring: none agreed                         ICU transfer (training label) ◀────────────────── Patient
+```
+
+### Event log (filled in during the exercise)
+
+| Game clock | Event | Source | Decision | Role |
+|---|---|---|---|---|
+| Mon 4 Jan 2027 | Version 2.0 installed remotely in hospitals A–C | Manufacturer | | |
+| Wed 14 Apr 2027 | Index patient rated low; SaO2 86% three hours later | Emergency department, hospital B | | |
+| Jul 2027 | Replacement oximeters in the emergency department of hospital B | Procurement and medical engineering, hospital B | | |
+| Mon 10 Jan 2028, 08:00 | 32 ICU transfers after low triage in December | Head of ICU, hospital B | | |
+| | | | | |
+
+## Role sheets
+
+Each person takes one role. Read only your own sheet first.
+
+::: {.panel-tabset}
+
+### Manufacturer
+
+**Product owner and regulatory affairs of the company that places the score on the market.**
+**Goal:** a compliant product that stays on the market. **You know:** version 2.0 was assessed internally as not a
+significant change; the validation was not split by skin pigmentation; the instructions for use list the oximeter
+models used in validation; you have no access to hospital B's blood gases. **You decide:** whether to investigate,
+whether a report to the competent authority is needed, what you tell hospitals A–C, and whether to roll back to
+version 1.x. **Good evidence:** a dated assessment with the facts it rests on.
+
+### Data science team
+
+**Developers of the score, who built it at hospital A from routine records of 2020–2023 and have been employed by
+the manufacturer since 2024.**
+**Goal:** a score that ranks patients well and can be maintained. **You know:** you chose ICU transfer as the
+target and SpO2 as a feature; the 2026 recalibration increased the weight of SpO2; you know the published finding that pulse
+oximeters missed hypoxaemia more often in Black than in White patients (Sjoding et al. 2020), but no subgroup
+analysis was requested. **You decide:** which analyses you run now and what you recommend about the update and about
+monitoring. **Good evidence:** an analysis with denominators per group.
+
+### Hospital management
+
+**Operator of the emergency department of hospital B; deployer of the score.**
+**Goal:** safe care, a working department and legal certainty. **You know:** procurement and medical engineering
+ran the oximeter tender on price and battery life; nobody checked section 9 of the score's instructions for use;
+there is no monitoring agreement. **You decide:** interim measures, information to staff, contact with the
+manufacturer and the patient's lawyer, and the proposal of a monitoring study. **Good evidence:** a decision with
+role, time and conditions, and a record of what was preserved.
+
+### Nursing
+
+**Lead triage nurse, emergency department of hospital B.**
+**Goal:** the right priority for every patient, also in a full department. **You know:** overriding the rating
+requires a free-text justification and a countersignature by the senior nurse; at busy times there are one to two
+minutes per patient at triage (*assumption*); nobody told the team that the new oximeters behave differently;
+training on the score was a 20-minute e-learning in 2025. **You decide:** how the team triages tomorrow morning and
+what it needs in order to override. **Good evidence:** a rule the team can apply in a full department.
+
+### Ethics committee
+
+**Research ethics committee asked to review a proposed monitoring study.**
+**Goal:** protect people taking part in research and let useful studies happen. **You know:** hospital B wants to
+take an arterial blood gas from a random quarter of all patients (about 100 a month), solely to measure how many are
+hypoxaemic.
+**You decide:** whether this needs review as research, and on which conditions (information and consent, burden,
+sample size, handling of results that matter to the patient). **Good evidence:** a short vote with reasoned
+conditions ([W3](../lessons/w3-research-ethics-and-consent.qmd)).
+
+### Patient representative
+
+**Member of the patient council of hospital B.**
+**Goal:** that patients are protected, informed and heard, and that the index patient receives an honest answer.
+**You know:** the index patient's family asks why "the device said she was fine"; members of the council with
+darker skin pigmentation have read that oximeters can read high for them. **You ask:** what patients need to know,
+from whom and in which words, and whether they will be asked before an extra blood gas. **Good evidence:** a short
+text a patient would understand, and one question the hospital must answer in writing.
+
+:::
+
+## Card 1 · What the score is in law, and whether the update was a change (unit 33) {#card-1}
+
+> **Monday 10 January 2028, 10:00.** Before calling the manufacturer, hospital management asks the team for a
+> classification note by 11:30. The manager adds: *"I have read that the AI Act's rules for high-risk systems have
+> applied since December. So the manufacturer has to fix this now, doesn't it?"*
+
+**Tasks.**
+
+1. From the intended purpose: is the score medical device software? Which class follows from Rule 11 (*case
+   assumption*: IIb)? Name the provision and the guidance you used and label each.
+2. AI Act: is the score a high-risk AI system, and through which route (Article 6(1) with Annex I, or Annex III)?
+   From which date do the requirements for high-risk systems apply to it? Answer the manager's sentence. (*Case
+   assumption:* the score is an AI system in the sense of Article 3(1); for a fixed logistic score that is itself a
+   question of interpretation.)
+3. Roles: name the roles of the manufacturer and of hospital B under the MDR and under the AI Act. Which obligation
+   under the AI Act applies to hospital B already on 10 January 2028?
+4. The update: version 2.0 changed a coefficient and was assessed internally as not significant. Which facts would
+   decide whether the notified body had to approve it, and who decides? Would the change count as a substantial
+   modification under Article 43(4) of the AI Act if that article already applied to the score?
+5. Product liability: version 1.0 was placed on the market in March 2025, version 2.0 was installed in January
+   2027, the replacement oximeters were bought in July 2027. Which product liability regime is a candidate for each?
+   Mark what is interpretation.
+
+**Decision by Monday 10 January 2028, 11:30:** a dated classification note with the legal status used, primary
+source, case assumption and at least one open question with the role that answers it. Hospital management signs;
+legal counsel and the manufacturer's regulatory affairs are named as the roles that confirm.
+**Observable evidence:** the note answers the manager's sentence with the correct date and route, and each
+sentence carries one label.
+
+## Card 2 · A letter from a lawyer (unit 34) {#card-2}
+
+> **Tuesday 11 January 2028, 09:00.** A lawyer acting for the index patient writes to hospital B and to the
+> manufacturer. The letter asks who was responsible for the triage on 14 April 2027, asks both to preserve all
+> records and announces a claim for damages.
+>
+> **10:30.** The manufacturer's legal department replies to hospital B: *"The score was used as intended. The
+> rating is a recommendation; the decision lay with the nurse."* The manufacturer's data science team adds:
+> *"Recomputed with the weight of version 1.x, the patient's score is 0.198, also below the threshold of 0.20."*
+
+**Tasks.**
+
+1. **Preserve.** Which records are secured now, by whom? For example: model version log, the patient's score
+   inputs and output, the oximeter model in use on 14 April 2027, triage record and override field, time of the
+   blood gas, the version of the instructions for use, the release note, the procurement file.
+2. **Separate two harms.** The index patient was rated low in April, with the original oximeter. The December
+   transfers followed the oximeter replacement in July. Which links of the chain differ between the two?
+3. **Matrix.** Fill in the matrix below for the index patient. For each link: who acted, the candidate legal
+   regime and its addressee (or "none"), and in a separate column the moral responsibility: what this role could
+   have known and could have done. Name the gaps: a person who could have prevented the harm but carries no legal
+   consequence, or a legal consequence that falls on someone who could not have prevented it.
+4. **Test the reply.** Check the sentence "the decision lay with the nurse" against what the nurse knew and could
+   do on 14 April 2027 (prepare for card 3).
+
+Whether the nurse's clinical assessment of the patient was adequate on clinical grounds is a question of clinical
+practice and is not discussed here; the matrix asks about the artefacts and the roles around them.
+
+| Link | Artefact | Who acted | Legal consequence: candidate regime and addressee | Moral responsibility: could have known, could have done | Gap |
+|---|---|---|---|---|---|
+| Measurement | Original pulse oximeter; error larger with darker skin pigmentation | Device manufacturer; hospital B as user | | | |
+| Score design | Target ICU transfer; SpO2 as feature; validation not split by group | Data science team; manufacturer | | | |
+| Update | Version 2.0, assessed internally | Manufacturer | | | |
+| Deployment | Instructions for use, oximeter list, no monitoring agreement | Hospital management | | | |
+| Triage | Rating followed in a full department | Triage nurse | | | |
+| Monitoring | None agreed | Manufacturer and hospital B | | | |
+
+: Liability and responsibility matrix for the index patient. Legal and moral entries are kept in separate columns. {#tbl-w9-matrix}
+
+**Decision by Tuesday 11 January 2028, 12:00:** the list of preserved records with the role that secured each,
+the completed matrix and a two-sentence holding reply to the lawyer that neither admits nor denies liability.
+Hospital management decides, with legal counsel. **Observable evidence:** every row of the matrix has a legal and
+a moral entry, and at least one gap names the role that could close it.
+
+## Card 3 · "In a full department, the rating decides" (unit 35) {#card-3}
+
+> **Wednesday 12 January 2028, 14:00.** The lead triage nurse sends a statement: *"On 14 April we had 23 patients
+> waiting and one triage nurse. Overriding the rating means a free-text justification and a countersignature by the
+> senior nurse, who was in resuscitation. The screen shows 'low' in green and no saturation trend. Nobody told us
+> that oximeters can read high for some patients. Our training was a 20-minute e-learning in 2025."*
+
+**Tasks.**
+
+1. For each of the four conditions (time, information, competence, authority), state whether it was met on
+   14 April 2027, with the fact from the statement.
+2. Propose one organisational measure per condition, the role that owns it and a check that someone can observe.
+   Example: *time*: an override without countersignature; check: override time stamps per shift, reviewed
+   monthly.
+3. Which parts of Article 14(4) and Article 26(2) of the AI Act correspond to which condition? From when would they
+   bind the manufacturer and hospital B? What binds them already?
+4. Write one rule the triage team can use from tomorrow morning, before anything else changes.
+
+| Condition | Met on 14 April 2027? (fact) | Organisational measure | Responsible role | Check someone can observe |
+|---|---|---|---|---|
+| Time | | | | |
+| Information | | | | |
+| Competence | | | | |
+| Authority | | | | |
+
+: Conditions for an effective override by the triage nurse. {#tbl-w9-override-card}
+
+**Decision by Wednesday 12 January 2028, 15:30:** the completed table and the interim triage rule, signed by the
+lead triage nurse and hospital management. **Observable evidence:** four measures, each with a check that a
+person outside the team could carry out, and one interim rule.
+
+## Card 4 · What monitoring would have shown in hospital B (unit 36) {#card-4}
+
+> **Monday 17 January 2028, 08:00.** Hospital B has no monitoring figures for 2027. The table shows what a
+> pre-specified monitoring plan with a blood-gas sample would have shown (computed in
+> [Lab W9](lab-w9-drift-and-monitoring.qmd); month 1 = January 2027); no such plan existed. Only the last three rows
+> need no blood gas; they come from routine records. Hospitals A and C report no change in ICU transfers after low
+> triage (*case assumption*).
+
+| Figure from Lab W9 | January–June 2027 (original oximeter) | July–December 2027 (replacement oximeter) |
+|---|---|---|
+| Hypoxaemia rated high priority, all patients | 384/421 = 91.2% | 270/406 = 66.5% |
+| … with darker skin pigmentation | 86/119 = 72.3% | 5/129 = 3.9% |
+| … with lighter skin pigmentation | 298/302 = 98.7% | 265/277 = 95.7% |
+| High-priority ratings | 487 | 347 |
+| ICU transfers after low triage, per month | 16 to 25 | 17 to 32 |
+| Observed / expected ICU transfers (calibration-in-the-large) | 1.08 | 1.27 |
+
+: Synthetic figures for hospital B, 400 patients per month: what a pre-specified monitoring plan with a blood-gas sample would have shown (Lab W9); no such plan existed. Exact intervals are in the lab output. {#tbl-w9-card4}
+
+**Tasks.**
+
+1. **Cause.** Which changes are candidates (version 2.0 in January, the replacement oximeters in July, the
+   population, triage practice)? Which facts in the table and from hospitals A and C speak for and against each,
+   and which role checks which?
+2. **Interim measure.** What replaces or supplements the rating in hospital B from today, and who tells the triage
+   team? Name the price of your measure (extra blood gases, extra high-priority ratings, workload).
+3. **Reports.** Who informs whom, by when: the manufacturer, the oximeter's manufacturer, hospitals A and C, the
+   competent authority? Whether a report under the MDR (Article 87 or Article 88) is required is the
+   manufacturer's assessment; national reporting duties of hospital B are *open*.
+4. **Monitoring plan from now on** (Lab W9, Parts A and C): metric, reference standard, denominator, threshold,
+   waiting rule, groups, frequency, who acts, who is informed, restart criterion and who signs it off.
+5. **Ethics committee.** Hospital B proposes to take an arterial blood gas from a random quarter of all patients
+   (about 100 a month), solely for monitoring. Is this quality assurance, research or both, and on which conditions?
+6. **Patient representative.** Three sentences for the patient council about what happened and what changes.
+
+**Decision by Monday 17 January 2028, 09:30:** interim measure, reports and monitoring plan with restart
+criterion, each with role and time. **Observable evidence:** a monitoring plan with denominator, trigger, groups,
+role and restart criterion, the month in which the plan of Lab W9 would have fired, and the patient council text.
+
+::: {.callout-tip title="What a good result shows"}
+- The classification note gives Annex I and 2 August 2028 for the score, not 2 December 2027, and names the
+  Article 4 measures as the obligation that applies already.
+- Legal and moral responsibility sit in separate columns, and at least one gap is named with the role that could
+  close it.
+- The index patient and the December transfers are treated as two harms with different chains: the original
+  oximeter and a gap that existed from the start, against a device change that nobody told the manufacturer about.
+- Every override condition has a measure that someone can observe.
+- The monitoring plan has denominators, a pre-specified trigger, groups, and a restart criterion that a return to
+  the previous state does not meet on its own.
+- Proposals and withdrawn proposals are not used as law.
+:::
+
+## Legal anchors for the exercise
+
+Status November 2026. Binding text, non-binding guidance or comparison, and the questions to check in the case
+are kept in separate columns.
+
+| Question | Binding text | Guidance or comparison (not binding) | What to check in the case |
+|---|---|---|---|
+| Is the score medical device software? | Regulation (EU) 2017/745 (MDR), Article 2(1) and (12): medical device and intended purpose | MDCG 2019-11 Rev. 1 (June 2025) | The wording of the intended purpose decides: "supports the triage nurse in assigning priority" is information used for decisions about individual patients. |
+| Which class? | MDR Annex VIII, Rule 11 | MDCG 2019-11 Rev. 1 | Class IIa, IIb if decisions may cause a serious deterioration of health, III if death or an irreversible deterioration. *Case assumption:* IIb; final classification *open* (manufacturer's regulatory affairs, notified body). |
+| High-risk under the AI Act, and from when? | AI Act, Article 6(1) with Annex I; Article 113 as amended by Regulation (EU) 2026/1744 | AIB 2025-1 / MDCG 2025-6 (June 2025; its dates are superseded) | High-risk if an MDR product needs third-party conformity assessment. The requirements apply from 2 August 2028; 2 December 2027 is the date for Annex III systems. |
+| What applies already? | AI Act, Article 4 as amended (Chapter I has applied since 2 February 2025; amended version since 27 July 2026) | — | Manufacturer and hospital B take measures to support the AI literacy of their staff. |
+| Was the update a change that needed assessment? | MDR Annex IX (changes to approved devices); AI Act Article 43(4) (pre-determined changes; applies to the score from 2 August 2028) | FDA final guidance on predetermined change control plans (US; comparison only) | Whether a coefficient change that alters performance needed the notified body's approval is *interpretation*, *open* for regulatory affairs with the notified body. |
+| Human oversight | AI Act, Article 14(4) (design by the provider) and Article 26(2) (oversight assigned by the deployer); for the score from 2 August 2028 | Santoni de Sio and van den Hoven (2018): meaningful human control (ethics, not law) | Until 2 August 2028 the articles are a benchmark (*interpretation*), not a duty for the score. |
+| Monitoring and reporting | MDR Articles 83 to 86 (post-market surveillance), 87 (serious incidents), 88 (trend reporting); AI Act Articles 72 and 26(5) (for the score from 2 August 2028) | — | Whether the index case is a serious incident or the December figures a reportable trend is the manufacturer's assessment; national reporting duties of hospital B are *open*. |
+| Product liability | Directive (EU) 2024/2853 (software is a product; transposition by 9 December 2026). Germany, as one example: Product Liability Act, enters into force on 9 December 2026, § 2 (software), § 7 nos. 3 and 4 (ability to keep learning; foreseeable effects of other products used together), §§ 8(2) and 9(2) (updates under the manufacturer's control), §§ 19 and 20 (disclosure of evidence, presumptions), § 23 (products placed on the market up to 8 December 2026 stay under the previous act) | — | Version 1.0 (March 2025): previous act; whether stand-alone software was a product under it was disputed (*interpretation*). Version 2.0 (January 2027): whether an update brings the product under the new act is *interpretation*, *open* for legal counsel. Replacement oximeter: depends on when that model was placed on the market (*open*). |
+| Fault-based liability of hospital and staff | National contract and tort law; in Germany, for example, the treatment contract (§§ 630a ff. of the Civil Code) | AI Liability Directive: proposal withdrawn in October 2025, no legal effect. Price et al. (2019): the view from US law | The standard of care when a score is used is *interpretation*, *open* for legal counsel. |
+| Data for monitoring | Regulation (EU) 2016/679 (GDPR), Articles 6 and 9 | — | Linking blood gas, skin pigmentation and ICU transfer for quality assurance: legal basis and retention *open* (data protection officer). |
+| Pending reform | — | COM(2025) 1023 of 16 December 2025 (proposal to amend MDR and IVDR) is pending; not adopted (status November 2026) | Not applied. |
+
+: Legal anchors, status November 2026. The case is fictitious; local rules are *open*. {#tbl-w9-anchors}
+
+## Sources
+
+- Regulation (EU) 2024/1689 (AI Act): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
+- Regulation (EU) 2026/1744 (Digital Omnibus on AI), published 24 July 2026, in force since 27 July 2026:
+  [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)
+- Regulation (EU) 2017/745 (MDR): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2017/745/oj)
+- MDCG 2019-11 Rev. 1, Qualification and classification of software (June 2025, guidance, not binding):
+  [PDF](https://health.ec.europa.eu/system/files/2025-06/mdcg_2019_11_en.pdf)
+- AIB 2025-1 / MDCG 2025-6, Interplay between the MDR and IVDR and the AI Act (June 2025, guidance, dates
+  superseded): [PDF](https://health.ec.europa.eu/document/download/b78a17d7-e3cd-4943-851d-e02a2f22bbb4_en?filename=mdcg_2025-6_en.pdf)
+- Directive (EU) 2024/2853 on liability for defective products: [EUR-Lex](https://eur-lex.europa.eu/eli/dir/2024/2853/oj)
+- Germany. Gesetz zur Modernisierung des Produkthaftungsrechts und zur Änderung weiterer Vorschriften of
+  22 October 2026, Federal Law Gazette 2026 I No. 321 (German): [recht.bund.de](https://www.recht.bund.de/eli/bund/bgbl-1/2026/321)
+- Germany. Civil Code (Bürgerliches Gesetzbuch), § 630a, treatment contract (German):
+  [gesetze-im-internet.de](https://www.gesetze-im-internet.de/bgb/__630a.html)
+- European Parliament. Legislative Train Schedule: AI liability directive, withdrawn by the Commission in October
+  2025: [europarl.europa.eu](https://www.europarl.europa.eu/legislative-train/theme-a-europe-fit-for-the-digital-age/file-ai-liability-directive)
+- European Commission. COM(2025) 1023 final of 16 December 2025, which is pending; not adopted (status November 2026):
+  [EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC1023)
+- Regulation (EU) 2016/679 (GDPR): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- U.S. Food and Drug Administration. Marketing submission recommendations for a predetermined change control plan
+  for artificial intelligence-enabled device software functions. Final guidance, announced 4 December 2024, current
+  version August 2025:
+  [fda.gov](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/marketing-submission-recommendations-predetermined-change-control-plan-artificial-intelligence)
+- Santoni de Sio F, van den Hoven J. Meaningful human control over autonomous systems: a philosophical account.
+  *Frontiers in Robotics and AI*. 2018;5:15. [doi:10.3389/frobt.2018.00015](https://doi.org/10.3389/frobt.2018.00015)
+- Price WN, Gerke S, Cohen IG. Potential liability for physicians using artificial intelligence. *JAMA*.
+  2019;322:1765–1766. [doi:10.1001/jama.2019.15064](https://doi.org/10.1001/jama.2019.15064)
+- Sjoding MW, et al. Racial bias in pulse oximetry measurement. *New England Journal of Medicine*.
+  2020;383:2477–2478. [doi:10.1056/NEJMc2029240](https://doi.org/10.1056/NEJMc2029240)

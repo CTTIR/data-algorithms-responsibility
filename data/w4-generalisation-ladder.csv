@@ -1,0 +1,8 @@
+"step","age","region","date","records","classes","k","unique","below_5"
+"0 raw","1 year","2 digits","day",1000,998,1,0.996,1
+"1 date to month","1 year","2 digits","month",1000,944,1,0.891,1
+"2 age to 5 years","5 years","2 digits","month",1000,778,1,0.602,0.995
+"3 age to 10 years","10 years","2 digits","month",1000,647,1,0.43,0.94
+"4 region to 1 digit","10 years","1 digit","month",1000,243,1,0.076,0.282
+"5 date to quarter","10 years","1 digit","quarter",1000,121,1,0.054,0.072
+"6 suppress below 5","10 years","1 digit","quarter",928,60,5,0,0

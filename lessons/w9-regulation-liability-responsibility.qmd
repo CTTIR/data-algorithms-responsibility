@@ -1,0 +1,285 @@
+---
+title: "W9 · Regulation, liability and responsibility"
+description: "Workshop W9, teaching units 33–36: a dated classification of the early-warning score under the MDR and the AI Act, a matrix that keeps legal and moral responsibility apart, the conditions for an effective override, and a monitoring plan with a pre-specified trigger."
+---
+
+::: {.callout-note appearance="simple" icon=false}
+**Part IV · Assigning and defending responsibility** · **Level:** independent application · **Teaching units:**
+33–36 (4 × 45 min) · **Core reading:** on this page (about 10 minutes) ·
+**Lab:** [Lab W9](../exercises/lab-w9-drift-and-monitoring.qmd) ·
+**Case sheets:** [Tabletop exercise: an update, a new oximeter and a letter](../exercises/casebook-w9-tabletop.qmd) ·
+**Legal status:** November 2026
+:::
+
+## Guiding question
+
+**Who bears the legal consequence, who the moral responsibility, and who notices when a model gets worse?**
+
+## Learning objectives
+
+By the end of this workshop you can
+
+1. classify the fictitious early-warning score from its intended purpose under the MDR and the AI Act, name the
+   roles and the date from which each obligation applies, and label every sentence of your note as binding text,
+   guidance, interpretation, case assumption or *open*;
+2. fill in a liability and responsibility matrix for every link of the chain, with the legal consequence and the
+   moral responsibility in separate columns, and name at least one gap;
+3. state the conditions under which a triage nurse can effectively override the score (time, information,
+   competence, authority) and propose for each one organisational measure that someone can check;
+4. write a monitoring plan with metric, reference standard, denominator, pre-specified trigger, responsible role
+   and restart criterion, and compute in R the month in which it would have fired;
+5. show with denominators how an aggregate monitoring metric can stay above its threshold while one group of
+   patients is already poorly served.
+
+## Core reading
+
+**Three questions, three kinds of answer.** When the index patient was rated low, three different questions
+arise. *Who bears the legal consequence* is decided by courts and authorities under the law that applied on a
+given date; the answer depends on roles that the law defines (manufacturer, provider, deployer, user) and on facts
+such as when a product was placed on the market. *Who bears moral responsibility* asks who could have known, who
+could have acted and who owed it to the patient to do so; it looks back (who must answer for this harm) and
+forward (who must prevent the next one). *Who notices when a model gets worse* is a question of organisation:
+someone must look at the right number, with the right denominator, often enough, and be allowed to act. The three
+answers rarely name the same person, and this workshop keeps them in separate columns.
+
+**What the score is in law.** Whether software is a medical device depends on its intended purpose, not on its
+technology. The early-warning score provides information used to prioritise individual patients, so under the Medical
+Device Regulation (MDR) it is medical device software, and Rule 11 in Annex VIII sets its class; MDCG 2019-11 Rev. 1
+is guidance on both steps, not law. The AI Act adds requirements for AI systems. An AI system that is a medical device
+needing assessment by a notified body is high-risk through Article 6(1) and Annex I. Since Regulation (EU) 2026/1744,
+the requirements for such products apply from 2 August 2028, later than for the systems listed in Annex III (2
+December 2027). Joint guidance of the AI Board and the Medical Device Coordination Group (MDCG 2025-6) explains how
+the two regimes fit together, but its dates are superseded. A Commission proposal of December 2025 to amend the MDR
+and IVDR is pending; not adopted (status November 2026). Aboy et al. (2024) give an overview of the dual regime.
+Regulation decides what a manufacturer must document and check; it does not decide who compensates a harm.
+
+**Liability.** Directive (EU) 2024/2853 on product liability names software as a product, makes it easier for
+injured people to obtain evidence and to rely on presumptions, and keeps a manufacturer liable for defects caused
+by updates while the product remains under its control. A directive reaches people through national law: in
+Germany, for example, the new Product Liability Act enters into force on 9 December 2026, and products placed on
+the market before then stay under the previous act. A proposed AI Liability Directive, which would have eased
+fault-based claims, was withdrawn by the Commission in October 2025, so fault-based liability remains national.
+The liability of clinicians and hospitals follows national contract and tort law. Price et al. (2019) show for US
+law that a clinician who follows an AI recommendation is protected mainly when the recommendation matches the
+existing standard of care, which rewards using AI to confirm rather than to correct.
+
+**Gaps between law and responsibility.** Product liability does not ask about fault; it asks whether the product
+was defective. Whether the score was defective when used with an oximeter that reads high for some patients is a
+question a court would decide (interpretation). Meanwhile the procurement decision that changed the oximeter, or
+the validation that never looked at skin pigmentation, may carry no legal consequence at all. Such responsibility
+gaps open when many hands contribute and nobody has both the knowledge and the control (Matthias 2004; Santoni de
+Sio & Mecacci 2021). The usual answer, "a human stays in the loop", works only if the human's control is
+meaningful. Santoni de Sio and van den Hoven (2018) name two conditions: the system must track the relevant reasons
+of the people involved, and every outcome must be traceable to someone who understood the system and accepted
+responsibility for it. For the triage nurse, the course turns this into four practical conditions: *time* to
+deviate, *information* that the rating may be wrong for this patient, *competence* to judge, and *authority* to
+override without penalty. The AI Act asks deployers to assign human oversight to people with "the necessary
+competence, training and authority" (Article 26(2)); for the score this applies from 2 August 2028.
+
+**Noticing.** A model's performance changes when the world around it changes: new devices, new patients, new
+practice (Finlayson et al. 2021). Gerke et al. (2020) argue that regulators should look at the whole system,
+because the score's safety depends on the oximeter and the nurse as much as on its coefficients. The MDR requires
+manufacturers to run post-market surveillance (Articles 83 to 86) and to report serious incidents (Article 87); the
+AI Act adds post-market monitoring by providers (Article 72) and asks deployers to monitor operation and inform the
+provider (Article 26(5)), for the score from 2 August 2028. Planned model changes can be declared in advance: under
+Article 43(4) of the AI Act, changes pre-determined at the first conformity assessment are not a substantial
+modification, and the US Food and Drug Administration has issued final guidance on predetermined change control
+plans. None of this helps unless someone writes down, before the data arrive, which number with which denominator
+will trigger which action by whom, and what must be true before the score is used again. The lab shows what such
+a plan sees and what it misses.
+
+## Preparation
+
+- **Core reading** above (about 10 minutes), including the legal status box below.
+- **Bring** your case journal and the "Data and model" section of your
+  [responsibility passport](../exercises/project-responsibility-passport.qmd) from unit 32.
+- **Roles:** six roles per team for the [case sheets](../exercises/casebook-w9-tabletop.qmd). Read only your own
+  role sheet before unit 33.
+- **Guests (proposal):** contributions from medical device regulation and from liability law. The roles are
+  suggestions; any of them can be played by course participants.
+- **For unit 36:** a laptop with R, or the printed output of [Lab W9](../exercises/lab-w9-drift-and-monitoring.qmd).
+
+## Teaching units
+
+| Unit | Task | Minutes | Observable evidence |
+|---|---|---:|---|
+| 33 | Classify the fictitious early-warning score from its intended purpose: medical device class (case assumption), status under the AI Act, roles of manufacturer and hospital, and the date from which each obligation applies. Label every sentence with the room card below ([card 1](../exercises/casebook-w9-tabletop.qmd#card-1)). | 45 | A dated classification note with primary source, case assumption and one open question with the role that answers it. |
+| 34 | A liability inquiry arrives. For every link of the chain, record the candidate legal regime and, in a separate column, the moral responsibility; mark the gaps ([card 2](../exercises/casebook-w9-tabletop.qmd#card-2)). | 45 | A liability and responsibility matrix in which every link has a legal and a moral entry and at least one gap is named. |
+| 35 | The triage team says that in a full department the rating decides. Check the four conditions for an effective override and propose one organisational measure each ([card 3](../exercises/casebook-w9-tabletop.qmd#card-3)). | 45 | Four conditions, each with one measure, the role that owns it and a check someone can observe. |
+| 36 | Monthly monitoring with a pre-specified trigger, a replacement oximeter from month 7, groups and a restart criterion ([Lab W9, Parts A–C](../exercises/lab-w9-drift-and-monitoring.qmd#part-a); [card 4](../exercises/casebook-w9-tabletop.qmd#card-4)). | 45 | A monitoring plan with denominator, trigger, role and restart criterion; the month in which the trigger fires and what the aggregate did not show. |
+
+: Teaching units of W9, each 45 minutes, with the evidence each one produces. {#tbl-w9-units}
+
+### Labelling a sentence (unit 33) {#labelling-a-sentence}
+
+Assign one label to each sentence in the classification note. The examples below refer to the fictitious case.
+
+| Sentence in a classification note | Label | Why |
+|---|---|---|
+| "The requirements for high-risk systems under Annex I apply from 2 August 2028." | Binding text | AI Act, Article 113 as amended by Regulation (EU) 2026/1744. |
+| "Software that provides information for decisions about individual patients is usually medical device software." | Guidance | MDCG 2019-11 Rev. 1 explains the MDR; it is not binding. |
+| "The score is in class IIb." | Case assumption | Rule 11 points there; the final classification belongs to the manufacturer and the notified body. |
+| "Changing the weight of saturation was a significant change." | Interpretation | Depends on how the change affects performance; *open* for regulatory affairs. |
+| "The hospital must report the December figures to the national authority." | *Open* | National reporting duties of operators and users are local rules. |
+| "Liability will follow the AI Liability Directive." | Wrong | The proposal was withdrawn in October 2025 and never had legal effect. |
+
+: Five labels and one trap for the classification note. The case is fictitious; the legal status is November 2026. {#tbl-w9-labels}
+
+### Conditions for an effective override (unit 35)
+
+| Condition | Question to ask in the department | Where it appears |
+|---|---|---|
+| Time | Can the nurse deviate within the minutes available at triage, without waiting for someone else? | Course operationalisation of meaningful human control |
+| Information | Does the screen show what the rating rests on and when it may be wrong for this patient? | AI Act Article 14(4)(a)–(c) (provider design) |
+| Competence | Has the nurse been trained on the score's limits, including the oximeter error? | AI Act Article 26(2); Article 4 (AI literacy measures) |
+| Authority | May the nurse override without a countersignature or a penalty, and is that written down? | AI Act Article 14(4)(d), Article 26(2) |
+
+: The four conditions of card 3. Articles 14 and 26 apply to the score from 2 August 2028; Article 4 applies already. Until then the articles are a benchmark (interpretation), not a duty for the score. {#tbl-w9-override}
+
+### Legal status, November 2026 {#legal-status}
+
+::: {.callout-important appearance="simple" icon=false}
+**Dates and statuses checked against the primary texts on 8 November 2026.** Publication, entry into force and date
+of application are kept apart. Binding text, guidance and proposals are listed separately.
+
+**Binding text**
+
+- **AI Act**, Regulation (EU) 2024/1689: in force since 1 August 2024. Chapters I and II (including Article 4 on AI
+  literacy and the prohibitions in Article 5) have applied since 2 February 2025.
+- **Digital Omnibus on AI**, Regulation (EU) 2026/1744 of 8 July 2026: published in the Official Journal on
+  24 July 2026, in force since 27 July 2026. It amends, among other things,
+  - **Article 4**: providers and deployers now *take measures to support* the AI literacy of their staff and of
+    other persons operating AI systems on their behalf;
+  - **Article 113**: the requirements for high-risk systems apply from **2 December 2027** to systems under
+    Article 6(2) and Annex III, and from **2 August 2028** to systems under Article 6(1) and Annex I, which lists
+    the MDR and the IVDR.
+- **MDR**, Regulation (EU) 2017/745, and **IVDR**, Regulation (EU) 2017/746: classification of software by intended
+  purpose (MDR Annex VIII, Rule 11); post-market surveillance (MDR Articles 83 to 86) and vigilance (Article 87).
+- **Product liability**, Directive (EU) 2024/2853: published on 18 November 2024; software is a product; Member
+  States had to transpose it by **9 December 2026**. In Germany, the Act modernising product liability law of
+  22 October 2026 (Federal Law Gazette 2026 I No. 321, published 27 October 2026) contains in its Article 1 the new
+  Product Liability Act, which enters into force on **9 December 2026** for products placed on the market or put
+  into service from then; earlier products stay under the previous act (§ 23).
+
+**Guidance (not binding)**
+
+- **MDCG 2019-11 Rev. 1** (June 2025): qualification and classification of software under the MDR and the IVDR.
+- **AIB 2025-1 / MDCG 2025-6** (June 2025): interplay between the MDR, the IVDR and the AI Act. Its dates are
+  superseded by Regulation (EU) 2026/1744.
+- **US Food and Drug Administration**, final guidance on predetermined change control plans for AI-enabled device
+  software functions (announced on 4 December 2024; the current version is dated August 2025). US guidance, used
+  here for comparison only.
+
+**Proposals without legal effect**
+
+- **COM(2025) 1023** of 16 December 2025, a Commission proposal to amend the MDR and the IVDR, is pending; not adopted
+  (status November 2026).
+- **AI Liability Directive**, proposed in 2022: withdrawn by the Commission in October 2025.
+
+The exercise uses a fictitious case. National liability rules, national reporting duties of operators and users,
+and institutional policies are *open* and belong to legal counsel, regulatory affairs and the operator's
+responsible person.
+:::
+
+## Materials
+
+- [Case sheets W9](../exercises/casebook-w9-tabletop.qmd): starting situation, intended purpose, release note,
+  role sheets, four cards, the liability and responsibility matrix, the override table, an event log and legal
+  anchors.
+- [Lab W9 · Drift and monitoring](../exercises/lab-w9-drift-and-monitoring.qmd) with
+  [`r/w9-drift-monitoring.R`](../r/w9-drift-monitoring.R).
+- Tables: [monthly monitoring](../data/w9-monthly-monitoring.csv) (12 rows) and the
+  [monitoring stream](../data/w9-monitoring-stream.csv) (4,800 synthetic patients, 400 per month).
+- Paper version: the case sheets and the printed lab output. The course team keeps cards 1–4 until the start of
+  units 33 to 36.
+
+## Four perspectives in this workshop
+
+- **Ethics.** Moral responsibility is spread along the chain and points forward as well as back: the question is
+  not only who must answer for the index case but who owes the next patient a better system. Whether the triage
+  nurse's clinical assessment of the patient was adequate is a question of clinical practice and is not discussed
+  here.
+- **Regulation.** The intended purpose decides the regime, and the date decides which obligation binds. For the
+  score, the AI Act requirements for high-risk systems are a benchmark until 2 August 2028, not yet a duty.
+- **Data protection.** Monitoring links oximeter readings, ratings, blood gases, skin pigmentation and ICU
+  transfers for every patient in the sample. These are health data under Article 9 GDPR used for quality
+  assurance, not for care; the legal basis, the retention period and whether pigmentation may be recorded are
+  *open* for the data protection officer.
+- **Security.** Touched indirectly: hospital B must be able to verify which model version and which oximeter model
+  are in use, because an update installed remotely without notice and an untracked device change both break the
+  link between validation and operation.
+
+## Interplay
+
+Monitoring a single aggregate number keeps the plan cheap and its trigger stable, and it moves the cost of an
+existing gap onto patients with darker skin pigmentation: in the lab their sensitivity was 72.3% while the
+aggregate read 91.2%. A procurement decision about oximeters moves error into the score without touching its code,
+so the legal risk sits with the score's manufacturer while the information needed to notice sits with the
+operator. Fewer blood gases for monitoring spare the patients who would give them and lengthen the time during
+which other patients are rated low.
+
+## Transition to W10
+
+Use the classification note, the liability and responsibility matrix, the override conditions and the
+monitoring plan to complete the rows of the responsibility passport on regulation, liability and operation.
+In W10, answer the guiding question for the index case. Compare your assessment with the position card from
+unit 01 and defend it against the strongest objection.
+
+## Further reading
+
+- [Clinical Data Science in R: B22 · Regulating research software and clinical AI](https://cttir.github.io/clinical-data-science-in-r/chapters/b22-regulation.html#sec-b22-core)
+  – the regulatory steps for research software and clinical AI in more detail.
+- [Clinical Data Science in R: B20 · Pilot operation, impact and monitoring](https://cttir.github.io/clinical-data-science-in-r/chapters/b20-pilot-operation-monitoring.html#sec-b20-core)
+  – what to watch after go-live, and stop rules.
+- [Methods in R: Shared reviewer checklist](https://cttir.github.io/methods-in-r/sec-how-to-use.html#sec-reviewer-checklist)
+  – the questions a reviewer asks before trusting a model.
+- [CTTIR Courses: TRIPOD-AI, fairness auditing, reproducibility at scale](https://cttir.github.io/courses/course4_ml_highdim/labs/lab_week4_session5.html)
+  – documentation and subgroup audits that a regulator can check.
+- [Strategy in R: Ethical Frameworks for Strategic AI](https://cttir.github.io/strategy-in-r/sec-ethics-frameworks.html)
+  – competing ethical frameworks made explicit.
+- [Scientometrics in R: Ethics and Responsible Metrics](https://cttir.github.io/scientometrics-in-r/ethics-and-responsible-metrics.html)
+  – what happens when one indicator stands in for a whole judgement.
+
+## Sources
+
+- Regulation (EU) 2024/1689 (AI Act): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)
+- Regulation (EU) 2026/1744 (Digital Omnibus on AI) of 8 July 2026, published 24 July 2026, in force since
+  27 July 2026: [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2026/1744/oj)
+- Regulation (EU) 2017/745 (MDR): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2017/745/oj);
+  Regulation (EU) 2017/746 (IVDR): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2017/746/oj)
+- AIB 2025-1 / MDCG 2025-6, Interplay between the MDR and IVDR and the AI Act (June 2025, guidance, dates
+  superseded): [PDF](https://health.ec.europa.eu/document/download/b78a17d7-e3cd-4943-851d-e02a2f22bbb4_en?filename=mdcg_2025-6_en.pdf)
+- MDCG 2019-11 Rev. 1, Qualification and classification of software (June 2025, guidance):
+  [PDF](https://health.ec.europa.eu/system/files/2025-06/mdcg_2019_11_en.pdf)
+- European Commission. Proposal amending Regulations (EU) 2017/745 and (EU) 2017/746, COM(2025) 1023 final of
+  16 December 2025, procedure 2025/0404(COD), which is pending; not adopted (status November 2026):
+  [EUR-Lex](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52025PC1023)
+- Directive (EU) 2024/2853 on liability for defective products: [EUR-Lex](https://eur-lex.europa.eu/eli/dir/2024/2853/oj)
+- Germany. Gesetz zur Modernisierung des Produkthaftungsrechts und zur Änderung weiterer Vorschriften of
+  22 October 2026, Federal Law Gazette 2026 I No. 321 (German):
+  [recht.bund.de](https://www.recht.bund.de/eli/bund/bgbl-1/2026/321)
+- European Parliament. Legislative Train Schedule: AI liability directive, procedure 2022/0303(COD), withdrawn by
+  the Commission in October 2025:
+  [europarl.europa.eu](https://www.europarl.europa.eu/legislative-train/theme-a-europe-fit-for-the-digital-age/file-ai-liability-directive)
+- U.S. Food and Drug Administration. Marketing submission recommendations for a predetermined change control plan
+  for artificial intelligence-enabled device software functions. Final guidance, docket FDA-2022-D-2628, announced
+  4 December 2024, current version August 2025:
+  [fda.gov](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/marketing-submission-recommendations-predetermined-change-control-plan-artificial-intelligence)
+- Price WN, Gerke S, Cohen IG. Potential liability for physicians using artificial intelligence. *JAMA*.
+  2019;322:1765–1766. [doi:10.1001/jama.2019.15064](https://doi.org/10.1001/jama.2019.15064)
+- Santoni de Sio F, van den Hoven J. Meaningful human control over autonomous systems: a philosophical account.
+  *Frontiers in Robotics and AI*. 2018;5:15. [doi:10.3389/frobt.2018.00015](https://doi.org/10.3389/frobt.2018.00015)
+- Santoni de Sio F, Mecacci G. Four responsibility gaps with artificial intelligence: why they matter and how to
+  address them. *Philosophy & Technology*. 2021;34:1057–1084.
+  [doi:10.1007/s13347-021-00450-x](https://doi.org/10.1007/s13347-021-00450-x)
+- Matthias A. The responsibility gap: ascribing responsibility for the actions of learning automata. *Ethics and
+  Information Technology*. 2004;6:175–183. [doi:10.1007/s10676-004-3422-1](https://doi.org/10.1007/s10676-004-3422-1)
+- Finlayson SG, et al. The clinician and dataset shift in artificial intelligence. *New England Journal of
+  Medicine*. 2021;385:283–286. [doi:10.1056/NEJMc2104626](https://doi.org/10.1056/NEJMc2104626)
+- Aboy M, Minssen T, Vayena E. Navigating the EU AI Act: implications for regulated digital medical products. *npj
+  Digital Medicine*. 2024;7:237. [doi:10.1038/s41746-024-01232-3](https://doi.org/10.1038/s41746-024-01232-3)
+- Gerke S, Babic B, Evgeniou T, Cohen IG. The need for a system view to regulate artificial intelligence/machine
+  learning-based software as medical device. *npj Digital Medicine*. 2020;3:53.
+  [doi:10.1038/s41746-020-0262-2](https://doi.org/10.1038/s41746-020-0262-2)
+- Sjoding MW, et al. Racial bias in pulse oximetry measurement. *New England Journal of Medicine*.
+  2020;383:2477–2478. [doi:10.1056/NEJMc2029240](https://doi.org/10.1056/NEJMc2029240)

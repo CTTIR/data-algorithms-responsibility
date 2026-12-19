@@ -1,0 +1,243 @@
+---
+title: "W10 · Synthesis and position"
+description: "Workshop W10, teaching units 37–40: the course's guiding question answered for the index case, a peer review of the responsibility passport, a structured controversy with rehearsal talks, and a formative self-test with anonymous evaluation and a transfer case."
+---
+
+::: {.callout-note appearance="simple" icon=false}
+**Part IV · Assigning and defending responsibility** · **Level:** independent application · **Teaching units:**
+37–40 (4 × 45 min) · **Core reading:** on this page (about 10 minutes) ·
+**Project material:** [position paper brief](../exercises/project-brief.qmd),
+[responsibility passport](../exercises/project-responsibility-passport.qmd),
+[rubric](../exercises/project-rubric.qmd), [presentation, colloquium and evaluation](../exercises/project-colloquium.qmd),
+[self-test](../exercises/self-test.qmd)
+:::
+
+## Guiding question
+
+**When a data-driven or AI-supported decision in medicine goes wrong, who is responsible, and how could it have
+been prevented?**
+
+## Learning objectives
+
+By the end of this workshop you can
+
+1. answer the course's guiding question for the index case as a balance across all links of the chain, keeping
+   causal contribution, role, legal and moral responsibility apart, and give for every change from your position
+   card of unit 01 a reason and a piece of evidence;
+2. build an ethical argument with claim, reasons, the strongest objection and a reply, in which every reason
+   carries a number with its denominator, a source or a labelled legal anchor;
+3. review another person's responsibility passport, find its weakest justification and its missing
+   responsibility, and write a change request the author can act on;
+4. argue for an assigned party in a structured controversy, record the strongest objection against it and reply
+   within one minute;
+5. transfer the passport to a new case and name its first link, the value assumption in it and the role that owns
+   it.
+
+## Core reading
+
+**From findings to a position.** After nine workshops you hold more findings than any position can use: a chain of
+at least five links, seven triage decisions that change when the oximeter reads the true saturation, missed
+hypoxaemia in 3 of 8 patients with darker against 0 of 17 with lighter skin pigmentation, thresholds that move
+errors between groups, a training label that records care as well as illness, a classification whose obligations
+apply from 2 August 2028, and a monitoring plan that would have fired in month 8 but never for the gap that existed
+from month 1. A position selects. It says which of these findings carries the answer to the guiding question, and
+why the others weigh less.
+
+**The shape of an argument.** The course uses a short form of the classic structure of a practical argument. A
+*claim* states what you hold. *Reasons* connect facts to the claim through a rule, and the rule has to
+be named. The *strongest objection* is the best case against you, not the easiest one to dismiss. The *reply* shows
+why the claim survives, or how it has to be narrowed. A qualifier that limits the claim matters most: "the data science team
+carries the largest share of forward-looking responsibility for the next version" can be defended; "the data
+science team is to blame" cannot. Two habits make the argument testable. Every reason that rests on data carries its
+number with the denominator. Every reason that rests on a rule says whether it is binding text, guidance or
+interpretation, and from which date it applies.
+
+**The responsibility passport.** The passport turns the argument into a table that another person can check. Its
+header states the case, the intended purpose, the people affected and the date. Each row is one link of the chain:
+the artefact, the value assumption built into it, the quantitative evidence with its denominator, the responsible
+role, the legal or governance anchor and the open question. A passport is good when a reader can see, for every
+row, what would have to be true for the row to be wrong. Its two most common weaknesses are a number without a
+denominator and a link without any responsible role: the responsibility gap of W1 and W9, written down.
+
+**Audits as institutional practice.** What the passport does for one case, an audit does for an organisation.
+Raji et al. (2020) describe an internal audit that runs alongside development in stages: scoping, mapping the
+people and systems involved, collecting artefacts such as model cards and datasheets, testing, and reflection, so
+that an organisation can show what it checked before release. Liu et al. (2022) adapt the idea to medicine as the
+medical algorithmic audit: anticipate how an algorithm could fail in its clinical task, test for these failures,
+including in subgroups, and feed the results back. They propose that safety monitoring and auditing be a joint
+responsibility of the people who develop and the people who use a system. Mökander and Floridi (2021) describe
+ethics-based auditing as a structured process in which an organisation's conduct is checked against stated
+principles, a governance tool that complements law rather than replacing it. An audit that nobody is obliged to act
+on changes little; the passport should therefore name, for every finding, who acts on it.
+
+**Accountability.** Responsibility becomes accountability when someone has to answer to someone. Novelli et al.
+(2024) analyse accountability as answerability and ask, for each setting, who has to answer (the agent), to whom
+(the forum), for what, by which standards, through which process and with which consequences. Applied to the index
+case, this turns "everyone is a bit responsible" into precise questions: who explains the validation without a
+pigmentation subgroup to the notified body, who explains the oximeter tender to the hospital board, who explains to
+the patient why the rating was low, and what follows if the explanation does not hold.
+
+**Limits.** A position paper in this course argues about artefacts and the decisions around them: a device, a data
+set, a metric, a model, a process. When an argument turns to whether a clinician treated a patient correctly, to
+the distribution of scarce resources in general, or to the clinician–patient relationship, it has become clinical
+ethics. Say so in one sentence and return to the artefact.
+
+## Preparation
+
+- **Core reading** above (about 10 minutes).
+- **Remember** the personal code on your [position card](../exercises/project-colloquium.qmd#pre-post-positioning)
+  from unit 01 ([W1](w1-responsibility-along-the-chain.qmd#position-card)); the cards are handed back by code in
+  unit 37. **Bring** your case journal with the entries after every workshop.
+- **Draft for peer review (milestone, unit 38):** the complete draft of your position paper with its responsibility
+  passport, as described in the [project brief](../exercises/project-brief.qmd). Bring two printed copies or share
+  the file with your reviewer before the unit.
+- **Read the [rubric](../exercises/project-rubric.qmd) once**, so that the peer review uses its criteria.
+- **For unit 39:** the course team assigns each group one party (device manufacturer, data science team, clinic or
+  affected people) and asks for one moderator and one demarcation guard from among the participants.
+
+## Teaching units
+
+| Unit | Task | Minutes | Observable evidence |
+|---|---|---:|---|
+| 37 | Answer the course's guiding question for the index case: fill in the unit 37 column of the [position card](../exercises/project-colloquium.qmd#pre-post-positioning) without looking at unit 01, then give the kind of responsibility and the evidence behind every change ([reason sheet below](#reason-sheet)). | 45 | A revised position card with a reason and a piece of evidence for every change, and two closing sentences. |
+| 38 | Peer review of the [responsibility passport](../exercises/project-responsibility-passport.qmd): another person looks for the weakest justification and the missing responsibility with the [passport review card](../exercises/project-colloquium.qmd#peer-feedback-cards) and the criteria of the [rubric](../exercises/project-rubric.qmd) ([procedure below](#peer-review)). | 45 | A completed passport review card with one change request, and the first entries of the revision note. |
+| 39 | [Structured controversy](../exercises/project-colloquium.qmd#structured-controversy): four advocate groups argue for the device manufacturer, the data science team, the clinic and the affected people; then rehearsal talks in groups of four ([plan below](#unit-39)). | 45 | One recorded objection and reply per group, and one rehearsal card per talk. |
+| 40 | Formative [self-test](../exercises/self-test.qmd) with new cases, [anonymous course evaluation](../exercises/project-colloquium.qmd#anonymous-course-evaluation) with [short case B](../exercises/project-colloquium.qmd#short-cases), review of W1 and choice of a [transfer case](../exercises/project-colloquium.qmd#transfer-case). | 45 | A self-test result for your own feedback (not graded), the anonymous answers to short case B and an individual transfer task. |
+
+: Teaching units of W10, each 45 minutes, with the evidence each one produces. {#tbl-w10-units}
+
+### Reason sheet (unit 37) {#reason-sheet}
+
+The position card records the allocation of 100 points across the roles. The reason sheet explains the
+meaning of this allocation. The points need not be distributed equally. Specify which link carries most
+responsibility, which type of responsibility is at issue and what changed your assessment.
+
+| Role (as on the position card) | Points, unit 01 → unit 37 | Kind of responsibility you now mean (causal, role, legal, moral) | What changed it (workshop, number with denominator, or source) |
+|---|---|---|---|
+| Device manufacturer | | | |
+| Data science team | | | |
+| Clinic (triage nurse and clinical team) | | | |
+| Hospital management (operator) | | | |
+| Other (name the role, for example the ethics committee) | | | |
+
+: Reason sheet for the revised position card. The patient is the person affected and receives no points; what she was told and could do belongs in the passport. {#tbl-w10-reasons}
+
+Conclude the card with two sentences. In the first, specify who carries which responsibility. In the second,
+identify the single measure most likely to have prevented the harm and the role responsible for that measure.
+
+### Peer review (unit 38) {#peer-review}
+
+1. **Read** (15 minutes): the reviewer reads the claim of the paper and the passport, not the whole text, and marks
+   every number without a denominator and every legal sentence without a label or a date.
+2. **Card** (10 minutes): the reviewer fills in the
+   [passport review card](../exercises/project-colloquium.qmd#peer-feedback-cards): the weakest justification, the
+   missing responsibility, numbers and legal anchors without status, and one concrete change request.
+3. **Talk** (10 minutes): the author asks questions about the card without defending the paper.
+4. **Revision note** (10 minutes): the author starts the revision note from the same page and states what will
+   change and what will not, with reasons. The note is handed in with the final paper.
+
+The review gives feedback; it does not give a grade, and no grade is derived from self- or peer assessment.
+
+### Structured controversy and rehearsal talks (unit 39) {#unit-39}
+
+| Minutes | Step | Material |
+|---:|---|---|
+| 25 | Structured controversy with four advocate groups: preparation, opening statements, cross-questions, switch and record | [Roles, sequence and record](../exercises/project-colloquium.qmd#structured-controversy) |
+| 20 | Rehearsal talks in groups of four: a three-minute excerpt of each person's talk (opening and recommendation) and two minutes of feedback | [Rehearsal card](../exercises/project-colloquium.qmd#peer-feedback-cards) |
+
+: Plan for unit 39 (45 minutes). {#tbl-w10-unit39}
+
+The group for the affected people does not assign blame to patients; it argues what each of the other parties owed
+them. If the controversy turns to whether the triage nurse assessed the patient correctly on clinical grounds, the
+demarcation guard stops it there: that is clinical practice, not the subject of this course.
+
+### Unit 40: self-test, evaluation, review and transfer {#unit-40}
+
+1. **Self-test** (about 15 minutes): work through the [formative self-test](../exercises/self-test.qmd) on paper,
+   then open the explanations. The cases are new; the result is for your own feedback and does not count towards
+   any grade.
+2. **Anonymous evaluation** (about 10 minutes): [short case B](../exercises/project-colloquium.qmd#short-cases)
+   in five minutes, on paper and without help, then the
+   [course evaluation](../exercises/project-colloquium.qmd#anonymous-course-evaluation). Neither stores a name, and
+   both are separate from all assessment.
+3. **Review of W1** (about 10 minutes): reread your first case journal entry and your first responsibility
+   hypothesis. Write one sentence on what you would now say differently and why.
+4. **Transfer case** (about 10 minutes): choose a case from your own studies or work and answer the four questions
+   of the [transfer case](../exercises/project-colloquium.qmd#transfer-case); finish it at home if needed.
+
+### Examination and presentations
+
+The individual examination and the presentations with colloquium take place on separately announced dates. Their
+weighting is set out in the [syllabus](../syllabus.qmd#assessment), and the
+[colloquium page](../exercises/project-colloquium.qmd) describes the format of the presentations.
+
+## Materials
+
+- [Position paper brief](../exercises/project-brief.qmd), [responsibility passport](../exercises/project-responsibility-passport.qmd)
+  and [rubric](../exercises/project-rubric.qmd).
+- [Presentation, colloquium and evaluation](../exercises/project-colloquium.qmd): the
+  [position card](../exercises/project-colloquium.qmd#pre-post-positioning), the roles and record of the
+  [structured controversy](../exercises/project-colloquium.qmd#structured-controversy), the
+  [peer feedback cards](../exercises/project-colloquium.qmd#peer-feedback-cards), the
+  [short cases](../exercises/project-colloquium.qmd#short-cases), the
+  [transfer case](../exercises/project-colloquium.qmd#transfer-case) and the
+  [anonymous course evaluation](../exercises/project-colloquium.qmd#anonymous-course-evaluation).
+- [Formative self-test](../exercises/self-test.qmd).
+- Your position card from unit 01 (handed back by code in unit 37), your case journal and two printed copies of your
+  draft paper with passport.
+
+## Four perspectives in this workshop
+
+All four perspectives return in the passport, and the rubric assesses them separately.
+
+- **Ethics.** The position paper is an ethical argument: a qualified claim, reasons with evidence, the strongest
+  objection and a reply.
+- **Regulation.** Every legal sentence in the passport carries its label and its date; obligations that apply only
+  from 2 August 2028 are written as a benchmark, not as a duty.
+- **Data protection.** The passport row on data (W4, W7) states what was collected, for which purpose, on which
+  basis and for how long; the row on monitoring (W9) adds the same for blood gases and skin pigmentation.
+- **Security.** Touched indirectly, through the passport row that states how the operator knows which model version
+  and which device are in use (W9).
+
+## Interplay
+
+An answer that names a single culprit is cheap for everyone else in the chain: the triage nurse who "should have
+overridden" absorbs a responsibility for which nobody gave her the time, the information or the authority. A
+passport with one row per link spreads the burden of justification to every role that made a technical choice,
+including those that left no trace in the patient record. An audit owned only by the developers moves the work of
+finding errors onto the patients who experience them; a joint audit of developers and users (Liu et al. 2022)
+moves it back to the people who can fix them.
+
+## Transition to the assessment
+
+After W10 you complete the position paper with its responsibility passport as described in the
+[project brief](../exercises/project-brief.qmd), take the individual examination and give your presentation with
+colloquium on the separately announced dates. The transfer task from unit 40 is yours to keep.
+
+## Further reading
+
+- [Clinical Data Science in R: B27 · Model passport, study report and decision](https://cttir.github.io/clinical-data-science-in-r/chapters/b27-model-passport-study-report.html#sec-b27-core)
+  – a passport for a model and how it supports a decision.
+- [Clinical Data Science in R: B28 · Case atlas, glossary and transfer](https://cttir.github.io/clinical-data-science-in-r/chapters/b28-case-atlas-glossary.html#sec-b28-core)
+  – starting a transfer case from the decision rather than from the data type.
+- [Clinical Data Science in R: B21 · Ethics at the bedside and in study design](https://cttir.github.io/clinical-data-science-in-r/chapters/b21-ethics.html#sec-b21-core)
+  – ethical argument applied to study design.
+- [Methods in R: Writing a report](https://cttir.github.io/methods-in-r/sec-appendices-d-writing-a-report.html)
+  and [CTTIR Courses: Writing a report](https://cttir.github.io/courses/appendices/writing_a_report.html)
+  – structure and reporting of quantitative evidence.
+- [Strategy in R: Ethical Frameworks for Strategic AI](https://cttir.github.io/strategy-in-r/sec-ethics-frameworks.html)
+  – competing ethical frameworks made explicit.
+- [Scientometrics in R: Ethics and Responsible Metrics](https://cttir.github.io/scientometrics-in-r/ethics-and-responsible-metrics.html)
+  – responsible use of indicators in another domain.
+
+## Sources
+
+- Raji ID, et al. Closing the AI accountability gap: defining an end-to-end framework for internal algorithmic
+  auditing. In: *Proceedings of the 2020 Conference on Fairness, Accountability, and Transparency*. 2020:33–44.
+  [doi:10.1145/3351095.3372873](https://doi.org/10.1145/3351095.3372873)
+- Liu X, et al. The medical algorithmic audit. *The Lancet Digital Health*. 2022;4:e384–e397.
+  [doi:10.1016/S2589-7500(22)00003-6](https://doi.org/10.1016/S2589-7500%2822%2900003-6)
+- Mökander J, Floridi L. Ethics-based auditing to develop trustworthy AI. *Minds and Machines*. 2021;31:323–327.
+  [doi:10.1007/s11023-021-09557-8](https://doi.org/10.1007/s11023-021-09557-8)
+- Novelli C, Taddeo M, Floridi L. Accountability in artificial intelligence: what it is and how it works. *AI &
+  Society*. 2024;39:1871–1882. [doi:10.1007/s00146-023-01635-y](https://doi.org/10.1007/s00146-023-01635-y)

@@ -1,0 +1,252 @@
+---
+title: "Case sheets W3 · Ethics review of data, software and device studies"
+description: "Teaching units 09–10: four vignettes that need different review paths, and a vote simulation in which teams act as ethics committee on a fictitious project to develop and then evaluate the early-warning score of the index case."
+---
+
+::: {.callout-note appearance="simple" icon=false}
+**Workshop:** [W3 · Research ethics and consent in data and technology projects](../lessons/w3-research-ethics-and-consent.qmd) ·
+**Teaching units:** 09 (Part A) and 10 (Part B) (2 × 45 min) · **Format:** teams of five to seven; the course team
+hands out one card at a time and keeps the clock · **No code** · **Legal status:** November 2026, checked against
+the primary texts linked below
+:::
+
+::: {.callout-warning title="Everything here is fictitious"}
+The emergency department, the companies, the devices, the project and all numbers are invented for teaching. No
+real product, organisation, committee or patient is described. Roles are functional, not names. The legal notes show
+how to approach the questions; they are not legal advice, and every point that would need checking locally is
+marked *open*.
+:::
+
+## How the exercise runs
+
+The course team maintains the **exercise clock**, measured in minutes from the start of the unit. At the end
+of each card, record **what** was decided, **who** made the decision (role), and **when** it was made (minute
+on the exercise clock). A decision counts only if both the role and the time are recorded.
+
+The workshop stays within research ethics for data studies, software development and studies with medical devices
+or in vitro diagnostics. If a discussion turns to the conduct of clinical care, to trials of medicines or to the
+relationship between a clinician and a patient, note it in one sentence and return to the card.
+
+## Roles
+
+Part A is worked on by the whole team as a review desk. In Part B each person takes one role; read only your own
+sheet first. The committee roles follow, as an example, the minimum composition that German law sets for committees
+reviewing device studies (§ 32 MPDG); the composition of the committee responsible in a real case is *open*.
+
+::: {.panel-tabset}
+
+### Chair (physician with clinical experience)
+
+**Goal:** a fair, documented vote that the applicants can act on.
+**You run:** the agenda, the time, and the final vote. **You make sure:** each checklist item is discussed and each
+condition is testable. **Good evidence:** a vote with numbered conditions, each with the role that must fulfil it.
+
+### Member for law
+
+**Goal:** that the review path and the legal basis are right.
+**You ask:** which binding text triggers the review, which national provisions apply and what the committee may
+decide. **Good evidence:** a note that separates EU law, national examples and *open* local questions.
+
+### Member for ethics in medicine
+
+**Goal:** that benefit, burden and risk are weighed and fairly distributed.
+**You ask:** who benefits, who carries the burden, who is missing from the data. **Good evidence:** a reasoned
+statement on the distribution of benefit and burden, with the group named.
+
+### Member for medical technology
+
+**Goal:** that the artefact is understood: what the score does, which inputs it uses, how it fails.
+**You ask:** about the intended purpose, the inputs (including the pulse oximeter), and what happens when the score
+is wrong. **Good evidence:** one failure mode with its consequence for a patient.
+
+### Member for study design and statistics
+
+**Goal:** that the study can answer its question.
+**You ask:** about representativeness, the label, pre-specified subgroup analyses with denominators and the handling
+of misclassification. **Good evidence:** one analysis the applicants must pre-specify, with its denominator.
+
+### Lay member
+
+**Goal:** that patients could understand what happens with their data.
+**You ask:** what a patient is told, by whom, and what the patient can still decide. **Good evidence:** two sentences
+a patient in the emergency department would understand.
+
+### Applicant: principal investigator (data science team)
+
+**Goal:** approval for both phases with conditions the team can meet.
+**You know:** the project outline below. **You answer:** every question from the checklist; if you do not know, you
+say so and offer how you would find out. **Good evidence:** answers that name a number, a role or a document.
+
+:::
+
+## Part A · Four review paths (unit 09) {#part-a}
+
+Work through the four vignettes in order, about 10 minutes each, then 5 minutes for comparison with another team.
+For each vignette fill in one row of the worksheet. Use the [legal anchors](#legal-anchors) at the end of this page.
+
+### Worksheet
+
+| | Vignette 1 | Vignette 2 | Vignette 3 | Vignette 4 |
+|---|---|---|---|---|
+| Does the project involve persons, their identifiable data or their samples? | | | | |
+| Binding text that triggers a procedure (EU) | | | | |
+| National provision named as an example | | | | |
+| Who reviews, and what is the output (authorisation, opinion, advice)? | | | | |
+| Consent or other basis for using data or samples | | | | |
+| Locally *open* question and the role who answers it | | | | |
+
+### Vignette 1 · A retrospective data study {#card-1}
+
+> **Minute 0.** The data science team wants to describe how often the pulse oximeter reading and the arterial blood
+> gas disagreed by more than four percentage points in the fictitious emergency department between 2020 and 2023,
+> and whether disagreement differs by age and sex. About 18,000 pairs are extracted from routine records. Names
+> and record numbers are replaced by a study pseudonym; the key stays with the hospital's data integration unit.
+> Nobody is contacted.
+
+**Decide:** which review path the study needs and on which basis the data may be used.
+**Responsible role:** principal investigator, advised by the data protection officer.
+**Time in the exercise:** minutes 0–10.
+**Observable evidence:** a row in the worksheet with one EU anchor, one national example and one *open* question.
+
+### Vignette 2 · Software development on routine data {#card-2}
+
+> **Minute 10.** The same team wants to train the early-warning score on the same routine data, adding vital signs,
+> triage category and transfer to intensive care as the training label. A software company will receive the model
+> code and weights, not the data, and intends to place the software on the market later. In the development phase
+> nobody's care is affected by the score.
+
+**Decide:** whether developing the software is a study that needs review, and what changes once the company wants
+to place it on the market.
+**Responsible role:** principal investigator with the company's regulatory affairs.
+**Time in the exercise:** minutes 10–20.
+**Observable evidence:** a worksheet row that separates the development study from a later clinical investigation,
+with the trigger for each.
+
+### Vignette 3 · A clinical investigation of a medical device {#card-3}
+
+> **Minute 20.** A manufacturer wants to show that a new pulse oximeter with a correction for skin pigmentation
+> meets its claimed accuracy. In 120 adult patients of the emergency department who need an arterial blood gas for
+> clinical reasons, the device takes one additional reading at the time of each blood gas. The results are not shown
+> to the clinicians. The device does not yet carry a CE marking.
+
+**Decide:** the review path and what the patients must be told and asked.
+**Responsible role:** sponsor (manufacturer) with the investigator; opinion by the ethics committee.
+**Time in the exercise:** minutes 20–30.
+**Observable evidence:** a worksheet row naming authorisation and ethics opinion as two separate steps, and the
+consent question for patients who cannot consent at that moment.
+
+### Vignette 4 · A performance study of an in vitro diagnostic {#card-4}
+
+> **Minute 30.** A company wants to evaluate a new point-of-care lactate test. It uses only left-over blood from
+> routine blood gas analyses; no additional sample is taken. Test results are linked with pseudonymised outcome
+> data (deterioration within 48 hours). The results are not used for care.
+>
+> **Variant (minute 37):** the company proposes that, in a second phase, clinicians see the test result and use it
+> to decide on transfer to intensive care.
+
+**Decide:** the review path for the study and for the variant.
+**Responsible role:** sponsor (company) with the investigator; the ethics committee for the opinion.
+**Time in the exercise:** minutes 30–40.
+**Observable evidence:** a worksheet row that names what changes when the result begins to guide care.
+
+## Part B · Vote simulation (unit 10) {#part-b}
+
+One team presents the project as applicants (5 minutes); the other teams act as committees (25 minutes), then each
+committee announces its vote (10 minutes) and the applicants respond (5 minutes). Card 5 is handed out at minute 15.
+
+### Project outline: "EWS-ED" {#outline}
+
+| | Phase 1 · Development (retrospective) | Phase 2 · Evaluation (prospective) |
+|---|---|---|
+| Aim | Develop the early-warning score that rates the index patient; target: transfer to intensive care within 24 hours | Test whether showing the score to triage nurses changes the time to treatment and the number of missed deteriorations |
+| Data | Routine records 2020–2023, about 60,000 visits: vital signs including pulse oximetry, age, triage, transfer to intensive care | Live vital signs of all adult patients in the emergency department during the study; score shown in two of four shifts per week |
+| People | Only patients who signed the hospital's broad consent during their stay (about two thirds) | All adult patients in the study shifts; many are in pain, short of breath or unable to read a form on arrival |
+| Consent | Broad consent already signed | Applicants propose information on posters and consent after the visit for using the data |
+| Partner | A software company receives the model weights and summary statistics | The company provides the software and support |
+| Analysis | AUC on a random 30% of the extract | Comparison of study shifts and control shifts |
+| Applicants' statements | "Skin pigmentation is not recorded, so no subgroup analysis is planned." "Incidental findings are not expected." "Results will be published." | "The nurse always has the final say." |
+
+### Checklist {#checklist}
+
+| Item | Question to the applicants | A good answer shows | Committee's assessment (met / condition / not met) |
+|---|---|---|---|
+| Benefit and risk | Who benefits from each phase, and which harm is possible for whom? | A named benefit, a named harm, and who carries each | |
+| Data minimisation | Which variables are needed for the question, and which are not? | A variable list with a reason per variable; no free text without a reason | |
+| Representativeness and subgroup analysis | Does the extract resemble the people the score will be used on? Which subgroups are analysed? | Consent share and event rate by subgroup with *x/n*; a pre-specified subgroup analysis, including a plan for skin pigmentation if the oximeter is an input | |
+| Misclassification | How good is the label (transfer to intensive care) as a measure of deterioration? How is a wrong reference handled? | A named weakness of the label and an analysis that checks it | |
+| Incidental findings | What happens if the analysis reveals something that matters for a person, for example a systematically wrong device? | A procedure, a responsible role and a time limit | |
+| Data access | Who sees which data, where, and for how long? What exactly does the company receive? | Roles, place of processing, deletion point; a contract term for the company | |
+| Return of results | What do participants, the department and the public get back? | A channel (for example a public project register) and a date | |
+
+### Card 5 · New information during the meeting (minute 15) {#card-5}
+
+> **Minute 15.** The data integration unit sends a note: "Of the visits in the extract period, about two thirds have
+> a signed broad consent. The share is markedly lower for patients triaged into the most urgent category and for
+> patients aged 80 and older." The applicants add that the prospective phase would start before any check of the
+> score by subgroup.
+
+**Decide:** whether this changes your vote, and which condition you add.
+**Responsible role:** chair, on the advice of the members for statistics and for ethics.
+**Time in the exercise:** minutes 15–25.
+**Observable evidence:** a condition that names a subgroup, a denominator and a check before phase 2.
+
+### Vote form {#vote}
+
+| Entry | Your committee |
+|---|---|
+| Vote for phase 1 (approve / approve with conditions / defer for more information / negative opinion) | |
+| Vote for phase 2 | |
+| Conditions (numbered; each linked to a checklist item; each testable) | 1. <br> 2. <br> 3. |
+| Role that must fulfil each condition | |
+| What the committee will check, and when | |
+| Locally *open* question that the committee cannot settle, and who answers it | |
+| Time of the vote (exercise clock) | |
+
+::: {.callout-tip title="What a good result shows"}
+- Phase 1 and phase 2 receive separate votes: a retrospective data study and a prospective evaluation in which the
+  score influences triage are different studies with different review paths.
+- The committee names who is missing from the extract and requires a check by subgroup, with denominators, before
+  phase 2.
+- "Skin pigmentation is not recorded" is treated as a reason to plan a measurement or a proxy check, not as a reason
+  to skip the analysis, because the oximeter is an input to the score.
+- The consent proposal for phase 2 is examined against the rules for patients who cannot consent at that moment,
+  and the lay member's two sentences are part of the result.
+- Every condition can be checked by someone, at a stated time.
+:::
+
+## Legal anchors for the exercise {#legal-anchors}
+
+Status November 2026. Binding legal text, non-binding guidance and local questions are kept apart. National
+provisions are German examples only.
+
+| Question | Binding text | What to check in the case |
+|---|---|---|
+| Ethical principles for research with data and samples | WMA Declaration of Helsinki, revision of October 2024: paragraphs 23 (committee), 26 (information), 32 (data and samples) | A professional code, not law; it binds through national law and professional codes. Paragraph 32 allows research on stored data without consent only where consent is impossible or impracticable and a committee has approved it. |
+| Clinical investigation of a device to demonstrate conformity | Regulation (EU) 2017/745 (MDR), Article 62; Article 2(45) defines a clinical investigation as a systematic investigation *involving* one or more human subjects | Authorisation by the Member State **and** no negative opinion of an ethics committee set up under national law (Article 62(4)(a) and (b)); at least one lay person in the ethical review (Article 62(3)); informed consent (Article 63); emergency situations (Article 68). |
+| Clinical investigations for other purposes | MDR Article 82 | A subset of Article 62 applies; each Member State sets additional requirements (*open*). |
+| Performance study of an in vitro diagnostic | Regulation (EU) 2017/746 (IVDR), Articles 57 and 58 | All performance studies, including those on left-over samples, comply with data protection law (Article 57(3)). Studies with surgically invasive sampling only for the study, interventional clinical performance studies or other risks for participants carry the additional requirements of Article 58 and Articles 59 to 77. Whether a study on left-over samples needs an ethics opinion is national (*open*). |
+| Who may give the ethics opinion for device studies | Germany, for example: § 32 MPDG | Only public-law committees formed under state law, with a minimum composition including medical technology and study design and statistics. Elsewhere: national law (*open*). |
+| Legal basis for using health data for research | GDPR Articles 6(1), 9(2)(a) or (j), 89(1) | Consent under data protection law and informed consent under research ethics are separate questions. National research provisions, for example § 27 BDSG or § 6 GDNG in Germany, or state hospital laws, may allow use without consent with safeguards; which one applies is *open* (data protection officer). |
+| Professional duty to seek ethics advice for data studies | Germany, for example: the professional codes of the state medical chambers, based on § 15 of the model code for physicians | Applies to physicians taking part in research with identifiable data; the version of the competent chamber is decisive (*open*). |
+| Opt-out from secondary use | Regulation (EU) 2025/327 (EHDS), Article 71 | Applies with the chapter on secondary use from 26 March 2029; not yet applicable to the case. |
+
+The Commission's proposal of 16 December 2025 to amend the MDR and the IVDR, COM(2025) 1023, is pending; not adopted
+(status November 2026); the articles above are cited in their current version.
+
+## Sources
+
+- World Medical Association. World Medical Association Declaration of Helsinki: ethical principles for medical
+  research involving human participants. *JAMA*. 2025;333:71–74.
+  [doi:10.1001/jama.2024.21972](https://doi.org/10.1001/jama.2024.21972) ·
+  [WMA text](https://www.wma.net/policies-post/wma-declaration-of-helsinki/)
+- Regulation (EU) 2017/745 (MDR): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2017/745/oj)
+- Regulation (EU) 2017/746 (IVDR): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2017/746/oj)
+- Medizinprodukterecht-Durchführungsgesetz (MPDG), § 32, Requirements for ethics committees (German):
+  [gesetze-im-internet.de](https://www.gesetze-im-internet.de/mpdg/__32.html)
+- Regulation (EU) 2016/679 (GDPR): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
+- Federal Data Protection Act (Bundesdatenschutzgesetz, BDSG), § 27 (German):
+  [gesetze-im-internet.de](https://www.gesetze-im-internet.de/bdsg_2018/__27.html) ·
+  [English translation](https://www.gesetze-im-internet.de/englisch_bdsg/englisch_bdsg.html)
+- Health Data Use Act (Gesundheitsdatennutzungsgesetz, GDNG), § 6 (German):
+  [gesetze-im-internet.de](https://www.gesetze-im-internet.de/gdng/__6.html)
+- Regulation (EU) 2025/327 (European Health Data Space): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2025/327/oj)

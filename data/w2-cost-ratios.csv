@@ -1,0 +1,7 @@
+"cost_ratio","harm_threshold","duty_met","duty_threshold","fewer_missed_per_1000","extra_high_per_1000"
+1,0.29,FALSE,0.12,23.75,84.5
+2,0.2,FALSE,0.12,10.5,56.25
+3,0.19,FALSE,0.12,9,50.5
+5,0.12,TRUE,0.12,0,0
+10,0.12,TRUE,0.12,0,0
+20,0.1,TRUE,0.1,0,0

@@ -1,0 +1,220 @@
+---
+title: "W6 · Evidence, thresholds and reference values"
+description: "Workshop W6, teaching units 21–24: a screening test at two prevalences, a decision curve with a stated value assumption, a pooled against a group-specific reference interval with eGFR as published counterexample, and the pulse-oximetry error entered into the chain of the index case."
+---
+
+::: {.callout-note appearance="simple" icon=false}
+**Part II · Applying structures and tools** · **Level:** application · **Teaching units:** 21–24 (4 × 45 min) ·
+**Core reading:** on this page (about 10 minutes) · **Lab:** [Lab W6](../exercises/lab-w6-screening-and-reference-intervals.qmd)
+:::
+
+## Guiding question
+
+**Who carries the false alarms and who the missed cases, and for whom is a normal value normal?**
+
+## Learning objectives
+
+By the end of this workshop you can
+
+1. fill in a two-by-two table for 1,000 people screened from prevalence, sensitivity and specificity, compute the
+   predictive values and name the people who carry the false alarms and the missed cases;
+2. state a threshold probability as a value judgement (unnecessary examinations accepted per detected case) and
+   read a decision curve at that threshold;
+3. compute a pooled and a group-specific reference interval, report the flags per 1,000 healthy people of each
+   group, and say which deviation each variant makes invisible;
+4. argue, using the eGFR equations as a published example, when partitioning by a group attribute protects people
+   and when it entrenches inequality;
+5. trace a systematic device error through the chain of the index case to a wrong decision and assign a
+   responsible role to each link.
+
+## Core reading
+
+The artefacts of this workshop are a laboratory report and a monitor reading. On the report a value carries a flag,
+"L" or "H"; a screening result says "positive"; the monitor shows "94%". Each of these turns a measurement into a
+decision through a rule: a threshold, a reference interval, a device's calibration. Whoever writes the rule decides,
+in advance and for many people at once, who will receive a false alarm and who a false reassurance.
+
+**Two-by-two table and prevalence.** Sensitivity and specificity describe a test among people with and without
+the condition. The person holding a result needs something else: the positive predictive value (PPV), the share of
+positive results that are true. The PPV depends on prevalence. A test with 95% sensitivity and 90% specificity
+yields, among 1,000 people screened at 2% prevalence, 19 true and 98 false positives: one in six positive results is
+true. At 10% prevalence it is about one in two. The false alarms and the missed cases fall on different people.
+Healthy people with a false alarm carry the confirmatory examinations, worry and cost; the rare missed case carries
+a false reassurance. A screening programme distributes both before anyone is tested.
+
+**The threshold as a value judgement.** A continuous marker or risk needs a threshold before it can trigger an
+action. Decision curve analysis makes the value judgement behind the threshold explicit (Vickers & Elkin, 2006).
+The threshold probability pt is the risk at which one is indifferent between acting and not acting, and its odds
+pt / (1 − pt) state how many unnecessary interventions one accepts per detected case: at pt = 10%, nine. Net benefit
+counts true positives and subtracts false positives weighted by these odds. The curve shows, for each threshold,
+whether acting on the marker is better than acting on everyone or on no one. It does not choose the threshold; that
+choice belongs to the people who know what the examination costs the person examined. Net benefit is also an
+average and says nothing about which group receives the false alarms.
+
+**Reference intervals.** A reference interval is usually the central 95% of a healthy *reference population*: the
+2.5th to 97.5th percentile. By definition it flags 5% of healthy people. "Normal" is therefore a statement about a
+chosen group of people: who was recruited, who counted as healthy, in which proportions. If two groups differ, a
+single *pooled* interval flags the healthy low values of one group and the healthy high values of the other, and
+it hides the low values of the second group and the high values of the first. *Partitioned* intervals avoid this,
+but they need the group attribute to be recorded for every patient, and they need a reason for the grouping.
+
+**Systematic device error.** Any threshold applied to a biased measurement inherits the bias. Pulse oximeters
+estimate arterial saturation optically. In paired measurements, an arterial saturation below 88% despite a reading
+of 92–96%, the reading range of the published analysis by Sjoding et al., was found about three times as often in
+Black as in White patients: 11.7% against 3.6% of measurements in one cohort and 17.0% against 6.2% in a
+multicentre cohort (Sjoding et al., 2020). The study grouped patients by self-identified race. The course case
+models the error as depending on skin pigmentation instead, because that is the property an optical measurement can
+depend on; the size of the error in the case is an *assumption*. The course defines occult hypoxaemia as hypoxaemia
+(SaO2 < 88%) with a reading of 92% or more.
+
+**A published counterexample: eGFR.** Equations that estimate kidney function (eGFR) from serum creatinine long
+contained a coefficient for Black race, which raised the estimate. In a validation data set the equation with this
+coefficient overestimated measured kidney function in Black participants (median 3.7 mL/min/1.73 m²). The authors
+noted that race in eGFR equations is a social and not a biological construct, and developed new equations without
+race; those combining creatinine and cystatin C were more accurate and showed smaller differences between groups
+(Inker et al., 2021). An overestimate of kidney function can delay the recognition of reduced function.
+
+**Protect or entrench?** Partitioning protects when the group difference is physiological, measured in the person,
+relevant to the decision and documented in a reference population that includes the group. It entrenches when a
+social category stands in for an unmeasured physiological variable, assigns individuals by group membership and
+hides the variation within groups; then the better remedy is to measure the underlying quantity, as cystatin C does
+for eGFR, or to correct the device, as the oximeter case demands. Neither a "race correction" of the oximeter
+reading nor a pooled interval is neutral.
+
+**Where this workshop stops.** How a clinician should act on a borderline value in a particular patient is clinical
+decision-making and not treated here; this workshop stops at the rule and at who carries its errors.
+
+## Preparation
+
+- Read the core reading above (about 10 minutes).
+- **Team assignment:** half of the teams take the general population (2%), the other half the referred group (10%)
+  in unit 21. Each team presents its table to a team with the other setting.
+- **For unit 23:** skim the abstract of Inker et al. (2021), linked under Sources.
+
+## Teaching units
+
+| Unit | Task | Minutes | Observable evidence |
+|---|---|---:|---|
+| 21 | Laboratory screening for 1,000 people at 2% and 10% prevalence, by hand and in R ([Lab W6, Part A](../exercises/lab-w6-screening-and-reference-intervals.qmd#part-a)). | 45 | Two two-by-two tables: TP/FP/FN/TN 19/98/1/882 and 95/90/5/810; PPV 19/117 = 16.2% and 95/185 = 51.4%; the people who carry the false alarms named. All numbers are *assumptions*. |
+| 22 | Net benefit across thresholds; check the formula by hand at one threshold ([Part B](../exercises/lab-w6-screening-and-reference-intervals.qmd#part-b)). | 45 | A decision curve with a justified threshold and the stated value assumption (for example pt = 10%, nine unnecessary examinations accepted per detected case). |
+| 23 | Pooled against group-specific reference interval; a value of 12.8 in group M; discuss eGFR with the [argument card](#argument-card) ([Part C](../exercises/lab-w6-screening-and-reference-intervals.qmd#part-c)). | 45 | A table with denominators (pooled 11.85–17.15: F 50/1,000 low, M 50/1,000 high; group-specific F 11.54–15.46, M 13.54–17.46, 25/25 each) and one sentence on when partitioning protects and when it entrenches. |
+| 24 | Enter the pulse-oximetry error into the chain of the index case ([Part D](../exercises/lab-w6-screening-and-reference-intervals.qmd#part-d), [chain card](#chain-card)). | 45 | A chain from measurement error to wrong decision with a responsible role per link (occult hypoxaemia 5/8 against 1/17, with the caveat of small denominators); case journal entry. |
+
+: Teaching units of W6, each 45 minutes, with the evidence each one produces. {#tbl-w6-units}
+
+### Two-by-two tables for the room (unit 21)
+
+Cover the right-hand column. Explain to the person next to you which observations contribute to the
+denominator, then reproduce the numerical results in R.
+
+| Per 1,000 screened | Condition D | No condition D | Positive predictive value |
+|---|---:|---:|---:|
+| 2% prevalence, test positive | 19 | 98 | 19/117 = 16.2% |
+| 2% prevalence, test negative | 1 | 882 | — |
+| 10% prevalence, test positive | 95 | 90 | 95/185 = 51.4% |
+| 10% prevalence, test negative | 5 | 810 | — |
+
+: Two screening settings with the same assumed sensitivity of 95% and specificity of 90%. *Assumption*; no test is described. {#tbl-w6-room}
+
+### Argument card: partition or pool? (unit 23) {#argument-card}
+
+Answer each question first for marker X (Lab Part C), then for the eGFR equations (Inker et al., 2021).
+
+| Question | Marker X | eGFR |
+|---|---|---|
+| What is the group attribute, and is it measured in the person or assigned to them? | | |
+| Is there a documented physiological reason for the difference, relevant to the decision? | | |
+| Was the group represented in the reference or development population, and in what proportion? | | |
+| Which deviation becomes invisible with a pooled rule, and in whom? | | |
+| What happens to a person who does not fit the categories? | | |
+| Is there a measurement that would make the grouping unnecessary? | | |
+| Your sentence: partitioning protects when … and entrenches when … | | |
+
+: Argument card for unit 23. {#tbl-w6-argument}
+
+### Chain card (unit 24) {#chain-card}
+
+Use the printed chain from Lab Part D. For each link add the responsible role and the measure that would have
+prevented the harm. The roles of the case are device manufacturer, data science team, triage nurse, hospital
+management as operator, ethics committee and patient.
+
+| Link | Artefact | Evidence (Lab Part D) | Responsible role | Preventive measure |
+|---|---|---|---|---|
+| 1 Sensor | Pulse oximeter | | | |
+| 2 Reading | SpO2 on the monitor | | | |
+| 3 Record | Vital signs in the record | | | |
+| 4 Model | Early-warning score | | | |
+| 5 Output | Triage rating | | | |
+| 6 Action | Triage nurse follows the rating | | | |
+| 7 Affected person | Index patient | | | |
+
+: Chain card for unit 24; it feeds the "Data and model" section of the responsibility passport. {#tbl-w6-chain-card}
+
+## Materials
+
+- [Lab W6 · Screening and reference intervals](../exercises/lab-w6-screening-and-reference-intervals.qmd) with
+  [`r/w6-screening-reference.R`](../r/w6-screening-reference.R) and the shared case in [`r/case.R`](../r/case.R).
+- Tables: [two-by-two scenarios](../data/w6-two-by-two.csv), [synthetic marker cohort](../data/w6-marker-cohort.csv)
+  (2,000 rows), [decision curve](../data/w6-decision-curve.csv), [reference intervals](../data/w6-reference-intervals.csv),
+  [occult hypoxaemia by pigmentation](../data/w6-occult-hypoxaemia.csv), [case cohort](../data/w6-case-cohort.csv)
+  (200 rows).
+- Paper version: the two-by-two table, the argument card and the chain card above, and the printed lab output.
+
+## Four perspectives in this workshop
+
+- **Ethics.** Every threshold and every reference interval distributes false alarms and missed cases between
+  identifiable groups; the choice of reference population decides whose values count as normal.
+- **Regulation.** The IVDR requires a manufacturer to state the clinical performance of an in vitro diagnostic,
+  such as diagnostic sensitivity and specificity, predictive values and "expected values in normal and affected
+  populations" (IVDR Annex I, Section 9.1). A pulse oximeter is a medical device under the MDR. In which populations
+  accuracy has to be shown is a matter of standards and guidance and is *open* here. Legal status: November 2026.
+- **Data protection.** To show a device error by skin pigmentation, someone has to record pigmentation; such data
+  can reveal racial or ethnic origin, a special category under Article 9 GDPR. Data minimisation and the ability to
+  check for unequal errors pull in opposite directions ([W4](w4-data-protection-and-governance.qmd)).
+- **Security.** Only indirectly touched. Reference limits and thresholds are configuration in a laboratory or
+  monitoring system; an unnoticed change alters the flags for every patient, so changes need control and an audit
+  trail.
+
+## Interplay
+
+A pooled reference interval saves the laboratory a partition and the recording of a group attribute, and in return
+makes healthy people of one group carry all false "low" flags while the low values of the other group disappear. An
+oximeter that reads high in darker skin pigmentation moves the burden of detection from the device to the triage
+nurse, who sees 94% and has no reason to doubt it, and finally to the patient, who waits three hours for the blood
+gas.
+
+## Transition to W7
+
+W6 treated measurements as given and asked about the rules applied to them. W7 asks where routine data come from:
+when the timing and frequency of measurements tell a model more about the hospital than about the patient.
+**Case journal:** re-assess the index case with your completed chain card and note which link you now consider the
+most important point of prevention.
+
+## Further reading
+
+- [Clinical Data Science in R: B06 · Accuracy, calibration and clinical utility – core reading](https://cttir.github.io/clinical-data-science-in-r/chapters/b06-accuracy-calibration-utility.html#sec-b06-core)
+  – sensitivity, predictive values, calibration and net benefit in one place.
+- [Clinical Data Science in R: B09 · A fracture alert in the emergency department – core reading](https://cttir.github.io/clinical-data-science-in-r/chapters/b09-fracture-alert-emergency-department.html#sec-b09-core)
+  – another alert whose threshold distributes errors.
+- [Methods in R: Predictive values and prevalence](https://cttir.github.io/methods-in-r/sec-ch-14-clinical.html#sec-chapters-14-clinical-predictive-values-prevalence)
+  and [Diagnostic test accuracy](https://cttir.github.io/methods-in-r/sec-ch-14-clinical.html#sec-chapters-14-clinical-diagnostic-accuracy)
+  – the methods behind unit 21.
+- [CTTIR Courses: Diagnostic testing: Se, Sp, PPV, NPV, LR](https://cttir.github.io/courses/course1_foundations/labs/lab_week2_session3.html)
+  and [Decision curves, NRI, IDI](https://cttir.github.io/courses/course2_regression/labs/lab_week4_session4.html)
+  – the foundations lab behind unit 21 and the decision curves lab behind unit 22.
+- [CTTIR Tutorials: Bland-Altman Plots](https://cttir.github.io/tutorials/tutorials/visualisation/bland-altman-plots.html)
+  – how agreement between a device and a reference method is shown.
+- [Strategy in R: Fairness in Machine Learning](https://cttir.github.io/strategy-in-r/sec-fairness-ml.html)
+  – formal fairness criteria; returns in W8.
+
+## Sources
+
+- Vickers AJ, Elkin EB. Decision curve analysis: a novel method for evaluating prediction models. *Medical
+  Decision Making*. 2006;26:565–574. [doi:10.1177/0272989X06295361](https://doi.org/10.1177/0272989X06295361)
+- Sjoding MW, et al. Racial bias in pulse oximetry measurement. *New England Journal of Medicine*.
+  2020;383:2477–2478. [doi:10.1056/NEJMc2029240](https://doi.org/10.1056/NEJMc2029240)
+- Inker LA, et al. New creatinine- and cystatin C-based equations to estimate GFR without race. *New England
+  Journal of Medicine*. 2021;385:1737–1749. [doi:10.1056/NEJMoa2102953](https://doi.org/10.1056/NEJMoa2102953)
+- Regulation (EU) 2017/746 (IVDR), Annex I, Section 9.1: [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2017/746/oj)
+- Regulation (EU) 2017/745 (MDR): [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2017/745/oj)
+- Regulation (EU) 2016/679 (GDPR), Article 9: [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2016/679/oj)
