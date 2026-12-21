@@ -76,6 +76,10 @@ html.greyscale-mode{filter:grayscale(1) contrast(1.5)}
     if (attach()) return;
     const quarto = document.querySelectorAll('.quarto-color-scheme-toggle');
     for (const t of quarto) t.after(make('quarto-navigation-tool px-1', 'aria-pressed', false));
+    // Match the colour of the Quarto toggle beside each button in every mode.
+    const tint = () => { for (const b of buttons) b.style.color = getComputedStyle(b.previousElementSibling).color; };
+    new MutationObserver(tint).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    tint();
     sync();
   }
   function start() {
