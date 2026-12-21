@@ -248,6 +248,9 @@
         },
         {
           "file": "_includes/plausible.html"
+        },
+        {
+          "file": "_includes/greyscale-mode.html"
         }
       ]
     }
